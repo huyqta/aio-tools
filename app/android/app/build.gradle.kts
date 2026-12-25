@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "io.github.huyqta.aio"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // flutter_local_notifications 23 yêu cầu
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
