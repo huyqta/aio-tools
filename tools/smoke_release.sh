@@ -33,10 +33,15 @@ adb shell input text qr
 sleep 3
 alive "tìm kiếm"
 shot 2-search
-adb shell input tap $((width / 2)) $((height * 22 / 100))
+adb shell input tap $((width / 2)) $((height * 27 / 100))
 sleep 10
-alive "mở kết quả đầu tiên"
-shot 3-tool
+alive "quét QR"
+shot 3-scan
+# Chạm trượt thì app vẫn "sống", nên phải hỏi hệ điều hành xem camera có được mở thật không.
+if ! adb shell dumpsys media.camera | grep -q "CONNECT device .*$package"; then
+  echo "Màn hình quét QR không mở camera" >&2
+  exit 1
+fi
 
 # Tắt hẳn rồi mở lại: file dữ liệu phải mở được lần hai.
 adb shell am force-stop "$package"

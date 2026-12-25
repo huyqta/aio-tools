@@ -24,12 +24,10 @@ void main() {
     await app.main();
     await tester.pumpAndSettle();
     await eraseAll();
-    await tester.enterText(find.byKey(const ValueKey('search')), 'feet');
-    await tester.pumpAndSettle();
+    await _type(tester, 'search', 'feet');
     await tester.tap(find.byKey(const ValueKey('result-unit.length')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('input')), '5');
-    await tester.pumpAndSettle();
+    await _type(tester, 'input', '5');
     final result = tester.widget<Text>(find.byKey(const ValueKey('result')));
     expect(result.data, anyOf('152,4 cm', '152.4 cm'));
   });
@@ -90,6 +88,14 @@ void main() {
     expect(capture?.barcodes.single.rawValue, content);
     await controller.dispose();
   }, skip: skipMlKit);
+}
+
+/// `tester.enterText` không hoạt động trong bản release.
+Future<void> _type(WidgetTester tester, String key, String text) async {
+  final field = tester.widget<TextField>(find.byKey(ValueKey(key)));
+  field.controller!.text = text;
+  field.onChanged!(text);
+  await tester.pumpAndSettle();
 }
 
 Future<String> _write(String name, List<int> bytes) async {
