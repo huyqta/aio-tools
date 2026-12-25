@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Quét mã QR và chụp chỉ số công tơ. Ảnh chỉ được xử lý trên máy.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>AIO chỉ dùng ảnh mà bạn chọn.</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>vi</string>

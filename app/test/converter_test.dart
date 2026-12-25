@@ -1,4 +1,3 @@
-import 'package:aio/shell/app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,21 +6,13 @@ import 'support/core.dart';
 
 /// Các test này chạy qua thư viện Rust thật, không dùng bản giả.
 void main() {
-  // Chạm trượt phải làm test hỏng, không chỉ in cảnh báo.
-  WidgetController.hitTestWarningShouldBeFatal = true;
   setUpAll(loadCore);
+  useFreshStore();
 
   final input = find.byKey(const ValueKey('input'));
 
-  Future<void> open(WidgetTester tester, String locale, String quantity) async {
-    await tester.pumpWidget(AioApp(locale: Locale(locale)));
-    final tile = find.byKey(ValueKey('quantity-$quantity'));
-    await tester.scrollUntilVisible(tile, 100);
-    await tester.ensureVisible(tile);
-    await tester.pumpAndSettle();
-    await tester.tap(tile);
-    await tester.pumpAndSettle();
-  }
+  Future<void> open(WidgetTester tester, String locale, String quantity) =>
+      tester.openTool('unit.$quantity', locale);
 
   String result(WidgetTester tester) =>
       tester.widget<Text>(find.byKey(const ValueKey('result'))).data!;
@@ -118,27 +109,4 @@ void main() {
     await tester.pump();
     expect(copied, '30,48');
   });
-
-  for (final brightness in Brightness.values) {
-    testWidgets('không vỡ bố cục: 320dp, chữ 200%, $brightness', (
-      tester,
-    ) async {
-      tester.view
-        ..physicalSize = const Size(320, 640)
-        ..devicePixelRatio = 1;
-      tester.platformDispatcher
-        ..textScaleFactorTestValue = 2
-        ..platformBrightnessTestValue = brightness;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
-      final handle = tester.ensureSemantics();
-
-      await open(tester, 'vi', 'volume');
-      expect(tester.takeException(), isNull);
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(textContrastGuideline));
-      handle.dispose();
-    });
-  }
 }

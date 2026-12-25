@@ -1,7 +1,14 @@
 import 'dart:io';
 
+import 'package:aio/bridge/api/store.dart';
 import 'package:aio/bridge/frb_generated.dart';
+import 'package:aio/platform/files.dart';
+import 'package:aio/platform/notifier.dart';
+import 'package:aio/platform/scanner.dart';
+import 'package:aio/shell/app.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Nạp thư viện Rust thật mà `flutter test` vừa biên dịch qua hook/build.dart.
 /// App đã đóng gói tự tìm được thư viện; `flutter test` thì cần chỉ đường dẫn.
@@ -13,5 +20,112 @@ Future<void> loadCore() {
     _ => 'libaio_ffi.so',
   };
   final path = '${Directory.current.path}/build/native_assets/$os/$file';
+  // Chạm trượt phải làm test hỏng, không chỉ in cảnh báo.
+  WidgetController.hitTestWarningShouldBeFatal = true;
   return RustLib.init(externalLibrary: ExternalLibrary.open(path));
+}
+
+class FakeNotifier implements Notifier {
+  bool granted = true;
+  List<ScheduledNotice> scheduled = [];
+
+  @override
+  Future<bool> requestPermission() async => granted;
+
+  @override
+  Future<void> schedule(List<ScheduledNotice> items, String channel) async =>
+      scheduled = items;
+}
+
+class FakeFiles implements FileAccess {
+  String? name;
+  Uint8List? bytes;
+
+  @override
+  Future<bool> save(String name, Uint8List bytes, String mimeType) async {
+    this.name = name;
+    this.bytes = bytes;
+    return true;
+  }
+
+  @override
+  Future<Uint8List?> open() async => bytes;
+}
+
+class FakeTextScanner implements TextScanner {
+  FakeTextScanner(this.lines);
+
+  final List<String>? lines;
+
+  @override
+  Future<List<String>?> scan() async => lines;
+}
+
+late FakeNotifier fakeNotifier;
+late FakeFiles fakeFiles;
+
+/// SQLite thật trên file tạm mới cho mỗi test; hệ điều hành thì thay bằng bản giả.
+void useFreshStore() {
+  late Directory directory;
+  setUp(() {
+    directory = Directory.systemTemp.createTempSync('aio-test');
+    openStore(path: '${directory.path}/aio.db');
+    notifier = fakeNotifier = FakeNotifier();
+    files = fakeFiles = FakeFiles();
+  });
+  tearDown(() => directory.deleteSync(recursive: true));
+}
+
+Finder keyed(String key) => find.byKey(ValueKey(key));
+
+/// Vùng cuộn của trang trên cùng, không phải vùng cuộn bên trong ô nhập.
+Finder get _page => find
+    .byWidgetPredicate(
+      (w) =>
+          w is Scrollable &&
+          w.axisDirection == AxisDirection.down &&
+          w.restorationId != 'editable',
+    )
+    .last;
+
+extension Steps on WidgetTester {
+  Future<void> startApp([String locale = 'vi']) async {
+    await pumpWidget(AioApp(key: UniqueKey(), locale: Locale(locale)));
+    await pumpAndSettle();
+  }
+
+  /// Cuộn tới rồi chạm.
+  Future<void> go(String key) async {
+    final target = keyed(key);
+    if (target.evaluate().isEmpty) {
+      await scrollUntilVisible(target, 150, scrollable: _page);
+    }
+    await ensureVisible(target);
+    await pumpAndSettle();
+    await tap(target);
+    await pumpAndSettle();
+  }
+
+  Future<void> fill(String field, String text) async {
+    final target = keyed(field);
+    if (target.evaluate().isEmpty) {
+      await scrollUntilVisible(target, 150, scrollable: _page);
+    }
+    await enterText(target, text);
+    await pumpAndSettle();
+  }
+
+  Future<void> openTool(String id, [String locale = 'vi']) async {
+    await startApp(locale);
+    await scrollUntilVisible(keyed('tool-$id'), 200, scrollable: _page);
+    await go('tool-$id');
+  }
+
+  String get result => widget<Text>(keyed('result')).data!;
+
+  Future<void> back() async {
+    // pageBack() chỉ tìm nút có nhãn tiếng Anh.
+    await tap(find.byType(BackButton).last);
+    await pumpAndSettle();
+  }
 }

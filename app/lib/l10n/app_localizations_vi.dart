@@ -306,4 +306,1200 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get unitTebibyte => 'Tebibyte';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get delete => 'Xóa';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get edit => 'Sửa';
+
+  @override
+  String get add => 'Thêm';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get continueAction => 'Tiếp tục';
+
+  @override
+  String get deleteTitle => 'Xóa mục này?';
+
+  @override
+  String get deleteBody => 'Không thể hoàn tác.';
+
+  @override
+  String get optional => 'Không bắt buộc';
+
+  @override
+  String get notSet => 'Chưa chọn';
+
+  @override
+  String get none => 'Không có';
+
+  @override
+  String get note => 'Ghi chú';
+
+  @override
+  String get name => 'Tên';
+
+  @override
+  String get today => 'Hôm nay';
+
+  @override
+  String get favoriteAdd => 'Thêm vào yêu thích';
+
+  @override
+  String get favoriteRemove => 'Bỏ khỏi yêu thích';
+
+  @override
+  String get searchHint => 'Tìm công cụ';
+
+  @override
+  String get searchEmpty => 'Không tìm thấy công cụ phù hợp';
+
+  @override
+  String get sectionUpcoming => 'Sắp tới';
+
+  @override
+  String get sectionFavorites => 'Yêu thích';
+
+  @override
+  String get sectionRecent => 'Gần đây';
+
+  @override
+  String get categoryHome => 'Nhà cửa';
+
+  @override
+  String get categoryMoney => 'Tiền bạc';
+
+  @override
+  String get categoryCalculate => 'Tính toán';
+
+  @override
+  String get categoryConvert => 'Đổi đơn vị';
+
+  @override
+  String get categoryScan => 'Quét và tạo mã';
+
+  @override
+  String get settings => 'Cài đặt';
+
+  @override
+  String get errRequired => 'Cần nhập mục này';
+
+  @override
+  String get errMustBePositive => 'Phải lớn hơn 0';
+
+  @override
+  String get errNegative => 'Không được âm';
+
+  @override
+  String get errOutOfRange => 'Giá trị nằm ngoài khoảng cho phép';
+
+  @override
+  String get errInvalidDate => 'Ngày không hợp lệ';
+
+  @override
+  String get errDateOrder => 'Ngày này phải sau ngày bắt đầu';
+
+  @override
+  String get errFutureDate => 'Không được chọn ngày trong tương lai';
+
+  @override
+  String get errDuplicateDate => 'Ngày này đã có dữ liệu';
+
+  @override
+  String get errReadingTooLow =>
+      'Nhỏ hơn lần ghi trước. Nếu vừa thay công tơ, bật \"Công tơ mới\".';
+
+  @override
+  String get errReadingTooHigh => 'Lớn hơn lần ghi sau đó';
+
+  @override
+  String get errInvalidTiers => 'Các mức phải tăng dần';
+
+  @override
+  String get errInUse => 'Mục này đang được dùng nên chưa xóa được';
+
+  @override
+  String get errNotFound => 'Mục này không còn tồn tại';
+
+  @override
+  String get errWeakPassword => 'Mật khẩu cần ít nhất 8 ký tự';
+
+  @override
+  String get errWrongPassword => 'Sai mật khẩu, hoặc file đã bị thay đổi';
+
+  @override
+  String get errBadBackup => 'Đây không phải file sao lưu của AIO';
+
+  @override
+  String get errNewerData =>
+      'Dữ liệu được tạo bởi phiên bản AIO mới hơn. Hãy cập nhật ứng dụng.';
+
+  @override
+  String get errStorage =>
+      'Không lưu được dữ liệu. Hãy kiểm tra dung lượng trống.';
+
+  @override
+  String get errTriangle => 'Ba cạnh này không tạo thành tam giác';
+
+  @override
+  String get errDifferentKind =>
+      'Chỉ so sánh được cùng loại: khối lượng, thể tích hoặc số lượng';
+
+  @override
+  String get toolDate => 'Tính ngày';
+
+  @override
+  String get toolTimeZone => 'Đổi múi giờ';
+
+  @override
+  String get toolArea => 'Tính diện tích';
+
+  @override
+  String get toolVolume => 'Tính thể tích';
+
+  @override
+  String get toolEnergy => 'Điện năng thiết bị';
+
+  @override
+  String get toolElectricityBill => 'Tính tiền điện';
+
+  @override
+  String get toolLoan => 'Tính khoản vay';
+
+  @override
+  String get toolCompound => 'Tính lãi kép';
+
+  @override
+  String get toolUnitPrice => 'So sánh giá';
+
+  @override
+  String get toolElectricity => 'Theo dõi điện';
+
+  @override
+  String get toolWater => 'Theo dõi nước';
+
+  @override
+  String get toolAssets => 'Tài sản và bảo hành';
+
+  @override
+  String get toolMaintenance => 'Bảo trì định kỳ';
+
+  @override
+  String get toolExpenses => 'Thu chi';
+
+  @override
+  String get toolQrScan => 'Quét mã QR';
+
+  @override
+  String get toolQrCreate => 'Tạo mã QR';
+
+  @override
+  String get kwDate =>
+      'khoảng cách số ngày cộng trừ tháng tuần năm đếm ngược tuổi ngày làm việc lịch days between age countdown';
+
+  @override
+  String get kwTimeZone =>
+      'giờ quốc tế nước ngoài chênh lệch mỹ nhật hàn úc timezone world clock';
+
+  @override
+  String get kwArea =>
+      'mét vuông m2 phòng sàn nhà gạch lát sơn tường hình tròn tam giác chữ nhật chu vi mặt bằng';
+
+  @override
+  String get kwVolume =>
+      'mét khối m3 lít bể nước thùng hộp phòng hình trụ cầu tường';
+
+  @override
+  String get kwEnergy =>
+      'công suất oát watt kwh máy lạnh tủ lạnh thiết bị tốn điện mỗi tháng';
+
+  @override
+  String get kwElectricityBill =>
+      'hóa đơn số điện kwh evn bậc thang giá điện bao nhiêu tiền';
+
+  @override
+  String get kwLoan =>
+      'vay ngân hàng trả góp lãi suất mua nhà mua xe dư nợ gốc thế chấp';
+
+  @override
+  String get kwCompound => 'tiết kiệm gửi ngân hàng đầu tư lãi suất tích lũy';
+
+  @override
+  String get kwUnitPrice => 'giá mỗi đơn vị rẻ hơn siêu thị đơn giá mua sắm';
+
+  @override
+  String get kwElectricity =>
+      'ghi số điện công tơ đồng hồ điện chỉ số kwh hóa đơn tiêu thụ';
+
+  @override
+  String get kwWater =>
+      'ghi số nước đồng hồ nước chỉ số khối m3 hóa đơn tiêu thụ';
+
+  @override
+  String get kwAssets =>
+      'đồ đạc thiết bị nội thất hạn bảo hành serial kiểm kê ngày mua máy lạnh tủ lạnh';
+
+  @override
+  String get kwMaintenance =>
+      'lịch vệ sinh máy lạnh thay lọc nước cần định kỳ sửa chữa nhắc bao giờ thay dầu';
+
+  @override
+  String get kwExpenses =>
+      'chi tiêu tiền thu nhập lương sổ ngân sách danh mục mua';
+
+  @override
+  String get kwQrScan => 'máy quét mã vạch barcode camera đọc';
+
+  @override
+  String get kwQrCreate => 'sinh mã qr wifi đường dẫn liên kết văn bản';
+
+  @override
+  String get kwConvert => 'đổi chuyển sang ra quy đổi';
+
+  @override
+  String get kwLength =>
+      'mét m cm mm km feet foot ft inch in yard dặm mile hải lý';
+
+  @override
+  String get kwMass =>
+      'cân nặng kg kí gam g tấn pound lb ounce oz lượng chỉ vàng cây';
+
+  @override
+  String get kwAreaUnit => 'm2 hecta ha sào mẫu acre km2';
+
+  @override
+  String get kwVolumeUnit => 'lít ml gallon cốc thìa cup tbsp tsp m3 khối';
+
+  @override
+  String get kwTemperature =>
+      'nhiệt độ độ c độ f fahrenheit celsius kelvin sốt';
+
+  @override
+  String get kwPressure => 'áp suất bar psi pa atm lốp xe bơm mmhg huyết áp';
+
+  @override
+  String get kwSpeed => 'vận tốc km/h m/s mph knot';
+
+  @override
+  String get kwEnergyUnit => 'kwh calo kcal jun joule btu';
+
+  @override
+  String get kwData => 'dung lượng byte kb mb gb tb gib bit';
+
+  @override
+  String get dateModeDifference => 'Khoảng cách';
+
+  @override
+  String get dateModeAdd => 'Cộng, trừ';
+
+  @override
+  String get dateStart => 'Từ ngày';
+
+  @override
+  String get dateEnd => 'Đến ngày';
+
+  @override
+  String get dateIncludeEnd => 'Tính cả ngày cuối';
+
+  @override
+  String get dateWeekdays => 'Thứ Hai đến thứ Sáu, chưa trừ ngày lễ';
+
+  @override
+  String get dateAdd => 'Cộng';
+
+  @override
+  String get dateSubtract => 'Trừ';
+
+  @override
+  String get dateAmount => 'Số lượng';
+
+  @override
+  String get dateUnit => 'Đơn vị';
+
+  @override
+  String get unitDay => 'Ngày';
+
+  @override
+  String get unitWeek => 'Tuần';
+
+  @override
+  String get unitMonth => 'Tháng';
+
+  @override
+  String get unitYear => 'Năm';
+
+  @override
+  String get zoneAt => 'Thời điểm';
+
+  @override
+  String get zoneFrom => 'Ở';
+
+  @override
+  String get zoneTo => 'Là mấy giờ ở';
+
+  @override
+  String get zoneSame => 'Cùng giờ';
+
+  @override
+  String get shape => 'Hình';
+
+  @override
+  String get shapeRectangle => 'Hình chữ nhật';
+
+  @override
+  String get shapeTriangle => 'Tam giác';
+
+  @override
+  String get shapeTrapezoid => 'Hình thang';
+
+  @override
+  String get shapeCircle => 'Hình tròn';
+
+  @override
+  String get shapeRoom => 'Căn phòng';
+
+  @override
+  String get shapeBox => 'Hình hộp, thùng, bể';
+
+  @override
+  String get shapeCylinder => 'Hình trụ, bồn tròn';
+
+  @override
+  String get shapeSphere => 'Hình cầu';
+
+  @override
+  String get dimLength => 'Chiều dài';
+
+  @override
+  String get dimWidth => 'Chiều rộng';
+
+  @override
+  String get dimHeight => 'Chiều cao';
+
+  @override
+  String get dimSideA => 'Cạnh a';
+
+  @override
+  String get dimSideB => 'Cạnh b';
+
+  @override
+  String get dimSideC => 'Cạnh c';
+
+  @override
+  String get dimBaseA => 'Đáy lớn';
+
+  @override
+  String get dimBaseB => 'Đáy nhỏ';
+
+  @override
+  String get dimDiameter => 'Đường kính';
+
+  @override
+  String get lengthUnit => 'Đơn vị đo';
+
+  @override
+  String get measureArea => 'Diện tích';
+
+  @override
+  String get measurePerimeter => 'Chu vi';
+
+  @override
+  String get measureFloor => 'Sàn';
+
+  @override
+  String get measureWalls => 'Bốn bức tường';
+
+  @override
+  String get measureVolume => 'Thể tích';
+
+  @override
+  String get measureSurface => 'Diện tích bề mặt';
+
+  @override
+  String get noteRoom =>
+      'Diện tích tường chưa trừ cửa. Khi mua gạch hoặc sơn, nên cộng thêm hao hụt.';
+
+  @override
+  String get energyWatts => 'Công suất';
+
+  @override
+  String get energyHours => 'Số giờ dùng mỗi ngày';
+
+  @override
+  String get energyDays => 'Số ngày dùng mỗi tháng';
+
+  @override
+  String get energyCount => 'Số thiết bị';
+
+  @override
+  String get energyMonthlyUse => 'Cả nhà đang dùng mỗi tháng';
+
+  @override
+  String get energyMonthlyUseHelp => 'Nhập để biết hóa đơn tăng bao nhiêu';
+
+  @override
+  String get energyExtraCost => 'Hóa đơn tăng thêm mỗi tháng, gồm VAT';
+
+  @override
+  String get energyNote =>
+      'Thiết bị có chế độ tự ngắt như máy lạnh, tủ lạnh thường dùng ít hơn con số này.';
+
+  @override
+  String get hoursShort => 'giờ';
+
+  @override
+  String get billUse => 'Điện tiêu thụ';
+
+  @override
+  String get billHouseholds => 'Số hộ dùng chung công tơ';
+
+  @override
+  String get billTotal => 'Tổng tiền';
+
+  @override
+  String get billSubtotal => 'Tiền điện';
+
+  @override
+  String get billNote =>
+      'Theo giá bán lẻ điện sinh hoạt của Bộ Công Thương, cho đúng một tháng. Hóa đơn thật có thể chênh nhẹ.';
+
+  @override
+  String get loanPrincipal => 'Số tiền vay';
+
+  @override
+  String get loanRate => 'Lãi suất mỗi năm';
+
+  @override
+  String get loanMonths => 'Thời hạn';
+
+  @override
+  String get monthsShort => 'tháng';
+
+  @override
+  String get loanAnnuity => 'Trả đều mỗi tháng';
+
+  @override
+  String get loanEqualPrincipal => 'Dư nợ giảm dần';
+
+  @override
+  String get loanMonthly => 'Trả mỗi tháng';
+
+  @override
+  String get loanFirst => 'Tháng đầu';
+
+  @override
+  String get loanLast => 'Tháng cuối';
+
+  @override
+  String get loanInterest => 'Tổng lãi';
+
+  @override
+  String get loanPaid => 'Tổng phải trả';
+
+  @override
+  String get loanSchedule => 'Lịch trả nợ';
+
+  @override
+  String get loanBalance => 'Còn nợ';
+
+  @override
+  String get loanPart => 'Gốc';
+
+  @override
+  String get loanInterestShort => 'Lãi';
+
+  @override
+  String get loanNote =>
+      'Tính với lãi suất cố định, chưa gồm phí. Đây không phải lời khuyên tài chính.';
+
+  @override
+  String get growthPrincipal => 'Số tiền ban đầu';
+
+  @override
+  String get growthMonthly => 'Góp thêm mỗi tháng';
+
+  @override
+  String get growthYears => 'Số năm';
+
+  @override
+  String get growthCompounds => 'Nhập lãi vào gốc';
+
+  @override
+  String get growthEveryMonth => 'Mỗi tháng';
+
+  @override
+  String get growthEveryQuarter => 'Mỗi quý';
+
+  @override
+  String get growthEveryHalf => 'Mỗi 6 tháng';
+
+  @override
+  String get growthEveryYear => 'Mỗi năm';
+
+  @override
+  String get growthFinal => 'Số tiền cuối cùng';
+
+  @override
+  String get growthContributed => 'Đã góp';
+
+  @override
+  String get growthInterest => 'Tiền lãi';
+
+  @override
+  String get growthNote =>
+      'Khoản góp được cộng vào cuối tháng. Chưa trừ thuế và lạm phát.';
+
+  @override
+  String get priceValue => 'Giá';
+
+  @override
+  String get priceQuantity => 'Lượng';
+
+  @override
+  String get priceAddItem => 'Thêm sản phẩm';
+
+  @override
+  String get priceCheapest => 'Rẻ nhất';
+
+  @override
+  String get priceRemove => 'Bỏ sản phẩm';
+
+  @override
+  String get unitPiece => 'Cái';
+
+  @override
+  String get unitPieceShort => 'cái';
+
+  @override
+  String get meterAdd => 'Thêm công tơ';
+
+  @override
+  String get meterAddWater => 'Thêm đồng hồ nước';
+
+  @override
+  String get meterEmpty =>
+      'Thêm công tơ, ghi chỉ số mỗi tháng, AIO tính lượng dùng và tiền.';
+
+  @override
+  String get meterEdit => 'Thông tin công tơ';
+
+  @override
+  String get meterTariff => 'Biểu giá';
+
+  @override
+  String get meterRemind => 'Nhắc ghi chỉ số vào ngày';
+
+  @override
+  String get meterRemindOff => 'Không nhắc';
+
+  @override
+  String get meterDeleteBody =>
+      'Mọi chỉ số đã ghi cũng bị xóa. Không thể hoàn tác.';
+
+  @override
+  String get readingAdd => 'Ghi chỉ số';
+
+  @override
+  String get readingEdit => 'Sửa chỉ số';
+
+  @override
+  String get readingValue => 'Chỉ số trên công tơ';
+
+  @override
+  String get readingDate => 'Ngày ghi';
+
+  @override
+  String get readingIsStart => 'Công tơ mới';
+
+  @override
+  String get readingIsStartHelp =>
+      'Bật khi vừa thay công tơ, để không trừ với số cũ';
+
+  @override
+  String get readingFirst => 'Lần ghi đầu tiên';
+
+  @override
+  String get readingScan => 'Chụp ảnh công tơ';
+
+  @override
+  String get readingPick => 'Chọn đúng số trên công tơ';
+
+  @override
+  String get readingPickHelp => 'Hãy so lại với công tơ. Máy đọc có thể sai.';
+
+  @override
+  String get readingScanNone =>
+      'Không đọc được số nào. Hãy chụp gần và rõ hơn, hoặc nhập tay.';
+
+  @override
+  String get readingFromScan => 'Đọc từ ảnh';
+
+  @override
+  String get readingHistory => 'Các lần ghi';
+
+  @override
+  String get periodLatest => 'Kỳ gần nhất';
+
+  @override
+  String get periodHistory => 'Lượng dùng các kỳ';
+
+  @override
+  String get periodDaily => 'Trung bình mỗi ngày';
+
+  @override
+  String get periodUnusual => 'Cao hơn hẳn các kỳ trước';
+
+  @override
+  String get periodNeedTwo => 'Cần hai lần ghi để tính lượng dùng.';
+
+  @override
+  String get periodNoPrice => 'Chưa có biểu giá cho kỳ này';
+
+  @override
+  String get billDetails => 'Chi tiết tiền';
+
+  @override
+  String get exportCsv => 'Xuất file CSV';
+
+  @override
+  String get exported => 'Đã lưu file';
+
+  @override
+  String get csvReadOn => 'Ngày ghi';
+
+  @override
+  String get csvValue => 'Chỉ số';
+
+  @override
+  String get csvUsed => 'Lượng dùng';
+
+  @override
+  String get csvDays => 'Số ngày';
+
+  @override
+  String get csvSubtotal => 'Tiền trước VAT';
+
+  @override
+  String get csvVat => 'VAT';
+
+  @override
+  String get csvTotal => 'Tổng tiền';
+
+  @override
+  String get csvNote => 'Ghi chú';
+
+  @override
+  String get csvCategory => 'Danh mục';
+
+  @override
+  String get csvAmount => 'Số tiền';
+
+  @override
+  String get tariffs => 'Biểu giá';
+
+  @override
+  String get tariffBuiltin => 'Điện sinh hoạt EVN';
+
+  @override
+  String get tariffNew => 'Tạo biểu giá riêng';
+
+  @override
+  String get tariffNewHelp =>
+      'Dùng khi chủ nhà thu giá riêng, hoặc cho tiền nước';
+
+  @override
+  String get tariffEdit => 'Biểu giá riêng';
+
+  @override
+  String get tariffEffective => 'Áp dụng từ ngày';
+
+  @override
+  String get tariffVat => 'VAT';
+
+  @override
+  String get tariffTierLimit => 'Đến mức';
+
+  @override
+  String get tariffTierLast => 'Phần còn lại';
+
+  @override
+  String get tariffTierPrice => 'Đơn giá';
+
+  @override
+  String get tariffAddTier => 'Thêm bậc';
+
+  @override
+  String get tariffRemoveTier => 'Bỏ bậc';
+
+  @override
+  String get tariffAddVersion => 'Thêm đợt giá mới';
+
+  @override
+  String get tariffRemoveVersion => 'Bỏ đợt giá này';
+
+  @override
+  String get tariffTiersHelp =>
+      'Mức tính cho một tháng. Giá đồng hạng thì chỉ cần một dòng.';
+
+  @override
+  String get assetAdd => 'Thêm tài sản';
+
+  @override
+  String get assetEdit => 'Thông tin tài sản';
+
+  @override
+  String get assetEmpty =>
+      'Lưu đồ đạc, ngày mua và hạn bảo hành để khỏi lục tìm giấy tờ.';
+
+  @override
+  String get assetCategory => 'Loại';
+
+  @override
+  String get assetCatAppliance => 'Điện máy';
+
+  @override
+  String get assetCatElectronics => 'Điện tử';
+
+  @override
+  String get assetCatFurniture => 'Nội thất';
+
+  @override
+  String get assetCatVehicle => 'Xe cộ';
+
+  @override
+  String get assetCatTool => 'Dụng cụ';
+
+  @override
+  String get assetCatOther => 'Khác';
+
+  @override
+  String get assetLocation => 'Vị trí';
+
+  @override
+  String get assetBrand => 'Thương hiệu';
+
+  @override
+  String get assetModel => 'Model';
+
+  @override
+  String get assetSerial => 'Số serial';
+
+  @override
+  String get assetSupplier => 'Nơi mua';
+
+  @override
+  String get assetPurchased => 'Ngày mua';
+
+  @override
+  String get assetPrice => 'Giá mua';
+
+  @override
+  String get assetWarrantyUntil => 'Bảo hành đến';
+
+  @override
+  String get assetWarrantyExpired => 'Đã hết bảo hành';
+
+  @override
+  String get assetNoWarranty => 'Chưa ghi hạn bảo hành';
+
+  @override
+  String get assetDeleteBody =>
+      'Lịch bảo trì và lịch sử sửa chữa của tài sản này cũng bị xóa.';
+
+  @override
+  String get assetServiceCost => 'Tổng chi phí bảo trì, sửa chữa';
+
+  @override
+  String get taskAdd => 'Thêm việc bảo trì';
+
+  @override
+  String get taskEdit => 'Việc bảo trì';
+
+  @override
+  String get taskEmpty =>
+      'Thêm việc lặp lại như vệ sinh máy lạnh hay thay lõi lọc nước. AIO sẽ nhắc khi đến hạn.';
+
+  @override
+  String get taskRepeat => 'Lặp lại';
+
+  @override
+  String get taskOnce => 'Một lần';
+
+  @override
+  String get taskEveryCustom => 'Số tháng';
+
+  @override
+  String get taskNext => 'Lần tới';
+
+  @override
+  String get taskAsset => 'Tài sản';
+
+  @override
+  String get taskFinished => 'Đã xong';
+
+  @override
+  String get taskComplete => 'Đã làm xong';
+
+  @override
+  String get logAdd => 'Ghi sửa chữa';
+
+  @override
+  String get logTitle => 'Nội dung';
+
+  @override
+  String get logDate => 'Ngày làm';
+
+  @override
+  String get logCost => 'Chi phí';
+
+  @override
+  String get logProvider => 'Đơn vị thực hiện';
+
+  @override
+  String get logAddExpense => 'Ghi vào sổ thu chi';
+
+  @override
+  String get logHistory => 'Lịch sử';
+
+  @override
+  String get expenseAdd => 'Thêm khoản thu chi';
+
+  @override
+  String get expenseEdit => 'Khoản thu chi';
+
+  @override
+  String get expenseEmpty => 'Chưa có khoản nào trong tháng này.';
+
+  @override
+  String get expenseKind => 'Loại';
+
+  @override
+  String get expenseOut => 'Chi';
+
+  @override
+  String get expenseIn => 'Thu';
+
+  @override
+  String get expenseAmount => 'Số tiền';
+
+  @override
+  String get expenseDate => 'Ngày';
+
+  @override
+  String get expenseCategory => 'Danh mục';
+
+  @override
+  String get expenseBalance => 'Còn lại';
+
+  @override
+  String get expenseByCategory => 'Theo danh mục';
+
+  @override
+  String get expenseEntries => 'Các khoản';
+
+  @override
+  String get expensePrevMonth => 'Tháng trước';
+
+  @override
+  String get expenseNextMonth => 'Tháng sau';
+
+  @override
+  String get categories => 'Danh mục';
+
+  @override
+  String get categoryAdd => 'Thêm danh mục';
+
+  @override
+  String get catFood => 'Ăn uống';
+
+  @override
+  String get catTransport => 'Đi lại';
+
+  @override
+  String get catHome => 'Nhà cửa';
+
+  @override
+  String get catUtilities => 'Điện, nước, mạng';
+
+  @override
+  String get catHealth => 'Sức khỏe';
+
+  @override
+  String get catEducation => 'Học hành';
+
+  @override
+  String get catShopping => 'Mua sắm';
+
+  @override
+  String get catLeisure => 'Giải trí';
+
+  @override
+  String get catOtherExpense => 'Chi khác';
+
+  @override
+  String get catSalary => 'Lương';
+
+  @override
+  String get catOtherIncome => 'Thu khác';
+
+  @override
+  String get qrText => 'Nội dung';
+
+  @override
+  String get qrTextHelp => 'Văn bản hoặc đường dẫn';
+
+  @override
+  String get qrScanHelp => 'Đưa mã vào giữa khung hình';
+
+  @override
+  String get qrResult => 'Nội dung mã';
+
+  @override
+  String get qrCopy => 'Sao chép';
+
+  @override
+  String get qrAgain => 'Quét tiếp';
+
+  @override
+  String get qrLinkWarning =>
+      'Đây là đường dẫn. Chỉ mở nếu bạn tin nơi đặt mã này.';
+
+  @override
+  String get qrSave => 'Lưu ảnh PNG';
+
+  @override
+  String get cameraDenied =>
+      'AIO chưa được dùng camera. Hãy cấp quyền trong cài đặt của máy.';
+
+  @override
+  String get cameraUnavailable => 'Không mở được camera trên máy này';
+
+  @override
+  String remindMeter(String name) {
+    return 'Ghi chỉ số: $name';
+  }
+
+  @override
+  String remindMaintenance(String name) {
+    return 'Bảo trì: $name';
+  }
+
+  @override
+  String remindWarranty(String name) {
+    return 'Sắp hết bảo hành: $name';
+  }
+
+  @override
+  String get notifyChannel => 'Nhắc việc nhà';
+
+  @override
+  String get notifyTitle => 'Bật thông báo nhắc việc?';
+
+  @override
+  String get notifyBody =>
+      'AIO gửi thông báo lúc 9 giờ sáng vào ngày cần làm. Thông báo được tạo ngay trên máy, không qua Internet.';
+
+  @override
+  String get notifyLater => 'Để sau';
+
+  @override
+  String get notifyEnable => 'Bật';
+
+  @override
+  String get settingsReminders => 'Thông báo nhắc việc';
+
+  @override
+  String get settingsRemindersHelp => 'Ghi chỉ số, bảo trì, hết bảo hành';
+
+  @override
+  String get settingsRemindersDenied =>
+      'Hệ thống đang chặn thông báo của AIO. Hãy cho phép trong cài đặt của máy.';
+
+  @override
+  String get settingsData => 'Dữ liệu';
+
+  @override
+  String get settingsDataHelp =>
+      'Dữ liệu chỉ nằm trên máy này. Hãy sao lưu trước khi đổi máy hoặc gỡ ứng dụng.';
+
+  @override
+  String get backupExport => 'Sao lưu ra file';
+
+  @override
+  String get backupExportHelp => 'File được mã hóa bằng mật khẩu của bạn';
+
+  @override
+  String get backupImport => 'Khôi phục từ file';
+
+  @override
+  String get backupImportHelp => 'Thay toàn bộ dữ liệu hiện có';
+
+  @override
+  String get backupPassword => 'Mật khẩu sao lưu';
+
+  @override
+  String get backupPasswordNew =>
+      'Quên mật khẩu này thì không mở lại được file. Không ai khôi phục giúp bạn được.';
+
+  @override
+  String get backupPasswordRepeat => 'Nhập lại mật khẩu';
+
+  @override
+  String get backupPasswordMismatch => 'Hai mật khẩu không giống nhau';
+
+  @override
+  String get backupImportTitle => 'Thay toàn bộ dữ liệu?';
+
+  @override
+  String get backupImportBody =>
+      'Dữ liệu hiện có trên máy sẽ được thay bằng dữ liệu trong file.';
+
+  @override
+  String get backupImportAction => 'Khôi phục';
+
+  @override
+  String get backupDone => 'Đã sao lưu';
+
+  @override
+  String get backupRestored => 'Đã khôi phục dữ liệu';
+
+  @override
+  String get eraseAll => 'Xóa toàn bộ dữ liệu';
+
+  @override
+  String get eraseAllBody =>
+      'Mọi công tơ, tài sản, thu chi và cài đặt sẽ mất vĩnh viễn, kể cả các bản sao trên máy này.';
+
+  @override
+  String get eraseDone => 'Đã xóa toàn bộ dữ liệu';
+
+  @override
+  String get about => 'Giới thiệu';
+
+  @override
+  String get aboutPrivacy =>
+      'AIO không kết nối Internet, không có quảng cáo và không thu thập dữ liệu.';
+
+  @override
+  String get licenses => 'Giấy phép mã nguồn mở';
+
+  @override
+  String dateTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateParts(int years, int months, int days) {
+    return '$years năm $months tháng $days ngày';
+  }
+
+  @override
+  String dateWeekdayCount(int count) {
+    return '$count ngày làm việc';
+  }
+
+  @override
+  String zoneAhead(String hours) {
+    return 'Nhanh hơn $hours';
+  }
+
+  @override
+  String zoneBehind(String hours) {
+    return 'Chậm hơn $hours';
+  }
+
+  @override
+  String billTier(int tier) {
+    return 'Bậc $tier';
+  }
+
+  @override
+  String billVat(String percent) {
+    return 'VAT $percent%';
+  }
+
+  @override
+  String billFrom(String date) {
+    return 'Giá từ $date';
+  }
+
+  @override
+  String loanMonth(int month) {
+    return 'Tháng $month';
+  }
+
+  @override
+  String growthYear(int year) {
+    return 'Năm $year';
+  }
+
+  @override
+  String priceItem(int index) {
+    return 'Sản phẩm $index';
+  }
+
+  @override
+  String priceMore(String percent) {
+    return 'Đắt hơn $percent%';
+  }
+
+  @override
+  String periodRange(String from, String to, int days) {
+    return '$from đến $to, $days ngày';
+  }
+
+  @override
+  String periodUp(String percent) {
+    return 'Tăng $percent% so với kỳ trước';
+  }
+
+  @override
+  String periodDown(String percent) {
+    return 'Giảm $percent% so với kỳ trước';
+  }
+
+  @override
+  String readingPrevious(String value, String date) {
+    return 'Lần trước: $value ngày $date';
+  }
+
+  @override
+  String assetWarrantyLeft(int days) {
+    return 'Còn bảo hành $days ngày';
+  }
+
+  @override
+  String taskEvery(int months) {
+    return 'Mỗi $months tháng';
+  }
+
+  @override
+  String dueIn(int days) {
+    return 'Còn $days ngày';
+  }
+
+  @override
+  String dueLate(int days) {
+    return 'Quá hạn $days ngày';
+  }
+
+  @override
+  String dayOfMonth(int day) {
+    return 'Ngày $day';
+  }
 }

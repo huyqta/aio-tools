@@ -11,4 +11,6 @@ GeneratedPluginRegistrant.java
 # See https://flutter.dev/to/reference-keystore
 key.properties
 **/*.keystore
+# Khóa công khai, chỉ ký bản thử nghiệm để cài đè được. Không dùng cho cửa hàng.
+!app/test-signing.keystore
 **/*.jks

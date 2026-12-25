@@ -306,4 +306,1228 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitTebibyte => 'Tebibyte';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get deleteTitle => 'Delete this item?';
+
+  @override
+  String get deleteBody => 'This cannot be undone.';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get favoriteAdd => 'Add to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String get searchHint => 'Search tools';
+
+  @override
+  String get searchEmpty => 'No matching tool';
+
+  @override
+  String get sectionUpcoming => 'Upcoming';
+
+  @override
+  String get sectionFavorites => 'Favorites';
+
+  @override
+  String get sectionRecent => 'Recent';
+
+  @override
+  String get categoryHome => 'Home';
+
+  @override
+  String get categoryMoney => 'Money';
+
+  @override
+  String get categoryCalculate => 'Calculate';
+
+  @override
+  String get categoryConvert => 'Convert units';
+
+  @override
+  String get categoryScan => 'Scan and create codes';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get errRequired => 'This is required';
+
+  @override
+  String get errMustBePositive => 'Must be greater than 0';
+
+  @override
+  String get errNegative => 'Cannot be negative';
+
+  @override
+  String get errOutOfRange => 'This value is out of range';
+
+  @override
+  String get errInvalidDate => 'Invalid date';
+
+  @override
+  String get errDateOrder => 'This date must be after the start date';
+
+  @override
+  String get errFutureDate => 'The date cannot be in the future';
+
+  @override
+  String get errDuplicateDate => 'There is already an entry for this date';
+
+  @override
+  String get errReadingTooLow =>
+      'Lower than the previous reading. If the meter was replaced, turn on \"New meter\".';
+
+  @override
+  String get errReadingTooHigh => 'Higher than the next reading';
+
+  @override
+  String get errInvalidTiers => 'Limits must increase';
+
+  @override
+  String get errInUse => 'This item is in use and cannot be deleted';
+
+  @override
+  String get errNotFound => 'This item no longer exists';
+
+  @override
+  String get errWeakPassword => 'Use at least 8 characters';
+
+  @override
+  String get errWrongPassword => 'Wrong password, or the file was changed';
+
+  @override
+  String get errBadBackup => 'This is not an AIO backup file';
+
+  @override
+  String get errNewerData =>
+      'This data was created by a newer version of AIO. Please update the app.';
+
+  @override
+  String get errStorage =>
+      'Data could not be saved. Check the free space on your device.';
+
+  @override
+  String get errTriangle => 'These sides do not form a triangle';
+
+  @override
+  String get errDifferentKind =>
+      'Only items of the same kind can be compared: weight, volume or count';
+
+  @override
+  String get toolDate => 'Date calculator';
+
+  @override
+  String get toolTimeZone => 'Time zones';
+
+  @override
+  String get toolArea => 'Area';
+
+  @override
+  String get toolVolume => 'Volume';
+
+  @override
+  String get toolEnergy => 'Appliance energy';
+
+  @override
+  String get toolElectricityBill => 'Electricity bill';
+
+  @override
+  String get toolLoan => 'Loan calculator';
+
+  @override
+  String get toolCompound => 'Compound interest';
+
+  @override
+  String get toolUnitPrice => 'Compare prices';
+
+  @override
+  String get toolElectricity => 'Electricity tracker';
+
+  @override
+  String get toolWater => 'Water tracker';
+
+  @override
+  String get toolAssets => 'Assets and warranties';
+
+  @override
+  String get toolMaintenance => 'Maintenance';
+
+  @override
+  String get toolExpenses => 'Income and expenses';
+
+  @override
+  String get toolQrScan => 'Scan QR code';
+
+  @override
+  String get toolQrCreate => 'Create QR code';
+
+  @override
+  String get kwDate =>
+      'days between add subtract weeks months years age countdown working days calendar khoang cach ngay';
+
+  @override
+  String get kwTimeZone => 'world clock hours difference abroad mui gio';
+
+  @override
+  String get kwArea =>
+      'square meter m2 room floor tile paint wall circle triangle rectangle perimeter dien tich';
+
+  @override
+  String get kwVolume =>
+      'cubic meter m3 liter tank box room cylinder sphere wall the tich';
+
+  @override
+  String get kwEnergy =>
+      'power watt kwh air conditioner fridge device cost per month dien nang';
+
+  @override
+  String get kwElectricityBill => 'kwh evn tier price cost tien dien';
+
+  @override
+  String get kwLoan =>
+      'bank mortgage installment interest rate house car debt khoan vay';
+
+  @override
+  String get kwCompound => 'savings deposit invest interest growth lai kep';
+
+  @override
+  String get kwUnitPrice =>
+      'price per unit cheaper supermarket shopping so sanh gia';
+
+  @override
+  String get kwElectricity => 'meter reading kwh usage bill cong to dien';
+
+  @override
+  String get kwWater => 'meter reading usage bill cubic dong ho nuoc';
+
+  @override
+  String get kwAssets =>
+      'inventory device furniture warranty expiry serial purchase tai san bao hanh';
+
+  @override
+  String get kwMaintenance =>
+      'schedule clean air conditioner filter replace repair remind oil bao tri';
+
+  @override
+  String get kwExpenses =>
+      'spending money salary budget category ledger chi tieu';
+
+  @override
+  String get kwQrScan => 'scanner barcode camera read quet ma';
+
+  @override
+  String get kwQrCreate => 'generate qr link wifi text tao ma';
+
+  @override
+  String get kwConvert => 'convert to into change doi don vi';
+
+  @override
+  String get kwLength =>
+      'meter m cm mm km feet foot ft inch in yard mile nautical';
+
+  @override
+  String get kwMass => 'weight kg gram g ton pound lb ounce oz gold';
+
+  @override
+  String get kwAreaUnit => 'm2 hectare ha acre km2 sao';
+
+  @override
+  String get kwVolumeUnit =>
+      'liter ml gallon cup tablespoon teaspoon tbsp tsp m3';
+
+  @override
+  String get kwTemperature => 'degree fahrenheit celsius kelvin fever';
+
+  @override
+  String get kwPressure => 'bar psi pa atm tire pump mmhg blood';
+
+  @override
+  String get kwSpeed => 'velocity km/h m/s mph knot';
+
+  @override
+  String get kwEnergyUnit => 'kwh calorie kcal joule btu';
+
+  @override
+  String get kwData => 'storage byte kb mb gb tb gib bit';
+
+  @override
+  String get dateModeDifference => 'Difference';
+
+  @override
+  String get dateModeAdd => 'Add, subtract';
+
+  @override
+  String get dateStart => 'From';
+
+  @override
+  String get dateEnd => 'To';
+
+  @override
+  String get dateIncludeEnd => 'Include the last day';
+
+  @override
+  String get dateWeekdays => 'Monday to Friday, holidays not removed';
+
+  @override
+  String get dateAdd => 'Add';
+
+  @override
+  String get dateSubtract => 'Subtract';
+
+  @override
+  String get dateAmount => 'Amount';
+
+  @override
+  String get dateUnit => 'Unit';
+
+  @override
+  String get unitDay => 'Days';
+
+  @override
+  String get unitWeek => 'Weeks';
+
+  @override
+  String get unitMonth => 'Months';
+
+  @override
+  String get unitYear => 'Years';
+
+  @override
+  String get zoneAt => 'Date and time';
+
+  @override
+  String get zoneFrom => 'In';
+
+  @override
+  String get zoneTo => 'Time in';
+
+  @override
+  String get zoneSame => 'Same time';
+
+  @override
+  String get shape => 'Shape';
+
+  @override
+  String get shapeRectangle => 'Rectangle';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeTrapezoid => 'Trapezoid';
+
+  @override
+  String get shapeCircle => 'Circle';
+
+  @override
+  String get shapeRoom => 'Room';
+
+  @override
+  String get shapeBox => 'Box or tank';
+
+  @override
+  String get shapeCylinder => 'Cylinder';
+
+  @override
+  String get shapeSphere => 'Sphere';
+
+  @override
+  String get dimLength => 'Length';
+
+  @override
+  String get dimWidth => 'Width';
+
+  @override
+  String get dimHeight => 'Height';
+
+  @override
+  String get dimSideA => 'Side a';
+
+  @override
+  String get dimSideB => 'Side b';
+
+  @override
+  String get dimSideC => 'Side c';
+
+  @override
+  String get dimBaseA => 'Longer base';
+
+  @override
+  String get dimBaseB => 'Shorter base';
+
+  @override
+  String get dimDiameter => 'Diameter';
+
+  @override
+  String get lengthUnit => 'Unit';
+
+  @override
+  String get measureArea => 'Area';
+
+  @override
+  String get measurePerimeter => 'Perimeter';
+
+  @override
+  String get measureFloor => 'Floor';
+
+  @override
+  String get measureWalls => 'Four walls';
+
+  @override
+  String get measureVolume => 'Volume';
+
+  @override
+  String get measureSurface => 'Surface area';
+
+  @override
+  String get noteRoom =>
+      'Wall area includes doors and windows. Allow extra for waste when buying tiles or paint.';
+
+  @override
+  String get energyWatts => 'Power';
+
+  @override
+  String get energyHours => 'Hours per day';
+
+  @override
+  String get energyDays => 'Days per month';
+
+  @override
+  String get energyCount => 'Number of devices';
+
+  @override
+  String get energyMonthlyUse => 'Household use per month';
+
+  @override
+  String get energyMonthlyUseHelp =>
+      'Enter this to see how much your bill goes up';
+
+  @override
+  String get energyExtraCost => 'Added to your monthly bill, VAT included';
+
+  @override
+  String get energyNote =>
+      'Devices that cycle on and off, such as air conditioners and fridges, usually use less than this.';
+
+  @override
+  String get hoursShort => 'h';
+
+  @override
+  String get billUse => 'Electricity used';
+
+  @override
+  String get billHouseholds => 'Households sharing the meter';
+
+  @override
+  String get billTotal => 'Total';
+
+  @override
+  String get billSubtotal => 'Subtotal';
+
+  @override
+  String get billNote =>
+      'Based on Vietnam\'s official household prices for one full month. Your actual bill may differ slightly.';
+
+  @override
+  String get loanPrincipal => 'Loan amount';
+
+  @override
+  String get loanRate => 'Interest rate per year';
+
+  @override
+  String get loanMonths => 'Term';
+
+  @override
+  String get monthsShort => 'months';
+
+  @override
+  String get loanAnnuity => 'Equal payments';
+
+  @override
+  String get loanEqualPrincipal => 'Reducing balance';
+
+  @override
+  String get loanMonthly => 'Monthly payment';
+
+  @override
+  String get loanFirst => 'First month';
+
+  @override
+  String get loanLast => 'Last month';
+
+  @override
+  String get loanInterest => 'Total interest';
+
+  @override
+  String get loanPaid => 'Total paid';
+
+  @override
+  String get loanSchedule => 'Payment schedule';
+
+  @override
+  String get loanBalance => 'Balance';
+
+  @override
+  String get loanPart => 'Principal';
+
+  @override
+  String get loanInterestShort => 'Interest';
+
+  @override
+  String get loanNote =>
+      'Assumes a fixed rate and no fees. This is not financial advice.';
+
+  @override
+  String get growthPrincipal => 'Starting amount';
+
+  @override
+  String get growthMonthly => 'Monthly contribution';
+
+  @override
+  String get growthYears => 'Years';
+
+  @override
+  String get growthCompounds => 'Compounding';
+
+  @override
+  String get growthEveryMonth => 'Monthly';
+
+  @override
+  String get growthEveryQuarter => 'Quarterly';
+
+  @override
+  String get growthEveryHalf => 'Twice a year';
+
+  @override
+  String get growthEveryYear => 'Yearly';
+
+  @override
+  String get growthFinal => 'Final amount';
+
+  @override
+  String get growthContributed => 'Contributed';
+
+  @override
+  String get growthInterest => 'Interest';
+
+  @override
+  String get growthNote =>
+      'Contributions are added at the end of each month. Tax and inflation are not included.';
+
+  @override
+  String get priceValue => 'Price';
+
+  @override
+  String get priceQuantity => 'Amount';
+
+  @override
+  String get priceAddItem => 'Add item';
+
+  @override
+  String get priceCheapest => 'Cheapest';
+
+  @override
+  String get priceRemove => 'Remove item';
+
+  @override
+  String get unitPiece => 'Piece';
+
+  @override
+  String get unitPieceShort => 'piece';
+
+  @override
+  String get meterAdd => 'Add meter';
+
+  @override
+  String get meterAddWater => 'Add water meter';
+
+  @override
+  String get meterEmpty =>
+      'Add a meter and record it monthly. AIO works out your use and cost.';
+
+  @override
+  String get meterEdit => 'Meter details';
+
+  @override
+  String get meterTariff => 'Price plan';
+
+  @override
+  String get meterRemind => 'Remind me on day';
+
+  @override
+  String get meterRemindOff => 'No reminder';
+
+  @override
+  String get meterDeleteBody =>
+      'All its readings will be deleted too. This cannot be undone.';
+
+  @override
+  String get readingAdd => 'Add reading';
+
+  @override
+  String get readingEdit => 'Edit reading';
+
+  @override
+  String get readingValue => 'Meter reading';
+
+  @override
+  String get readingDate => 'Date';
+
+  @override
+  String get readingIsStart => 'New meter';
+
+  @override
+  String get readingIsStartHelp =>
+      'Turn on if the meter was replaced, so it is not compared with the old one';
+
+  @override
+  String get readingFirst => 'First reading';
+
+  @override
+  String get readingScan => 'Take a photo of the meter';
+
+  @override
+  String get readingPick => 'Choose the number on the meter';
+
+  @override
+  String get readingPickHelp =>
+      'Check it against the meter. The scan can be wrong.';
+
+  @override
+  String get readingScanNone =>
+      'No number found. Move closer and try again, or type it in.';
+
+  @override
+  String get readingFromScan => 'From photo';
+
+  @override
+  String get readingHistory => 'Readings';
+
+  @override
+  String get periodLatest => 'Latest period';
+
+  @override
+  String get periodHistory => 'Use per period';
+
+  @override
+  String get periodDaily => 'Daily average';
+
+  @override
+  String get periodUnusual => 'Much higher than usual';
+
+  @override
+  String get periodNeedTwo => 'Two readings are needed to work out your use.';
+
+  @override
+  String get periodNoPrice => 'No price plan for this period';
+
+  @override
+  String get billDetails => 'Bill details';
+
+  @override
+  String get exportCsv => 'Export CSV file';
+
+  @override
+  String get exported => 'File saved';
+
+  @override
+  String get csvReadOn => 'Date';
+
+  @override
+  String get csvValue => 'Reading';
+
+  @override
+  String get csvUsed => 'Used';
+
+  @override
+  String get csvDays => 'Days';
+
+  @override
+  String get csvSubtotal => 'Before VAT';
+
+  @override
+  String get csvVat => 'VAT';
+
+  @override
+  String get csvTotal => 'Total';
+
+  @override
+  String get csvNote => 'Note';
+
+  @override
+  String get csvCategory => 'Category';
+
+  @override
+  String get csvAmount => 'Amount';
+
+  @override
+  String get tariffs => 'Price plans';
+
+  @override
+  String get tariffBuiltin => 'EVN household electricity';
+
+  @override
+  String get tariffNew => 'Create your own plan';
+
+  @override
+  String get tariffNewHelp => 'For landlord prices or water bills';
+
+  @override
+  String get tariffEdit => 'Your price plan';
+
+  @override
+  String get tariffEffective => 'Effective from';
+
+  @override
+  String get tariffVat => 'VAT';
+
+  @override
+  String get tariffTierLimit => 'Up to';
+
+  @override
+  String get tariffTierLast => 'Everything above';
+
+  @override
+  String get tariffTierPrice => 'Unit price';
+
+  @override
+  String get tariffAddTier => 'Add tier';
+
+  @override
+  String get tariffRemoveTier => 'Remove tier';
+
+  @override
+  String get tariffAddVersion => 'Add a new price period';
+
+  @override
+  String get tariffRemoveVersion => 'Remove this price period';
+
+  @override
+  String get tariffTiersHelp =>
+      'Limits are per month. For a flat price, keep a single row.';
+
+  @override
+  String get assetAdd => 'Add asset';
+
+  @override
+  String get assetEdit => 'Asset details';
+
+  @override
+  String get assetEmpty =>
+      'Keep your things, purchase dates and warranties in one place.';
+
+  @override
+  String get assetCategory => 'Type';
+
+  @override
+  String get assetCatAppliance => 'Appliance';
+
+  @override
+  String get assetCatElectronics => 'Electronics';
+
+  @override
+  String get assetCatFurniture => 'Furniture';
+
+  @override
+  String get assetCatVehicle => 'Vehicle';
+
+  @override
+  String get assetCatTool => 'Tool';
+
+  @override
+  String get assetCatOther => 'Other';
+
+  @override
+  String get assetLocation => 'Location';
+
+  @override
+  String get assetBrand => 'Brand';
+
+  @override
+  String get assetModel => 'Model';
+
+  @override
+  String get assetSerial => 'Serial number';
+
+  @override
+  String get assetSupplier => 'Bought from';
+
+  @override
+  String get assetPurchased => 'Purchase date';
+
+  @override
+  String get assetPrice => 'Price';
+
+  @override
+  String get assetWarrantyUntil => 'Warranty until';
+
+  @override
+  String get assetWarrantyExpired => 'Warranty expired';
+
+  @override
+  String get assetNoWarranty => 'No warranty date';
+
+  @override
+  String get assetDeleteBody =>
+      'Its maintenance plan and repair history will be deleted too.';
+
+  @override
+  String get assetServiceCost => 'Total service cost';
+
+  @override
+  String get taskAdd => 'Add maintenance task';
+
+  @override
+  String get taskEdit => 'Maintenance task';
+
+  @override
+  String get taskEmpty =>
+      'Add recurring jobs such as cleaning the air conditioner. AIO reminds you when they are due.';
+
+  @override
+  String get taskRepeat => 'Repeat';
+
+  @override
+  String get taskOnce => 'Once';
+
+  @override
+  String get taskEveryCustom => 'Months';
+
+  @override
+  String get taskNext => 'Next';
+
+  @override
+  String get taskAsset => 'Asset';
+
+  @override
+  String get taskFinished => 'Done';
+
+  @override
+  String get taskComplete => 'Mark as done';
+
+  @override
+  String get logAdd => 'Add repair';
+
+  @override
+  String get logTitle => 'What was done';
+
+  @override
+  String get logDate => 'Date';
+
+  @override
+  String get logCost => 'Cost';
+
+  @override
+  String get logProvider => 'Done by';
+
+  @override
+  String get logAddExpense => 'Add to expenses';
+
+  @override
+  String get logHistory => 'History';
+
+  @override
+  String get expenseAdd => 'Add entry';
+
+  @override
+  String get expenseEdit => 'Entry';
+
+  @override
+  String get expenseEmpty => 'No entries this month.';
+
+  @override
+  String get expenseKind => 'Type';
+
+  @override
+  String get expenseOut => 'Expense';
+
+  @override
+  String get expenseIn => 'Income';
+
+  @override
+  String get expenseAmount => 'Amount';
+
+  @override
+  String get expenseDate => 'Date';
+
+  @override
+  String get expenseCategory => 'Category';
+
+  @override
+  String get expenseBalance => 'Balance';
+
+  @override
+  String get expenseByCategory => 'By category';
+
+  @override
+  String get expenseEntries => 'Entries';
+
+  @override
+  String get expensePrevMonth => 'Previous month';
+
+  @override
+  String get expenseNextMonth => 'Next month';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get categoryAdd => 'Add category';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catHome => 'Home';
+
+  @override
+  String get catUtilities => 'Utilities';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catEducation => 'Education';
+
+  @override
+  String get catShopping => 'Shopping';
+
+  @override
+  String get catLeisure => 'Leisure';
+
+  @override
+  String get catOtherExpense => 'Other expense';
+
+  @override
+  String get catSalary => 'Salary';
+
+  @override
+  String get catOtherIncome => 'Other income';
+
+  @override
+  String get qrText => 'Content';
+
+  @override
+  String get qrTextHelp => 'Text or link';
+
+  @override
+  String get qrScanHelp => 'Point the camera at a code';
+
+  @override
+  String get qrResult => 'Code content';
+
+  @override
+  String get qrCopy => 'Copy';
+
+  @override
+  String get qrAgain => 'Scan again';
+
+  @override
+  String get qrLinkWarning =>
+      'This is a link. Only open it if you trust where the code came from.';
+
+  @override
+  String get qrSave => 'Save as PNG';
+
+  @override
+  String get cameraDenied =>
+      'AIO cannot use the camera. Allow it in your device settings.';
+
+  @override
+  String get cameraUnavailable => 'The camera could not be opened';
+
+  @override
+  String remindMeter(String name) {
+    return 'Record meter: $name';
+  }
+
+  @override
+  String remindMaintenance(String name) {
+    return 'Maintenance: $name';
+  }
+
+  @override
+  String remindWarranty(String name) {
+    return 'Warranty ending: $name';
+  }
+
+  @override
+  String get notifyChannel => 'Home reminders';
+
+  @override
+  String get notifyTitle => 'Turn on reminders?';
+
+  @override
+  String get notifyBody =>
+      'AIO sends a notification at 9 am on the day. It is created on your device, without the internet.';
+
+  @override
+  String get notifyLater => 'Not now';
+
+  @override
+  String get notifyEnable => 'Turn on';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsRemindersHelp => 'Meter readings, maintenance, warranties';
+
+  @override
+  String get settingsRemindersDenied =>
+      'Notifications are blocked. Allow them in your device settings.';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get settingsDataHelp =>
+      'Your data is only on this device. Back it up before changing phones or uninstalling.';
+
+  @override
+  String get backupExport => 'Back up to a file';
+
+  @override
+  String get backupExportHelp => 'The file is encrypted with your password';
+
+  @override
+  String get backupImport => 'Restore from a file';
+
+  @override
+  String get backupImportHelp => 'Replaces all current data';
+
+  @override
+  String get backupPassword => 'Backup password';
+
+  @override
+  String get backupPasswordNew =>
+      'If you forget this password, the file cannot be opened. Nobody can recover it for you.';
+
+  @override
+  String get backupPasswordRepeat => 'Repeat password';
+
+  @override
+  String get backupPasswordMismatch => 'The passwords do not match';
+
+  @override
+  String get backupImportTitle => 'Replace all data?';
+
+  @override
+  String get backupImportBody =>
+      'The data on this device will be replaced with the data in the file.';
+
+  @override
+  String get backupImportAction => 'Restore';
+
+  @override
+  String get backupDone => 'Backup saved';
+
+  @override
+  String get backupRestored => 'Data restored';
+
+  @override
+  String get eraseAll => 'Delete all data';
+
+  @override
+  String get eraseAllBody =>
+      'All meters, assets, expenses and settings will be permanently lost, including copies on this device.';
+
+  @override
+  String get eraseDone => 'All data deleted';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get aboutPrivacy =>
+      'AIO does not connect to the internet, show ads or collect data.';
+
+  @override
+  String get licenses => 'Open source licenses';
+
+  @override
+  String dateTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateParts(int years, int months, int days) {
+    return '$years y $months m $days d';
+  }
+
+  @override
+  String dateWeekdayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count working days',
+      one: '1 working day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zoneAhead(String hours) {
+    return '$hours ahead';
+  }
+
+  @override
+  String zoneBehind(String hours) {
+    return '$hours behind';
+  }
+
+  @override
+  String billTier(int tier) {
+    return 'Tier $tier';
+  }
+
+  @override
+  String billVat(String percent) {
+    return 'VAT $percent%';
+  }
+
+  @override
+  String billFrom(String date) {
+    return 'Prices from $date';
+  }
+
+  @override
+  String loanMonth(int month) {
+    return 'Month $month';
+  }
+
+  @override
+  String growthYear(int year) {
+    return 'Year $year';
+  }
+
+  @override
+  String priceItem(int index) {
+    return 'Item $index';
+  }
+
+  @override
+  String priceMore(String percent) {
+    return '$percent% more';
+  }
+
+  @override
+  String periodRange(String from, String to, int days) {
+    return '$from to $to, $days days';
+  }
+
+  @override
+  String periodUp(String percent) {
+    return 'Up $percent% from last period';
+  }
+
+  @override
+  String periodDown(String percent) {
+    return 'Down $percent% from last period';
+  }
+
+  @override
+  String readingPrevious(String value, String date) {
+    return 'Previous: $value on $date';
+  }
+
+  @override
+  String assetWarrantyLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0 of warranty left';
+  }
+
+  @override
+  String taskEvery(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Every $months months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dueIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dueLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayOfMonth(int day) {
+    return 'Day $day';
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../bridge/api/unit_converter.dart';
+import '../../design/layout.dart';
 import '../../design/locale_number.dart';
 import '../../l10n/app_localizations.dart';
 import 'labels.dart';
@@ -32,11 +33,13 @@ class _ConverterPageState extends State<ConverterPage> {
   final _input = TextEditingController(text: '1');
   final _scroll = ScrollController();
   late String _from;
+  late bool _favorite;
   late String _to;
 
   @override
   void initState() {
     super.initState();
+    _favorite = recordUse('unit.${widget.quantity.id}');
     final units = widget.quantity.units;
     final (from, to) =
         defaultUnits[widget.quantity.id] ?? (units.first.id, units.last.id);
@@ -100,6 +103,12 @@ class _ConverterPageState extends State<ConverterPage> {
         title: Text(
           quantityLabel(l10n, widget.quantity.id) ?? widget.quantity.id,
         ),
+        actions: [
+          FavoriteButton(
+            toolId: 'unit.${widget.quantity.id}',
+            initial: _favorite,
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListView(

@@ -1,11 +1,6 @@
 name: iOS
-# Máy macOS đắt gấp khoảng 10 lần Linux, nên không chạy trên mỗi pull request.
+# Android được ưu tiên, nên iOS chỉ chạy khi bấm tay ở tab Actions.
 on:
-  push:
-    branches: [main]
-    paths: ['app/**', 'crates/**', 'Cargo.*', '.github/workflows/ios.yml']
-  schedule:
-    - cron: '0 20 * * 0' # 3 giờ sáng thứ Hai, giờ Việt Nam
   workflow_dispatch:
 
 permissions:

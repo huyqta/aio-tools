@@ -51,7 +51,7 @@ jobs:
           flutter gen-l10n
           git diff --exit-code
           test "$(tr -d '[:space:]' < build/untranslated.json)" = "{}"
-      - run: dart format --output=none --set-exit-if-changed hook lib/design lib/features lib/shell lib/main.dart test integration_test
+      - run: dart format --output=none --set-exit-if-changed hook lib/design lib/features lib/platform lib/shell lib/main.dart test integration_test
         working-directory: app
       - run: flutter analyze
         working-directory: app
@@ -73,14 +73,15 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-      - run: flutter build apk --release
+      - run: flutter build apk --release --split-per-abi
         working-directory: app
-      - run: tools/check_android_so.sh app/build/app/outputs/flutter-apk/app-release.apk
+      - run: tools/check_apk.sh app/build/app/outputs/flutter-apk/app-*-release.apk
+      # Hầu hết điện thoại từ 2017 trở đi dùng bản arm64.
       - uses: actions/upload-artifact@v7
         with:
           name: aio-android
-          path: app/build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
+          path: app/build/app/outputs/flutter-apk/app-arm*-release.apk
+          retention-days: 30
       - name: Bật KVM cho emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -91,5 +92,12 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
-          working-directory: app
-          script: flutter test integration_test
+          script: |
+            tools/smoke_release.sh app/build/app/outputs/flutter-apk/app-x86_64-release.apk smoke
+            cd app && flutter test integration_test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke
+          path: smoke
+          retention-days: 14
