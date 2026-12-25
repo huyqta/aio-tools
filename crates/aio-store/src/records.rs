@@ -1,0 +1,119 @@
+//! Các bản ghi. Ngày là `YYYY-MM-DD`; số đo là số thập phân dạng chuẩn; tiền là số nguyên đồng.
+//! `id` rỗng nghĩa là bản ghi mới, kho lưu trữ sẽ tạo ID.
+//!
+//! Module này chỉ chứa dữ liệu vì bộ sinh cầu nối Flutter đọc nó. Cách lưu nằm ở `entity`.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Utility {
+    Electricity,
+    Water,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReadingSource {
+    Manual,
+    Ocr,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Meter {
+    pub id: String,
+    pub utility: Utility,
+    pub name: String,
+    pub tariff_id: Option<String>,
+    /// Số hộ dùng chung công tơ; định mức mỗi bậc nhân với số này.
+    pub households: u32,
+    /// Ngày trong tháng cần nhắc ghi chỉ số.
+    pub remind_day: Option<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Reading {
+    pub id: String,
+    pub meter_id: String,
+    pub read_on: String,
+    pub value: String,
+    pub is_start: bool,
+    pub source: ReadingSource,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Tariff {
+    pub id: String,
+    pub name: String,
+    pub utility: Utility,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Asset {
+    pub id: String,
+    pub name: String,
+    pub category: String,
+    pub location: String,
+    pub brand: String,
+    pub model: String,
+    pub serial: String,
+    pub supplier: String,
+    pub purchased_on: Option<String>,
+    pub price: Option<i64>,
+    pub warranty_until: Option<String>,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MaintenanceTask {
+    pub id: String,
+    pub asset_id: Option<String>,
+    pub name: String,
+    pub every_months: Option<u32>,
+    pub next_on: Option<String>,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ServiceLog {
+    pub id: String,
+    pub asset_id: Option<String>,
+    pub task_id: Option<String>,
+    pub title: String,
+    pub done_on: String,
+    pub cost: Option<i64>,
+    pub provider: String,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Category {
+    pub id: String,
+    pub name: String,
+    pub is_income: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Transaction {
+    pub id: String,
+    pub is_income: bool,
+    pub amount: i64,
+    pub category_id: String,
+    pub happened_on: String,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TariffTier {
+    pub up_to: Option<String>,
+    pub price: String,
+}
+
+/// Giá có hiệu lực từ một ngày.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TariffVersion {
+    pub id: String,
+    pub tariff_id: String,
+    pub effective_from: String,
+    pub vat_percent: String,
+    pub tiers: Vec<TariffTier>,
+}

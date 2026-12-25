@@ -11,6 +11,14 @@ workspace = true
 
 [dependencies]
 aio-calc.workspace = true
+aio-store.workspace = true
+jiff.workspace = true
+qrcode = { version = "0.15", default-features = false }
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization = "0.1"
 
 [dev-dependencies]
 proptest = "1"
+tempfile = "3"

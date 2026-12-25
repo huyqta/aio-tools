@@ -15,5 +15,6 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 
 [dependencies]
 aio-app.workspace = true
+aio-store.workspace = true
 aio-calc.workspace = true
 flutter_rust_bridge = "=2.13.0"

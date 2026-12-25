@@ -80,6 +80,13 @@ pub fn format(value: f64) -> Decimal {
     }
 }
 
+/// Làm tròn tới `places` chữ số thập phân, dạng thường. Dùng khi độ chính xác của đầu vào
+/// không cho phép nhiều chữ số hơn. `value` phải hữu hạn.
+pub fn format_places(value: f64, places: usize) -> String {
+    let text = trim_zeros(&format!("{value:.places$}"));
+    if text == "-0" { "0".to_owned() } else { text }
+}
+
 fn trim_zeros(text: &str) -> String {
     if text.contains('.') {
         text.trim_end_matches('0').trim_end_matches('.').to_owned()

@@ -3,6 +3,8 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/store.dart';
+import 'api/tools.dart';
 import 'api/unit_converter.dart';
 
 import 'dart:async';
@@ -13,6 +15,9 @@ import 'frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
+import 'third_party/aio_app/model.dart';
+import 'third_party/aio_store/records.dart';
 
 /// Main entrypoint of the Rust API
 class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
@@ -67,7 +72,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 329502547;
+  int get rustContentHash => 860454752;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -79,12 +84,184 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
+  ApplianceEnergy crateApiToolsApplianceEnergy({
+    required String watts,
+    required String hours,
+    required String days,
+    required String count,
+    required String monthlyUse,
+    required String today,
+  });
+
+  AssetDetail crateApiStoreAssetDetail({
+    required String id,
+    required String today,
+  });
+
+  List<GrowthRow> crateApiToolsCalculateGrowth({
+    required String principal,
+    required String monthly,
+    required String rate,
+    required String years,
+    required int compoundsPerYear,
+  });
+
+  LoanResult crateApiToolsCalculateLoan({
+    required String principal,
+    required String rate,
+    required String months,
+    required bool equalPrincipal,
+  });
+
+  List<PriceRank> crateApiToolsComparePrices({required List<PriceItem> items});
+
+  ZoneResult crateApiToolsConvertTimeZone({
+    required String at,
+    required String from,
+    required String to,
+  });
+
   List<Conversion> crateApiUnitConverterConvertToAll({
     required String value,
     required String fromUnit,
   });
 
+  String crateApiToolsDateAdd({
+    required String start,
+    required String amount,
+    required String unit,
+    required bool subtract,
+  });
+
+  DateDifference crateApiToolsDateDifference({
+    required String start,
+    required String end,
+    required bool includeEnd,
+  });
+
+  void crateApiStoreDeleteAsset({required String id});
+
+  void crateApiStoreDeleteCategory({required String id});
+
+  void crateApiStoreDeleteMeter({required String id});
+
+  void crateApiStoreDeleteReading({required String id});
+
+  void crateApiStoreDeleteServiceLog({required String id});
+
+  void crateApiStoreDeleteTariff({required String id});
+
+  void crateApiStoreDeleteTask({required String id});
+
+  void crateApiStoreDeleteTransaction({required String id});
+
+  Future<void> crateApiStoreEraseAll();
+
+  BillView crateApiToolsEstimateElectricity({
+    required String kwh,
+    required String households,
+    required String today,
+  });
+
+  Future<Uint8List> crateApiStoreExportBackup({required String password});
+
+  String crateApiStoreExportExpensesCsv({
+    required List<String> headers,
+    required List<String> categoryIds,
+    required List<String> categoryNames,
+  });
+
+  String crateApiStoreExportMeterCsv({
+    required String id,
+    required List<String> headers,
+  });
+
+  List<String> crateApiStoreFavoriteTools();
+
+  String? crateApiStoreGetSetting({required String key});
+
+  Future<void> crateApiStoreImportBackup({
+    required List<int> file,
+    required String password,
+  });
+
+  List<AssetView> crateApiStoreListAssets({required String today});
+
+  List<CategoryView> crateApiStoreListCategories();
+
+  List<MeterDetail> crateApiStoreListMeters({required Utility utility});
+
   List<QuantityInfo> crateApiUnitConverterListQuantities();
+
+  List<ShapeInfo> crateApiToolsListShapes();
+
+  List<TariffView> crateApiStoreListTariffs({required Utility utility});
+
+  List<MaintenanceTask> crateApiStoreListTasks();
+
+  List<ToolInfo> crateApiToolsListTools();
+
+  String crateApiStoreLogService({
+    required ServiceLog log,
+    required bool addExpense,
+    required String today,
+  });
+
+  List<MeasureResult> crateApiToolsMeasureShape({
+    required String shapeId,
+    required List<String> values,
+    required String unitId,
+  });
+
+  List<String> crateApiToolsMeterCandidates({
+    required List<String> lines,
+    String? previous,
+  });
+
+  MeterDetail crateApiStoreMeterDetail({required String id});
+
+  MonthSummary crateApiStoreMonthSummary({required String month});
+
+  void crateApiStoreOpenStore({required String path});
+
+  List<Reminder> crateApiStorePlanReminders({required String today});
+
+  QrMatrix crateApiToolsQrMatrix({required String text});
+
+  List<String> crateApiStoreRecentTools();
+
+  String crateApiStoreSaveAsset({required Asset asset});
+
+  String crateApiStoreSaveCategory({required Category category});
+
+  String crateApiStoreSaveMeter({required Meter meter});
+
+  String crateApiStoreSaveReading({
+    required Reading reading,
+    required String today,
+  });
+
+  String crateApiStoreSaveTariff({
+    required Tariff tariff,
+    required List<TariffVersion> versions,
+  });
+
+  String crateApiStoreSaveTask({required MaintenanceTask task});
+
+  String crateApiStoreSaveTransaction({required Transaction transaction});
+
+  List<String> crateApiToolsSearchTools({
+    required String query,
+    required List<SearchEntry> entries,
+  });
+
+  void crateApiStoreSetFavorite({required String id, required bool favorite});
+
+  void crateApiStoreSetSetting({required String key, required String value});
+
+  void crateApiStoreTouchTool({required String id});
+
+  List<Reminder> crateApiStoreUpcomingReminders({required String today});
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -94,6 +271,195 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     required super.generalizedFrbRustBinding,
     required super.portManager,
   });
+
+  @override
+  ApplianceEnergy crateApiToolsApplianceEnergy({
+    required String watts,
+    required String hours,
+    required String days,
+    required String count,
+    required String monthlyUse,
+    required String today,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(watts, serializer);
+          sse_encode_String(hours, serializer);
+          sse_encode_String(days, serializer);
+          sse_encode_String(count, serializer);
+          sse_encode_String(monthlyUse, serializer);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_appliance_energy,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsApplianceEnergyConstMeta,
+        argValues: [watts, hours, days, count, monthlyUse, today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsApplianceEnergyConstMeta =>
+      const TaskConstMeta(
+        debugName: "appliance_energy",
+        argNames: ["watts", "hours", "days", "count", "monthlyUse", "today"],
+      );
+
+  @override
+  AssetDetail crateApiStoreAssetDetail({
+    required String id,
+    required String today,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_asset_detail,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreAssetDetailConstMeta,
+        argValues: [id, today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreAssetDetailConstMeta =>
+      const TaskConstMeta(debugName: "asset_detail", argNames: ["id", "today"]);
+
+  @override
+  List<GrowthRow> crateApiToolsCalculateGrowth({
+    required String principal,
+    required String monthly,
+    required String rate,
+    required String years,
+    required int compoundsPerYear,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(principal, serializer);
+          sse_encode_String(monthly, serializer);
+          sse_encode_String(rate, serializer);
+          sse_encode_String(years, serializer);
+          sse_encode_u_32(compoundsPerYear, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_growth_row,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsCalculateGrowthConstMeta,
+        argValues: [principal, monthly, rate, years, compoundsPerYear],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsCalculateGrowthConstMeta =>
+      const TaskConstMeta(
+        debugName: "calculate_growth",
+        argNames: ["principal", "monthly", "rate", "years", "compoundsPerYear"],
+      );
+
+  @override
+  LoanResult crateApiToolsCalculateLoan({
+    required String principal,
+    required String rate,
+    required String months,
+    required bool equalPrincipal,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(principal, serializer);
+          sse_encode_String(rate, serializer);
+          sse_encode_String(months, serializer);
+          sse_encode_bool(equalPrincipal, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_loan_result,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsCalculateLoanConstMeta,
+        argValues: [principal, rate, months, equalPrincipal],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsCalculateLoanConstMeta => const TaskConstMeta(
+    debugName: "calculate_loan",
+    argNames: ["principal", "rate", "months", "equalPrincipal"],
+  );
+
+  @override
+  List<PriceRank> crateApiToolsComparePrices({required List<PriceItem> items}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_price_item(items, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_price_rank,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsComparePricesConstMeta,
+        argValues: [items],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsComparePricesConstMeta =>
+      const TaskConstMeta(debugName: "compare_prices", argNames: ["items"]);
+
+  @override
+  ZoneResult crateApiToolsConvertTimeZone({
+    required String at,
+    required String from,
+    required String to,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(at, serializer);
+          sse_encode_String(from, serializer);
+          sse_encode_String(to, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_zone_result,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsConvertTimeZoneConstMeta,
+        argValues: [at, from, to],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsConvertTimeZoneConstMeta =>
+      const TaskConstMeta(
+        debugName: "convert_time_zone",
+        argNames: ["at", "from", "to"],
+      );
 
   @override
   List<Conversion> crateApiUnitConverterConvertToAll({
@@ -106,7 +472,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(value, serializer);
           sse_encode_String(fromUnit, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_conversion,
@@ -126,12 +492,557 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  String crateApiToolsDateAdd({
+    required String start,
+    required String amount,
+    required String unit,
+    required bool subtract,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(start, serializer);
+          sse_encode_String(amount, serializer);
+          sse_encode_String(unit, serializer);
+          sse_encode_bool(subtract, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsDateAddConstMeta,
+        argValues: [start, amount, unit, subtract],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsDateAddConstMeta => const TaskConstMeta(
+    debugName: "date_add",
+    argNames: ["start", "amount", "unit", "subtract"],
+  );
+
+  @override
+  DateDifference crateApiToolsDateDifference({
+    required String start,
+    required String end,
+    required bool includeEnd,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(start, serializer);
+          sse_encode_String(end, serializer);
+          sse_encode_bool(includeEnd, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_date_difference,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsDateDifferenceConstMeta,
+        argValues: [start, end, includeEnd],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsDateDifferenceConstMeta =>
+      const TaskConstMeta(
+        debugName: "date_difference",
+        argNames: ["start", "end", "includeEnd"],
+      );
+
+  @override
+  void crateApiStoreDeleteAsset({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 10)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteAssetConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteAssetConstMeta =>
+      const TaskConstMeta(debugName: "delete_asset", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteCategory({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 11)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteCategoryConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteCategoryConstMeta =>
+      const TaskConstMeta(debugName: "delete_category", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteMeter({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 12)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteMeterConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteMeterConstMeta =>
+      const TaskConstMeta(debugName: "delete_meter", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteReading({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteReadingConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteReadingConstMeta =>
+      const TaskConstMeta(debugName: "delete_reading", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteServiceLog({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 14)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteServiceLogConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteServiceLogConstMeta =>
+      const TaskConstMeta(debugName: "delete_service_log", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteTariff({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 15)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteTariffConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteTariffConstMeta =>
+      const TaskConstMeta(debugName: "delete_tariff", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteTask({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 16)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteTaskConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteTaskConstMeta =>
+      const TaskConstMeta(debugName: "delete_task", argNames: ["id"]);
+
+  @override
+  void crateApiStoreDeleteTransaction({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 17)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreDeleteTransactionConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreDeleteTransactionConstMeta =>
+      const TaskConstMeta(debugName: "delete_transaction", argNames: ["id"]);
+
+  @override
+  Future<void> crateApiStoreEraseAll() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreEraseAllConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreEraseAllConstMeta =>
+      const TaskConstMeta(debugName: "erase_all", argNames: []);
+
+  @override
+  BillView crateApiToolsEstimateElectricity({
+    required String kwh,
+    required String households,
+    required String today,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(kwh, serializer);
+          sse_encode_String(households, serializer);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bill_view,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsEstimateElectricityConstMeta,
+        argValues: [kwh, households, today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsEstimateElectricityConstMeta =>
+      const TaskConstMeta(
+        debugName: "estimate_electricity",
+        argNames: ["kwh", "households", "today"],
+      );
+
+  @override
+  Future<Uint8List> crateApiStoreExportBackup({required String password}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(password, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreExportBackupConstMeta,
+        argValues: [password],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreExportBackupConstMeta =>
+      const TaskConstMeta(debugName: "export_backup", argNames: ["password"]);
+
+  @override
+  String crateApiStoreExportExpensesCsv({
+    required List<String> headers,
+    required List<String> categoryIds,
+    required List<String> categoryNames,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(headers, serializer);
+          sse_encode_list_String(categoryIds, serializer);
+          sse_encode_list_String(categoryNames, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreExportExpensesCsvConstMeta,
+        argValues: [headers, categoryIds, categoryNames],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreExportExpensesCsvConstMeta =>
+      const TaskConstMeta(
+        debugName: "export_expenses_csv",
+        argNames: ["headers", "categoryIds", "categoryNames"],
+      );
+
+  @override
+  String crateApiStoreExportMeterCsv({
+    required String id,
+    required List<String> headers,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          sse_encode_list_String(headers, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 22)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreExportMeterCsvConstMeta,
+        argValues: [id, headers],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreExportMeterCsvConstMeta =>
+      const TaskConstMeta(
+        debugName: "export_meter_csv",
+        argNames: ["id", "headers"],
+      );
+
+  @override
+  List<String> crateApiStoreFavoriteTools() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreFavoriteToolsConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreFavoriteToolsConstMeta =>
+      const TaskConstMeta(debugName: "favorite_tools", argNames: []);
+
+  @override
+  String? crateApiStoreGetSetting({required String key}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(key, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 24)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreGetSettingConstMeta,
+        argValues: [key],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreGetSettingConstMeta =>
+      const TaskConstMeta(debugName: "get_setting", argNames: ["key"]);
+
+  @override
+  Future<void> crateApiStoreImportBackup({
+    required List<int> file,
+    required String password,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(file, serializer);
+          sse_encode_String(password, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreImportBackupConstMeta,
+        argValues: [file, password],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreImportBackupConstMeta => const TaskConstMeta(
+    debugName: "import_backup",
+    argNames: ["file", "password"],
+  );
+
+  @override
+  List<AssetView> crateApiStoreListAssets({required String today}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_asset_view,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreListAssetsConstMeta,
+        argValues: [today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreListAssetsConstMeta =>
+      const TaskConstMeta(debugName: "list_assets", argNames: ["today"]);
+
+  @override
+  List<CategoryView> crateApiStoreListCategories() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_category_view,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreListCategoriesConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreListCategoriesConstMeta =>
+      const TaskConstMeta(debugName: "list_categories", argNames: []);
+
+  @override
+  List<MeterDetail> crateApiStoreListMeters({required Utility utility}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_utility(utility, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_meter_detail,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreListMetersConstMeta,
+        argValues: [utility],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreListMetersConstMeta =>
+      const TaskConstMeta(debugName: "list_meters", argNames: ["utility"]);
+
+  @override
   List<QuantityInfo> crateApiUnitConverterListQuantities() {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_quantity_info,
@@ -147,6 +1058,633 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiUnitConverterListQuantitiesConstMeta =>
       const TaskConstMeta(debugName: "list_quantities", argNames: []);
 
+  @override
+  List<ShapeInfo> crateApiToolsListShapes() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_shape_info,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiToolsListShapesConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsListShapesConstMeta =>
+      const TaskConstMeta(debugName: "list_shapes", argNames: []);
+
+  @override
+  List<TariffView> crateApiStoreListTariffs({required Utility utility}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_utility(utility, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 31)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_tariff_view,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreListTariffsConstMeta,
+        argValues: [utility],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreListTariffsConstMeta =>
+      const TaskConstMeta(debugName: "list_tariffs", argNames: ["utility"]);
+
+  @override
+  List<MaintenanceTask> crateApiStoreListTasks() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 32)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_maintenance_task,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreListTasksConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreListTasksConstMeta =>
+      const TaskConstMeta(debugName: "list_tasks", argNames: []);
+
+  @override
+  List<ToolInfo> crateApiToolsListTools() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_tool_info,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiToolsListToolsConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsListToolsConstMeta =>
+      const TaskConstMeta(debugName: "list_tools", argNames: []);
+
+  @override
+  String crateApiStoreLogService({
+    required ServiceLog log,
+    required bool addExpense,
+    required String today,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_service_log(log, serializer);
+          sse_encode_bool(addExpense, serializer);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 34)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreLogServiceConstMeta,
+        argValues: [log, addExpense, today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreLogServiceConstMeta => const TaskConstMeta(
+    debugName: "log_service",
+    argNames: ["log", "addExpense", "today"],
+  );
+
+  @override
+  List<MeasureResult> crateApiToolsMeasureShape({
+    required String shapeId,
+    required List<String> values,
+    required String unitId,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(shapeId, serializer);
+          sse_encode_list_String(values, serializer);
+          sse_encode_String(unitId, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 35)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_measure_result,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsMeasureShapeConstMeta,
+        argValues: [shapeId, values, unitId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsMeasureShapeConstMeta => const TaskConstMeta(
+    debugName: "measure_shape",
+    argNames: ["shapeId", "values", "unitId"],
+  );
+
+  @override
+  List<String> crateApiToolsMeterCandidates({
+    required List<String> lines,
+    String? previous,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(lines, serializer);
+          sse_encode_opt_String(previous, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 36)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiToolsMeterCandidatesConstMeta,
+        argValues: [lines, previous],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsMeterCandidatesConstMeta =>
+      const TaskConstMeta(
+        debugName: "meter_candidates",
+        argNames: ["lines", "previous"],
+      );
+
+  @override
+  MeterDetail crateApiStoreMeterDetail({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 37)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_meter_detail,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreMeterDetailConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreMeterDetailConstMeta =>
+      const TaskConstMeta(debugName: "meter_detail", argNames: ["id"]);
+
+  @override
+  MonthSummary crateApiStoreMonthSummary({required String month}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(month, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 38)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_month_summary,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreMonthSummaryConstMeta,
+        argValues: [month],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreMonthSummaryConstMeta =>
+      const TaskConstMeta(debugName: "month_summary", argNames: ["month"]);
+
+  @override
+  void crateApiStoreOpenStore({required String path}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(path, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 39)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreOpenStoreConstMeta,
+        argValues: [path],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreOpenStoreConstMeta =>
+      const TaskConstMeta(debugName: "open_store", argNames: ["path"]);
+
+  @override
+  List<Reminder> crateApiStorePlanReminders({required String today}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 40)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_reminder,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStorePlanRemindersConstMeta,
+        argValues: [today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStorePlanRemindersConstMeta =>
+      const TaskConstMeta(debugName: "plan_reminders", argNames: ["today"]);
+
+  @override
+  QrMatrix crateApiToolsQrMatrix({required String text}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(text, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 41)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_qr_matrix,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiToolsQrMatrixConstMeta,
+        argValues: [text],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsQrMatrixConstMeta =>
+      const TaskConstMeta(debugName: "qr_matrix", argNames: ["text"]);
+
+  @override
+  List<String> crateApiStoreRecentTools() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 42)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreRecentToolsConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreRecentToolsConstMeta =>
+      const TaskConstMeta(debugName: "recent_tools", argNames: []);
+
+  @override
+  String crateApiStoreSaveAsset({required Asset asset}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_asset(asset, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveAssetConstMeta,
+        argValues: [asset],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveAssetConstMeta =>
+      const TaskConstMeta(debugName: "save_asset", argNames: ["asset"]);
+
+  @override
+  String crateApiStoreSaveCategory({required Category category}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_category(category, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 44)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveCategoryConstMeta,
+        argValues: [category],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveCategoryConstMeta =>
+      const TaskConstMeta(debugName: "save_category", argNames: ["category"]);
+
+  @override
+  String crateApiStoreSaveMeter({required Meter meter}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_meter(meter, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 45)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveMeterConstMeta,
+        argValues: [meter],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveMeterConstMeta =>
+      const TaskConstMeta(debugName: "save_meter", argNames: ["meter"]);
+
+  @override
+  String crateApiStoreSaveReading({
+    required Reading reading,
+    required String today,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_reading(reading, serializer);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveReadingConstMeta,
+        argValues: [reading, today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveReadingConstMeta => const TaskConstMeta(
+    debugName: "save_reading",
+    argNames: ["reading", "today"],
+  );
+
+  @override
+  String crateApiStoreSaveTariff({
+    required Tariff tariff,
+    required List<TariffVersion> versions,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_tariff(tariff, serializer);
+          sse_encode_list_tariff_version(versions, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveTariffConstMeta,
+        argValues: [tariff, versions],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveTariffConstMeta => const TaskConstMeta(
+    debugName: "save_tariff",
+    argNames: ["tariff", "versions"],
+  );
+
+  @override
+  String crateApiStoreSaveTask({required MaintenanceTask task}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_maintenance_task(task, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 48)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveTaskConstMeta,
+        argValues: [task],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveTaskConstMeta =>
+      const TaskConstMeta(debugName: "save_task", argNames: ["task"]);
+
+  @override
+  String crateApiStoreSaveTransaction({required Transaction transaction}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_transaction(transaction, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 49)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSaveTransactionConstMeta,
+        argValues: [transaction],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSaveTransactionConstMeta =>
+      const TaskConstMeta(
+        debugName: "save_transaction",
+        argNames: ["transaction"],
+      );
+
+  @override
+  List<String> crateApiToolsSearchTools({
+    required String query,
+    required List<SearchEntry> entries,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(query, serializer);
+          sse_encode_list_search_entry(entries, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 50)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiToolsSearchToolsConstMeta,
+        argValues: [query, entries],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiToolsSearchToolsConstMeta => const TaskConstMeta(
+    debugName: "search_tools",
+    argNames: ["query", "entries"],
+  );
+
+  @override
+  void crateApiStoreSetFavorite({required String id, required bool favorite}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          sse_encode_bool(favorite, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 51)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSetFavoriteConstMeta,
+        argValues: [id, favorite],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSetFavoriteConstMeta => const TaskConstMeta(
+    debugName: "set_favorite",
+    argNames: ["id", "favorite"],
+  );
+
+  @override
+  void crateApiStoreSetSetting({required String key, required String value}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(key, serializer);
+          sse_encode_String(value, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 52)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreSetSettingConstMeta,
+        argValues: [key, value],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreSetSettingConstMeta =>
+      const TaskConstMeta(debugName: "set_setting", argNames: ["key", "value"]);
+
+  @override
+  void crateApiStoreTouchTool({required String id}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(id, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 53)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreTouchToolConstMeta,
+        argValues: [id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreTouchToolConstMeta =>
+      const TaskConstMeta(debugName: "touch_tool", argNames: ["id"]);
+
+  @override
+  List<Reminder> crateApiStoreUpcomingReminders({required String today}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(today, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 54)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_reminder,
+          decodeErrorData: sse_decode_app_error,
+        ),
+        constMeta: kCrateApiStoreUpcomingRemindersConstMeta,
+        argValues: [today],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiStoreUpcomingRemindersConstMeta =>
+      const TaskConstMeta(debugName: "upcoming_reminders", argNames: ["today"]);
+
+  @protected
+  int dco_decode_CastedPrimitive_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    throw UnimplementedError(
+      'Not implemented in this codec, please use the other one',
+    );
+  }
+
   @protected
   String dco_decode_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -154,9 +1692,211 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  AppError dco_decode_app_error(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return AppError(
+      code: dco_decode_error_code(arr[0]),
+      field: dco_decode_opt_String(arr[1]),
+    );
+  }
+
+  @protected
+  ApplianceEnergy dco_decode_appliance_energy(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ApplianceEnergy(
+      kwhPerMonth: dco_decode_String(arr[0]),
+      extraCost: dco_decode_opt_String(arr[1]),
+    );
+  }
+
+  @protected
+  Asset dco_decode_asset(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return Asset(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      category: dco_decode_String(arr[2]),
+      location: dco_decode_String(arr[3]),
+      brand: dco_decode_String(arr[4]),
+      model: dco_decode_String(arr[5]),
+      serial: dco_decode_String(arr[6]),
+      supplier: dco_decode_String(arr[7]),
+      purchasedOn: dco_decode_opt_String(arr[8]),
+      price: dco_decode_opt_CastedPrimitive_i_64(arr[9]),
+      warrantyUntil: dco_decode_opt_String(arr[10]),
+      note: dco_decode_String(arr[11]),
+    );
+  }
+
+  @protected
+  AssetDetail dco_decode_asset_detail(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return AssetDetail(
+      asset: dco_decode_asset_view(arr[0]),
+      tasks: dco_decode_list_maintenance_task(arr[1]),
+      logs: dco_decode_list_service_log(arr[2]),
+      totalCost: dco_decode_CastedPrimitive_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  AssetView dco_decode_asset_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return AssetView(
+      asset: dco_decode_asset(arr[0]),
+      warrantyDaysLeft: dco_decode_opt_CastedPrimitive_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  BillLineView dco_decode_bill_line_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return BillLineView(
+      effectiveFrom: dco_decode_String(arr[0]),
+      tier: dco_decode_u_32(arr[1]),
+      quantity: dco_decode_String(arr[2]),
+      price: dco_decode_String(arr[3]),
+      amount: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
+  BillView dco_decode_bill_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return BillView(
+      lines: dco_decode_list_bill_line_view(arr[0]),
+      subtotal: dco_decode_String(arr[1]),
+      vatPercent: dco_decode_String(arr[2]),
+      vat: dco_decode_String(arr[3]),
+      total: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
   bool dco_decode_bool(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as bool;
+  }
+
+  @protected
+  Asset dco_decode_box_autoadd_asset(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_asset(raw);
+  }
+
+  @protected
+  BillView dco_decode_box_autoadd_bill_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_bill_view(raw);
+  }
+
+  @protected
+  Category dco_decode_box_autoadd_category(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_category(raw);
+  }
+
+  @protected
+  MaintenanceTask dco_decode_box_autoadd_maintenance_task(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_maintenance_task(raw);
+  }
+
+  @protected
+  Meter dco_decode_box_autoadd_meter(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_meter(raw);
+  }
+
+  @protected
+  Reading dco_decode_box_autoadd_reading(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_reading(raw);
+  }
+
+  @protected
+  ServiceLog dco_decode_box_autoadd_service_log(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_service_log(raw);
+  }
+
+  @protected
+  Tariff dco_decode_box_autoadd_tariff(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_tariff(raw);
+  }
+
+  @protected
+  Transaction dco_decode_box_autoadd_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_transaction(raw);
+  }
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  Category dco_decode_category(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return Category(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      isIncome: dco_decode_bool(arr[2]),
+    );
+  }
+
+  @protected
+  CategoryTotal dco_decode_category_total(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CategoryTotal(
+      categoryId: dco_decode_String(arr[0]),
+      isIncome: dco_decode_bool(arr[1]),
+      amount: dco_decode_CastedPrimitive_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  CategoryView dco_decode_category_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return CategoryView(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      isIncome: dco_decode_bool(arr[2]),
+      isBuiltin: dco_decode_bool(arr[3]),
+    );
   }
 
   @protected
@@ -179,15 +1919,146 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DateDifference dco_decode_date_difference(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return DateDifference(
+      totalDays: dco_decode_CastedPrimitive_i_64(arr[0]),
+      years: dco_decode_i_32(arr[1]),
+      months: dco_decode_i_32(arr[2]),
+      days: dco_decode_i_32(arr[3]),
+      weekdays: dco_decode_CastedPrimitive_i_64(arr[4]),
+    );
+  }
+
+  @protected
+  ErrorCode dco_decode_error_code(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ErrorCode.values[raw as int];
+  }
+
+  @protected
+  GrowthRow dco_decode_growth_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return GrowthRow(
+      year: dco_decode_u_32(arr[0]),
+      contributed: dco_decode_String(arr[1]),
+      interest: dco_decode_String(arr[2]),
+      balance: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
   int dco_decode_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
   }
 
   @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeI64(raw);
+  }
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<AssetView> dco_decode_list_asset_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_asset_view).toList();
+  }
+
+  @protected
+  List<BillLineView> dco_decode_list_bill_line_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_bill_line_view).toList();
+  }
+
+  @protected
+  List<bool> dco_decode_list_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_bool).toList();
+  }
+
+  @protected
+  List<CategoryTotal> dco_decode_list_category_total(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_category_total).toList();
+  }
+
+  @protected
+  List<CategoryView> dco_decode_list_category_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_category_view).toList();
+  }
+
+  @protected
   List<Conversion> dco_decode_list_conversion(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_conversion).toList();
+  }
+
+  @protected
+  List<GrowthRow> dco_decode_list_growth_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_growth_row).toList();
+  }
+
+  @protected
+  List<LoanRow> dco_decode_list_loan_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_loan_row).toList();
+  }
+
+  @protected
+  List<MaintenanceTask> dco_decode_list_maintenance_task(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_maintenance_task).toList();
+  }
+
+  @protected
+  List<MeasureResult> dco_decode_list_measure_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_measure_result).toList();
+  }
+
+  @protected
+  List<MeterDetail> dco_decode_list_meter_detail(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_meter_detail).toList();
+  }
+
+  @protected
+  List<MeterPeriod> dco_decode_list_meter_period(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_meter_period).toList();
+  }
+
+  @protected
+  List<PriceItem> dco_decode_list_price_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_price_item).toList();
+  }
+
+  @protected
+  List<PriceRank> dco_decode_list_price_rank(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_price_rank).toList();
+  }
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<int>;
   }
 
   @protected
@@ -203,9 +2074,252 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<Reading> dco_decode_list_reading(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_reading).toList();
+  }
+
+  @protected
+  List<Reminder> dco_decode_list_reminder(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_reminder).toList();
+  }
+
+  @protected
+  List<SearchEntry> dco_decode_list_search_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_search_entry).toList();
+  }
+
+  @protected
+  List<ServiceLog> dco_decode_list_service_log(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_service_log).toList();
+  }
+
+  @protected
+  List<ShapeInfo> dco_decode_list_shape_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_shape_info).toList();
+  }
+
+  @protected
+  List<TariffTier> dco_decode_list_tariff_tier(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tariff_tier).toList();
+  }
+
+  @protected
+  List<TariffVersion> dco_decode_list_tariff_version(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tariff_version).toList();
+  }
+
+  @protected
+  List<TariffView> dco_decode_list_tariff_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tariff_view).toList();
+  }
+
+  @protected
+  List<ToolInfo> dco_decode_list_tool_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tool_info).toList();
+  }
+
+  @protected
+  List<Transaction> dco_decode_list_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_transaction).toList();
+  }
+
+  @protected
   List<UnitInfo> dco_decode_list_unit_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_unit_info).toList();
+  }
+
+  @protected
+  LoanResult dco_decode_loan_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return LoanResult(
+      firstPayment: dco_decode_String(arr[0]),
+      lastPayment: dco_decode_String(arr[1]),
+      totalInterest: dco_decode_String(arr[2]),
+      totalPaid: dco_decode_String(arr[3]),
+      rows: dco_decode_list_loan_row(arr[4]),
+    );
+  }
+
+  @protected
+  LoanRow dco_decode_loan_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return LoanRow(
+      month: dco_decode_u_32(arr[0]),
+      payment: dco_decode_String(arr[1]),
+      principal: dco_decode_String(arr[2]),
+      interest: dco_decode_String(arr[3]),
+      balance: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
+  MaintenanceTask dco_decode_maintenance_task(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return MaintenanceTask(
+      id: dco_decode_String(arr[0]),
+      assetId: dco_decode_opt_String(arr[1]),
+      name: dco_decode_String(arr[2]),
+      everyMonths: dco_decode_opt_box_autoadd_u_32(arr[3]),
+      nextOn: dco_decode_opt_String(arr[4]),
+      note: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
+  MeasureResult dco_decode_measure_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return MeasureResult(
+      id: dco_decode_String(arr[0]),
+      symbol: dco_decode_String(arr[1]),
+      value: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  Meter dco_decode_meter(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return Meter(
+      id: dco_decode_String(arr[0]),
+      utility: dco_decode_utility(arr[1]),
+      name: dco_decode_String(arr[2]),
+      tariffId: dco_decode_opt_String(arr[3]),
+      households: dco_decode_u_32(arr[4]),
+      remindDay: dco_decode_opt_box_autoadd_u_32(arr[5]),
+    );
+  }
+
+  @protected
+  MeterDetail dco_decode_meter_detail(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return MeterDetail(
+      meter: dco_decode_meter(arr[0]),
+      readings: dco_decode_list_reading(arr[1]),
+      periods: dco_decode_list_meter_period(arr[2]),
+    );
+  }
+
+  @protected
+  MeterPeriod dco_decode_meter_period(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return MeterPeriod(
+      fromDay: dco_decode_String(arr[0]),
+      toDay: dco_decode_String(arr[1]),
+      days: dco_decode_CastedPrimitive_i_64(arr[2]),
+      used: dco_decode_String(arr[3]),
+      dailyAverage: dco_decode_String(arr[4]),
+      bill: dco_decode_opt_box_autoadd_bill_view(arr[5]),
+      changePercent: dco_decode_opt_String(arr[6]),
+      isUnusual: dco_decode_bool(arr[7]),
+    );
+  }
+
+  @protected
+  MonthSummary dco_decode_month_summary(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return MonthSummary(
+      income: dco_decode_CastedPrimitive_i_64(arr[0]),
+      expense: dco_decode_CastedPrimitive_i_64(arr[1]),
+      byCategory: dco_decode_list_category_total(arr[2]),
+      transactions: dco_decode_list_transaction(arr[3]),
+    );
+  }
+
+  @protected
+  int? dco_decode_opt_CastedPrimitive_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_CastedPrimitive_i_64(raw);
+  }
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  BillView? dco_decode_opt_box_autoadd_bill_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_bill_view(raw);
+  }
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
+  }
+
+  @protected
+  PriceItem dco_decode_price_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return PriceItem(
+      price: dco_decode_String(arr[0]),
+      quantity: dco_decode_String(arr[1]),
+      unitId: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  PriceRank dco_decode_price_rank(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return PriceRank(
+      unitPrice: dco_decode_String(arr[0]),
+      per: dco_decode_String(arr[1]),
+      isCheapest: dco_decode_bool(arr[2]),
+      percentMore: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
+  QrMatrix dco_decode_qr_matrix(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return QrMatrix(
+      size: dco_decode_u_32(arr[0]),
+      modules: dco_decode_list_bool(arr[1]),
+    );
   }
 
   @protected
@@ -219,6 +2333,184 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       allowsNegative: dco_decode_bool(arr[1]),
       units: dco_decode_list_unit_info(arr[2]),
     );
+  }
+
+  @protected
+  Reading dco_decode_reading(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return Reading(
+      id: dco_decode_String(arr[0]),
+      meterId: dco_decode_String(arr[1]),
+      readOn: dco_decode_String(arr[2]),
+      value: dco_decode_String(arr[3]),
+      isStart: dco_decode_bool(arr[4]),
+      source: dco_decode_reading_source(arr[5]),
+      note: dco_decode_String(arr[6]),
+    );
+  }
+
+  @protected
+  ReadingSource dco_decode_reading_source(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReadingSource.values[raw as int];
+  }
+
+  @protected
+  Reminder dco_decode_reminder(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return Reminder(
+      kind: dco_decode_reminder_kind(arr[0]),
+      targetId: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      dueOn: dco_decode_String(arr[3]),
+      notifyOn: dco_decode_String(arr[4]),
+      daysLeft: dco_decode_CastedPrimitive_i_64(arr[5]),
+    );
+  }
+
+  @protected
+  ReminderKind dco_decode_reminder_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReminderKind.values[raw as int];
+  }
+
+  @protected
+  SearchEntry dco_decode_search_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return SearchEntry(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      keywords: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  ServiceLog dco_decode_service_log(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return ServiceLog(
+      id: dco_decode_String(arr[0]),
+      assetId: dco_decode_opt_String(arr[1]),
+      taskId: dco_decode_opt_String(arr[2]),
+      title: dco_decode_String(arr[3]),
+      doneOn: dco_decode_String(arr[4]),
+      cost: dco_decode_opt_CastedPrimitive_i_64(arr[5]),
+      provider: dco_decode_String(arr[6]),
+      note: dco_decode_String(arr[7]),
+    );
+  }
+
+  @protected
+  ShapeInfo dco_decode_shape_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ShapeInfo(
+      id: dco_decode_String(arr[0]),
+      isSolid: dco_decode_bool(arr[1]),
+      dimensions: dco_decode_list_String(arr[2]),
+    );
+  }
+
+  @protected
+  Tariff dco_decode_tariff(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return Tariff(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      utility: dco_decode_utility(arr[2]),
+    );
+  }
+
+  @protected
+  TariffTier dco_decode_tariff_tier(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return TariffTier(
+      upTo: dco_decode_opt_String(arr[0]),
+      price: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  TariffVersion dco_decode_tariff_version(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return TariffVersion(
+      id: dco_decode_String(arr[0]),
+      tariffId: dco_decode_String(arr[1]),
+      effectiveFrom: dco_decode_String(arr[2]),
+      vatPercent: dco_decode_String(arr[3]),
+      tiers: dco_decode_list_tariff_tier(arr[4]),
+    );
+  }
+
+  @protected
+  TariffView dco_decode_tariff_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return TariffView(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      utility: dco_decode_utility(arr[2]),
+      isBuiltin: dco_decode_bool(arr[3]),
+      versions: dco_decode_list_tariff_version(arr[4]),
+    );
+  }
+
+  @protected
+  ToolInfo dco_decode_tool_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ToolInfo(
+      id: dco_decode_String(arr[0]),
+      category: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  Transaction dco_decode_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return Transaction(
+      id: dco_decode_String(arr[0]),
+      isIncome: dco_decode_bool(arr[1]),
+      amount: dco_decode_CastedPrimitive_i_64(arr[2]),
+      categoryId: dco_decode_String(arr[3]),
+      happenedOn: dco_decode_String(arr[4]),
+      note: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
+  int dco_decode_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
   }
 
   @protected
@@ -246,6 +2538,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  Utility dco_decode_utility(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return Utility.values[raw as int];
+  }
+
+  @protected
+  ZoneResult dco_decode_zone_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ZoneResult(
+      localTime: dco_decode_String(arr[0]),
+      differenceMinutes: dco_decode_i_32(arr[1]),
+    );
+  }
+
+  @protected
+  int sse_decode_CastedPrimitive_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_64(deserializer);
+    return inner.toInt();
+  }
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_prim_u_8_strict(deserializer);
@@ -253,9 +2570,217 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  AppError sse_decode_app_error(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_code = sse_decode_error_code(deserializer);
+    var var_field = sse_decode_opt_String(deserializer);
+    return AppError(code: var_code, field: var_field);
+  }
+
+  @protected
+  ApplianceEnergy sse_decode_appliance_energy(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kwhPerMonth = sse_decode_String(deserializer);
+    var var_extraCost = sse_decode_opt_String(deserializer);
+    return ApplianceEnergy(
+      kwhPerMonth: var_kwhPerMonth,
+      extraCost: var_extraCost,
+    );
+  }
+
+  @protected
+  Asset sse_decode_asset(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_category = sse_decode_String(deserializer);
+    var var_location = sse_decode_String(deserializer);
+    var var_brand = sse_decode_String(deserializer);
+    var var_model = sse_decode_String(deserializer);
+    var var_serial = sse_decode_String(deserializer);
+    var var_supplier = sse_decode_String(deserializer);
+    var var_purchasedOn = sse_decode_opt_String(deserializer);
+    var var_price = sse_decode_opt_CastedPrimitive_i_64(deserializer);
+    var var_warrantyUntil = sse_decode_opt_String(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return Asset(
+      id: var_id,
+      name: var_name,
+      category: var_category,
+      location: var_location,
+      brand: var_brand,
+      model: var_model,
+      serial: var_serial,
+      supplier: var_supplier,
+      purchasedOn: var_purchasedOn,
+      price: var_price,
+      warrantyUntil: var_warrantyUntil,
+      note: var_note,
+    );
+  }
+
+  @protected
+  AssetDetail sse_decode_asset_detail(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_asset = sse_decode_asset_view(deserializer);
+    var var_tasks = sse_decode_list_maintenance_task(deserializer);
+    var var_logs = sse_decode_list_service_log(deserializer);
+    var var_totalCost = sse_decode_CastedPrimitive_i_64(deserializer);
+    return AssetDetail(
+      asset: var_asset,
+      tasks: var_tasks,
+      logs: var_logs,
+      totalCost: var_totalCost,
+    );
+  }
+
+  @protected
+  AssetView sse_decode_asset_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_asset = sse_decode_asset(deserializer);
+    var var_warrantyDaysLeft = sse_decode_opt_CastedPrimitive_i_64(
+      deserializer,
+    );
+    return AssetView(asset: var_asset, warrantyDaysLeft: var_warrantyDaysLeft);
+  }
+
+  @protected
+  BillLineView sse_decode_bill_line_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_effectiveFrom = sse_decode_String(deserializer);
+    var var_tier = sse_decode_u_32(deserializer);
+    var var_quantity = sse_decode_String(deserializer);
+    var var_price = sse_decode_String(deserializer);
+    var var_amount = sse_decode_String(deserializer);
+    return BillLineView(
+      effectiveFrom: var_effectiveFrom,
+      tier: var_tier,
+      quantity: var_quantity,
+      price: var_price,
+      amount: var_amount,
+    );
+  }
+
+  @protected
+  BillView sse_decode_bill_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lines = sse_decode_list_bill_line_view(deserializer);
+    var var_subtotal = sse_decode_String(deserializer);
+    var var_vatPercent = sse_decode_String(deserializer);
+    var var_vat = sse_decode_String(deserializer);
+    var var_total = sse_decode_String(deserializer);
+    return BillView(
+      lines: var_lines,
+      subtotal: var_subtotal,
+      vatPercent: var_vatPercent,
+      vat: var_vat,
+      total: var_total,
+    );
+  }
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint8() != 0;
+  }
+
+  @protected
+  Asset sse_decode_box_autoadd_asset(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_asset(deserializer));
+  }
+
+  @protected
+  BillView sse_decode_box_autoadd_bill_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_bill_view(deserializer));
+  }
+
+  @protected
+  Category sse_decode_box_autoadd_category(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_category(deserializer));
+  }
+
+  @protected
+  MaintenanceTask sse_decode_box_autoadd_maintenance_task(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_maintenance_task(deserializer));
+  }
+
+  @protected
+  Meter sse_decode_box_autoadd_meter(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_meter(deserializer));
+  }
+
+  @protected
+  Reading sse_decode_box_autoadd_reading(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_reading(deserializer));
+  }
+
+  @protected
+  ServiceLog sse_decode_box_autoadd_service_log(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_service_log(deserializer));
+  }
+
+  @protected
+  Tariff sse_decode_box_autoadd_tariff(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_tariff(deserializer));
+  }
+
+  @protected
+  Transaction sse_decode_box_autoadd_transaction(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_transaction(deserializer));
+  }
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_u_32(deserializer));
+  }
+
+  @protected
+  Category sse_decode_category(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_isIncome = sse_decode_bool(deserializer);
+    return Category(id: var_id, name: var_name, isIncome: var_isIncome);
+  }
+
+  @protected
+  CategoryTotal sse_decode_category_total(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_categoryId = sse_decode_String(deserializer);
+    var var_isIncome = sse_decode_bool(deserializer);
+    var var_amount = sse_decode_CastedPrimitive_i_64(deserializer);
+    return CategoryTotal(
+      categoryId: var_categoryId,
+      isIncome: var_isIncome,
+      amount: var_amount,
+    );
+  }
+
+  @protected
+  CategoryView sse_decode_category_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_isIncome = sse_decode_bool(deserializer);
+    var var_isBuiltin = sse_decode_bool(deserializer);
+    return CategoryView(
+      id: var_id,
+      name: var_name,
+      isIncome: var_isIncome,
+      isBuiltin: var_isBuiltin,
+    );
   }
 
   @protected
@@ -279,9 +2804,132 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DateDifference sse_decode_date_difference(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_totalDays = sse_decode_CastedPrimitive_i_64(deserializer);
+    var var_years = sse_decode_i_32(deserializer);
+    var var_months = sse_decode_i_32(deserializer);
+    var var_days = sse_decode_i_32(deserializer);
+    var var_weekdays = sse_decode_CastedPrimitive_i_64(deserializer);
+    return DateDifference(
+      totalDays: var_totalDays,
+      years: var_years,
+      months: var_months,
+      days: var_days,
+      weekdays: var_weekdays,
+    );
+  }
+
+  @protected
+  ErrorCode sse_decode_error_code(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ErrorCode.values[inner];
+  }
+
+  @protected
+  GrowthRow sse_decode_growth_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_year = sse_decode_u_32(deserializer);
+    var var_contributed = sse_decode_String(deserializer);
+    var var_interest = sse_decode_String(deserializer);
+    var var_balance = sse_decode_String(deserializer);
+    return GrowthRow(
+      year: var_year,
+      contributed: var_contributed,
+      interest: var_interest,
+      balance: var_balance,
+    );
+  }
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getInt32();
+  }
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <String>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<AssetView> sse_decode_list_asset_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <AssetView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_asset_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<BillLineView> sse_decode_list_bill_line_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <BillLineView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_bill_line_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<bool> sse_decode_list_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <bool>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_bool(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CategoryTotal> sse_decode_list_category_total(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CategoryTotal>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_category_total(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CategoryView> sse_decode_list_category_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CategoryView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_category_view(deserializer));
+    }
+    return ans_;
   }
 
   @protected
@@ -294,6 +2942,113 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_conversion(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  List<GrowthRow> sse_decode_list_growth_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GrowthRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_growth_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<LoanRow> sse_decode_list_loan_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <LoanRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_loan_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<MaintenanceTask> sse_decode_list_maintenance_task(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <MaintenanceTask>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_maintenance_task(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<MeasureResult> sse_decode_list_measure_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <MeasureResult>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_measure_result(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<MeterDetail> sse_decode_list_meter_detail(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <MeterDetail>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_meter_detail(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<MeterPeriod> sse_decode_list_meter_period(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <MeterPeriod>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_meter_period(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PriceItem> sse_decode_list_price_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PriceItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_price_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PriceRank> sse_decode_list_price_rank(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PriceRank>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_price_rank(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint8List(len_);
   }
 
   @protected
@@ -318,6 +3073,128 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<Reading> sse_decode_list_reading(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Reading>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_reading(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Reminder> sse_decode_list_reminder(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Reminder>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_reminder(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SearchEntry> sse_decode_list_search_entry(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SearchEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_search_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ServiceLog> sse_decode_list_service_log(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ServiceLog>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_service_log(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ShapeInfo> sse_decode_list_shape_info(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ShapeInfo>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_shape_info(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<TariffTier> sse_decode_list_tariff_tier(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TariffTier>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tariff_tier(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<TariffVersion> sse_decode_list_tariff_version(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TariffVersion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tariff_version(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<TariffView> sse_decode_list_tariff_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TariffView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tariff_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ToolInfo> sse_decode_list_tool_info(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ToolInfo>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tool_info(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Transaction> sse_decode_list_transaction(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Transaction>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_transaction(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<UnitInfo> sse_decode_list_unit_info(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -327,6 +3204,218 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_unit_info(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  LoanResult sse_decode_loan_result(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_firstPayment = sse_decode_String(deserializer);
+    var var_lastPayment = sse_decode_String(deserializer);
+    var var_totalInterest = sse_decode_String(deserializer);
+    var var_totalPaid = sse_decode_String(deserializer);
+    var var_rows = sse_decode_list_loan_row(deserializer);
+    return LoanResult(
+      firstPayment: var_firstPayment,
+      lastPayment: var_lastPayment,
+      totalInterest: var_totalInterest,
+      totalPaid: var_totalPaid,
+      rows: var_rows,
+    );
+  }
+
+  @protected
+  LoanRow sse_decode_loan_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_month = sse_decode_u_32(deserializer);
+    var var_payment = sse_decode_String(deserializer);
+    var var_principal = sse_decode_String(deserializer);
+    var var_interest = sse_decode_String(deserializer);
+    var var_balance = sse_decode_String(deserializer);
+    return LoanRow(
+      month: var_month,
+      payment: var_payment,
+      principal: var_principal,
+      interest: var_interest,
+      balance: var_balance,
+    );
+  }
+
+  @protected
+  MaintenanceTask sse_decode_maintenance_task(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_assetId = sse_decode_opt_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_everyMonths = sse_decode_opt_box_autoadd_u_32(deserializer);
+    var var_nextOn = sse_decode_opt_String(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return MaintenanceTask(
+      id: var_id,
+      assetId: var_assetId,
+      name: var_name,
+      everyMonths: var_everyMonths,
+      nextOn: var_nextOn,
+      note: var_note,
+    );
+  }
+
+  @protected
+  MeasureResult sse_decode_measure_result(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    var var_value = sse_decode_String(deserializer);
+    return MeasureResult(id: var_id, symbol: var_symbol, value: var_value);
+  }
+
+  @protected
+  Meter sse_decode_meter(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_utility = sse_decode_utility(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_tariffId = sse_decode_opt_String(deserializer);
+    var var_households = sse_decode_u_32(deserializer);
+    var var_remindDay = sse_decode_opt_box_autoadd_u_32(deserializer);
+    return Meter(
+      id: var_id,
+      utility: var_utility,
+      name: var_name,
+      tariffId: var_tariffId,
+      households: var_households,
+      remindDay: var_remindDay,
+    );
+  }
+
+  @protected
+  MeterDetail sse_decode_meter_detail(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_meter = sse_decode_meter(deserializer);
+    var var_readings = sse_decode_list_reading(deserializer);
+    var var_periods = sse_decode_list_meter_period(deserializer);
+    return MeterDetail(
+      meter: var_meter,
+      readings: var_readings,
+      periods: var_periods,
+    );
+  }
+
+  @protected
+  MeterPeriod sse_decode_meter_period(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fromDay = sse_decode_String(deserializer);
+    var var_toDay = sse_decode_String(deserializer);
+    var var_days = sse_decode_CastedPrimitive_i_64(deserializer);
+    var var_used = sse_decode_String(deserializer);
+    var var_dailyAverage = sse_decode_String(deserializer);
+    var var_bill = sse_decode_opt_box_autoadd_bill_view(deserializer);
+    var var_changePercent = sse_decode_opt_String(deserializer);
+    var var_isUnusual = sse_decode_bool(deserializer);
+    return MeterPeriod(
+      fromDay: var_fromDay,
+      toDay: var_toDay,
+      days: var_days,
+      used: var_used,
+      dailyAverage: var_dailyAverage,
+      bill: var_bill,
+      changePercent: var_changePercent,
+      isUnusual: var_isUnusual,
+    );
+  }
+
+  @protected
+  MonthSummary sse_decode_month_summary(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_income = sse_decode_CastedPrimitive_i_64(deserializer);
+    var var_expense = sse_decode_CastedPrimitive_i_64(deserializer);
+    var var_byCategory = sse_decode_list_category_total(deserializer);
+    var var_transactions = sse_decode_list_transaction(deserializer);
+    return MonthSummary(
+      income: var_income,
+      expense: var_expense,
+      byCategory: var_byCategory,
+      transactions: var_transactions,
+    );
+  }
+
+  @protected
+  int? sse_decode_opt_CastedPrimitive_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_CastedPrimitive_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  BillView? sse_decode_opt_box_autoadd_bill_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_bill_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_u_32(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  PriceItem sse_decode_price_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_price = sse_decode_String(deserializer);
+    var var_quantity = sse_decode_String(deserializer);
+    var var_unitId = sse_decode_String(deserializer);
+    return PriceItem(
+      price: var_price,
+      quantity: var_quantity,
+      unitId: var_unitId,
+    );
+  }
+
+  @protected
+  PriceRank sse_decode_price_rank(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_unitPrice = sse_decode_String(deserializer);
+    var var_per = sse_decode_String(deserializer);
+    var var_isCheapest = sse_decode_bool(deserializer);
+    var var_percentMore = sse_decode_String(deserializer);
+    return PriceRank(
+      unitPrice: var_unitPrice,
+      per: var_per,
+      isCheapest: var_isCheapest,
+      percentMore: var_percentMore,
+    );
+  }
+
+  @protected
+  QrMatrix sse_decode_qr_matrix(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_size = sse_decode_u_32(deserializer);
+    var var_modules = sse_decode_list_bool(deserializer);
+    return QrMatrix(size: var_size, modules: var_modules);
   }
 
   @protected
@@ -340,6 +3429,189 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       allowsNegative: var_allowsNegative,
       units: var_units,
     );
+  }
+
+  @protected
+  Reading sse_decode_reading(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_meterId = sse_decode_String(deserializer);
+    var var_readOn = sse_decode_String(deserializer);
+    var var_value = sse_decode_String(deserializer);
+    var var_isStart = sse_decode_bool(deserializer);
+    var var_source = sse_decode_reading_source(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return Reading(
+      id: var_id,
+      meterId: var_meterId,
+      readOn: var_readOn,
+      value: var_value,
+      isStart: var_isStart,
+      source: var_source,
+      note: var_note,
+    );
+  }
+
+  @protected
+  ReadingSource sse_decode_reading_source(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReadingSource.values[inner];
+  }
+
+  @protected
+  Reminder sse_decode_reminder(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_reminder_kind(deserializer);
+    var var_targetId = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_dueOn = sse_decode_String(deserializer);
+    var var_notifyOn = sse_decode_String(deserializer);
+    var var_daysLeft = sse_decode_CastedPrimitive_i_64(deserializer);
+    return Reminder(
+      kind: var_kind,
+      targetId: var_targetId,
+      title: var_title,
+      dueOn: var_dueOn,
+      notifyOn: var_notifyOn,
+      daysLeft: var_daysLeft,
+    );
+  }
+
+  @protected
+  ReminderKind sse_decode_reminder_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReminderKind.values[inner];
+  }
+
+  @protected
+  SearchEntry sse_decode_search_entry(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_keywords = sse_decode_String(deserializer);
+    return SearchEntry(id: var_id, name: var_name, keywords: var_keywords);
+  }
+
+  @protected
+  ServiceLog sse_decode_service_log(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_assetId = sse_decode_opt_String(deserializer);
+    var var_taskId = sse_decode_opt_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_doneOn = sse_decode_String(deserializer);
+    var var_cost = sse_decode_opt_CastedPrimitive_i_64(deserializer);
+    var var_provider = sse_decode_String(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return ServiceLog(
+      id: var_id,
+      assetId: var_assetId,
+      taskId: var_taskId,
+      title: var_title,
+      doneOn: var_doneOn,
+      cost: var_cost,
+      provider: var_provider,
+      note: var_note,
+    );
+  }
+
+  @protected
+  ShapeInfo sse_decode_shape_info(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_isSolid = sse_decode_bool(deserializer);
+    var var_dimensions = sse_decode_list_String(deserializer);
+    return ShapeInfo(
+      id: var_id,
+      isSolid: var_isSolid,
+      dimensions: var_dimensions,
+    );
+  }
+
+  @protected
+  Tariff sse_decode_tariff(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_utility = sse_decode_utility(deserializer);
+    return Tariff(id: var_id, name: var_name, utility: var_utility);
+  }
+
+  @protected
+  TariffTier sse_decode_tariff_tier(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_upTo = sse_decode_opt_String(deserializer);
+    var var_price = sse_decode_String(deserializer);
+    return TariffTier(upTo: var_upTo, price: var_price);
+  }
+
+  @protected
+  TariffVersion sse_decode_tariff_version(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_tariffId = sse_decode_String(deserializer);
+    var var_effectiveFrom = sse_decode_String(deserializer);
+    var var_vatPercent = sse_decode_String(deserializer);
+    var var_tiers = sse_decode_list_tariff_tier(deserializer);
+    return TariffVersion(
+      id: var_id,
+      tariffId: var_tariffId,
+      effectiveFrom: var_effectiveFrom,
+      vatPercent: var_vatPercent,
+      tiers: var_tiers,
+    );
+  }
+
+  @protected
+  TariffView sse_decode_tariff_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_utility = sse_decode_utility(deserializer);
+    var var_isBuiltin = sse_decode_bool(deserializer);
+    var var_versions = sse_decode_list_tariff_version(deserializer);
+    return TariffView(
+      id: var_id,
+      name: var_name,
+      utility: var_utility,
+      isBuiltin: var_isBuiltin,
+      versions: var_versions,
+    );
+  }
+
+  @protected
+  ToolInfo sse_decode_tool_info(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_category = sse_decode_String(deserializer);
+    return ToolInfo(id: var_id, category: var_category);
+  }
+
+  @protected
+  Transaction sse_decode_transaction(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_isIncome = sse_decode_bool(deserializer);
+    var var_amount = sse_decode_CastedPrimitive_i_64(deserializer);
+    var var_categoryId = sse_decode_String(deserializer);
+    var var_happenedOn = sse_decode_String(deserializer);
+    var var_note = sse_decode_String(deserializer);
+    return Transaction(
+      id: var_id,
+      isIncome: var_isIncome,
+      amount: var_amount,
+      categoryId: var_categoryId,
+      happenedOn: var_happenedOn,
+      note: var_note,
+    );
+  }
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint32();
   }
 
   @protected
@@ -362,15 +3634,209 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  Utility sse_decode_utility(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return Utility.values[inner];
+  }
+
+  @protected
+  ZoneResult sse_decode_zone_result(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_localTime = sse_decode_String(deserializer);
+    var var_differenceMinutes = sse_decode_i_32(deserializer);
+    return ZoneResult(
+      localTime: var_localTime,
+      differenceMinutes: var_differenceMinutes,
+    );
+  }
+
+  @protected
+  void sse_encode_CastedPrimitive_i_64(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(sseEncodeCastedPrimitiveI64(self), serializer);
+  }
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
   }
 
   @protected
+  void sse_encode_app_error(AppError self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_error_code(self.code, serializer);
+    sse_encode_opt_String(self.field, serializer);
+  }
+
+  @protected
+  void sse_encode_appliance_energy(
+    ApplianceEnergy self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.kwhPerMonth, serializer);
+    sse_encode_opt_String(self.extraCost, serializer);
+  }
+
+  @protected
+  void sse_encode_asset(Asset self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.category, serializer);
+    sse_encode_String(self.location, serializer);
+    sse_encode_String(self.brand, serializer);
+    sse_encode_String(self.model, serializer);
+    sse_encode_String(self.serial, serializer);
+    sse_encode_String(self.supplier, serializer);
+    sse_encode_opt_String(self.purchasedOn, serializer);
+    sse_encode_opt_CastedPrimitive_i_64(self.price, serializer);
+    sse_encode_opt_String(self.warrantyUntil, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_asset_detail(AssetDetail self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_asset_view(self.asset, serializer);
+    sse_encode_list_maintenance_task(self.tasks, serializer);
+    sse_encode_list_service_log(self.logs, serializer);
+    sse_encode_CastedPrimitive_i_64(self.totalCost, serializer);
+  }
+
+  @protected
+  void sse_encode_asset_view(AssetView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_asset(self.asset, serializer);
+    sse_encode_opt_CastedPrimitive_i_64(self.warrantyDaysLeft, serializer);
+  }
+
+  @protected
+  void sse_encode_bill_line_view(BillLineView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.effectiveFrom, serializer);
+    sse_encode_u_32(self.tier, serializer);
+    sse_encode_String(self.quantity, serializer);
+    sse_encode_String(self.price, serializer);
+    sse_encode_String(self.amount, serializer);
+  }
+
+  @protected
+  void sse_encode_bill_view(BillView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_bill_line_view(self.lines, serializer);
+    sse_encode_String(self.subtotal, serializer);
+    sse_encode_String(self.vatPercent, serializer);
+    sse_encode_String(self.vat, serializer);
+    sse_encode_String(self.total, serializer);
+  }
+
+  @protected
   void sse_encode_bool(bool self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint8(self ? 1 : 0);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_asset(Asset self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_asset(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_bill_view(
+    BillView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bill_view(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_category(
+    Category self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_category(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_maintenance_task(
+    MaintenanceTask self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_maintenance_task(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_meter(Meter self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_meter(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_reading(Reading self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_reading(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_service_log(
+    ServiceLog self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_service_log(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_tariff(Tariff self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_tariff(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_transaction(
+    Transaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self, serializer);
+  }
+
+  @protected
+  void sse_encode_category(Category self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_bool(self.isIncome, serializer);
+  }
+
+  @protected
+  void sse_encode_category_total(CategoryTotal self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.categoryId, serializer);
+    sse_encode_bool(self.isIncome, serializer);
+    sse_encode_CastedPrimitive_i_64(self.amount, serializer);
+  }
+
+  @protected
+  void sse_encode_category_view(CategoryView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_bool(self.isIncome, serializer);
+    sse_encode_bool(self.isBuiltin, serializer);
   }
 
   @protected
@@ -388,9 +3854,109 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_date_difference(
+    DateDifference self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_CastedPrimitive_i_64(self.totalDays, serializer);
+    sse_encode_i_32(self.years, serializer);
+    sse_encode_i_32(self.months, serializer);
+    sse_encode_i_32(self.days, serializer);
+    sse_encode_CastedPrimitive_i_64(self.weekdays, serializer);
+  }
+
+  @protected
+  void sse_encode_error_code(ErrorCode self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_growth_row(GrowthRow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.year, serializer);
+    sse_encode_String(self.contributed, serializer);
+    sse_encode_String(self.interest, serializer);
+    sse_encode_String(self.balance, serializer);
+  }
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
+  }
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_asset_view(
+    List<AssetView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_asset_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_bill_line_view(
+    List<BillLineView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_bill_line_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_bool(List<bool> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_bool(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_category_total(
+    List<CategoryTotal> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_category_total(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_category_view(
+    List<CategoryView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_category_view(item, serializer);
+    }
   }
 
   @protected
@@ -403,6 +3969,111 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     for (final item in self) {
       sse_encode_conversion(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_list_growth_row(
+    List<GrowthRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_growth_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_loan_row(List<LoanRow> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_loan_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_maintenance_task(
+    List<MaintenanceTask> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_maintenance_task(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_measure_result(
+    List<MeasureResult> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_measure_result(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_meter_detail(
+    List<MeterDetail> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_meter_detail(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_meter_period(
+    List<MeterPeriod> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_meter_period(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_price_item(
+    List<PriceItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_price_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_price_rank(
+    List<PriceRank> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_price_rank(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(
+    List<int> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
@@ -428,6 +4099,120 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_reading(List<Reading> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_reading(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_reminder(List<Reminder> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_reminder(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_search_entry(
+    List<SearchEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_search_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_service_log(
+    List<ServiceLog> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_service_log(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_shape_info(
+    List<ShapeInfo> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_shape_info(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tariff_tier(
+    List<TariffTier> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tariff_tier(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tariff_version(
+    List<TariffVersion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tariff_version(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tariff_view(
+    List<TariffView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tariff_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tool_info(
+    List<ToolInfo> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tool_info(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_transaction(
+    List<Transaction> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_transaction(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_unit_info(
     List<UnitInfo> self,
     SseSerializer serializer,
@@ -440,11 +4225,287 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_loan_result(LoanResult self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.firstPayment, serializer);
+    sse_encode_String(self.lastPayment, serializer);
+    sse_encode_String(self.totalInterest, serializer);
+    sse_encode_String(self.totalPaid, serializer);
+    sse_encode_list_loan_row(self.rows, serializer);
+  }
+
+  @protected
+  void sse_encode_loan_row(LoanRow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.month, serializer);
+    sse_encode_String(self.payment, serializer);
+    sse_encode_String(self.principal, serializer);
+    sse_encode_String(self.interest, serializer);
+    sse_encode_String(self.balance, serializer);
+  }
+
+  @protected
+  void sse_encode_maintenance_task(
+    MaintenanceTask self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_opt_String(self.assetId, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.everyMonths, serializer);
+    sse_encode_opt_String(self.nextOn, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_measure_result(MeasureResult self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.symbol, serializer);
+    sse_encode_String(self.value, serializer);
+  }
+
+  @protected
+  void sse_encode_meter(Meter self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_utility(self.utility, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_opt_String(self.tariffId, serializer);
+    sse_encode_u_32(self.households, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.remindDay, serializer);
+  }
+
+  @protected
+  void sse_encode_meter_detail(MeterDetail self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_meter(self.meter, serializer);
+    sse_encode_list_reading(self.readings, serializer);
+    sse_encode_list_meter_period(self.periods, serializer);
+  }
+
+  @protected
+  void sse_encode_meter_period(MeterPeriod self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.fromDay, serializer);
+    sse_encode_String(self.toDay, serializer);
+    sse_encode_CastedPrimitive_i_64(self.days, serializer);
+    sse_encode_String(self.used, serializer);
+    sse_encode_String(self.dailyAverage, serializer);
+    sse_encode_opt_box_autoadd_bill_view(self.bill, serializer);
+    sse_encode_opt_String(self.changePercent, serializer);
+    sse_encode_bool(self.isUnusual, serializer);
+  }
+
+  @protected
+  void sse_encode_month_summary(MonthSummary self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_CastedPrimitive_i_64(self.income, serializer);
+    sse_encode_CastedPrimitive_i_64(self.expense, serializer);
+    sse_encode_list_category_total(self.byCategory, serializer);
+    sse_encode_list_transaction(self.transactions, serializer);
+  }
+
+  @protected
+  void sse_encode_opt_CastedPrimitive_i_64(
+    int? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_CastedPrimitive_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_bill_view(
+    BillView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_bill_view(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_u_32(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_price_item(PriceItem self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.price, serializer);
+    sse_encode_String(self.quantity, serializer);
+    sse_encode_String(self.unitId, serializer);
+  }
+
+  @protected
+  void sse_encode_price_rank(PriceRank self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.unitPrice, serializer);
+    sse_encode_String(self.per, serializer);
+    sse_encode_bool(self.isCheapest, serializer);
+    sse_encode_String(self.percentMore, serializer);
+  }
+
+  @protected
+  void sse_encode_qr_matrix(QrMatrix self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.size, serializer);
+    sse_encode_list_bool(self.modules, serializer);
+  }
+
+  @protected
   void sse_encode_quantity_info(QuantityInfo self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.id, serializer);
     sse_encode_bool(self.allowsNegative, serializer);
     sse_encode_list_unit_info(self.units, serializer);
+  }
+
+  @protected
+  void sse_encode_reading(Reading self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.meterId, serializer);
+    sse_encode_String(self.readOn, serializer);
+    sse_encode_String(self.value, serializer);
+    sse_encode_bool(self.isStart, serializer);
+    sse_encode_reading_source(self.source, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_reading_source(ReadingSource self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_reminder(Reminder self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_reminder_kind(self.kind, serializer);
+    sse_encode_String(self.targetId, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.dueOn, serializer);
+    sse_encode_String(self.notifyOn, serializer);
+    sse_encode_CastedPrimitive_i_64(self.daysLeft, serializer);
+  }
+
+  @protected
+  void sse_encode_reminder_kind(ReminderKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_search_entry(SearchEntry self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.keywords, serializer);
+  }
+
+  @protected
+  void sse_encode_service_log(ServiceLog self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_opt_String(self.assetId, serializer);
+    sse_encode_opt_String(self.taskId, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.doneOn, serializer);
+    sse_encode_opt_CastedPrimitive_i_64(self.cost, serializer);
+    sse_encode_String(self.provider, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_shape_info(ShapeInfo self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_bool(self.isSolid, serializer);
+    sse_encode_list_String(self.dimensions, serializer);
+  }
+
+  @protected
+  void sse_encode_tariff(Tariff self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_utility(self.utility, serializer);
+  }
+
+  @protected
+  void sse_encode_tariff_tier(TariffTier self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_String(self.upTo, serializer);
+    sse_encode_String(self.price, serializer);
+  }
+
+  @protected
+  void sse_encode_tariff_version(TariffVersion self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.tariffId, serializer);
+    sse_encode_String(self.effectiveFrom, serializer);
+    sse_encode_String(self.vatPercent, serializer);
+    sse_encode_list_tariff_tier(self.tiers, serializer);
+  }
+
+  @protected
+  void sse_encode_tariff_view(TariffView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_utility(self.utility, serializer);
+    sse_encode_bool(self.isBuiltin, serializer);
+    sse_encode_list_tariff_version(self.versions, serializer);
+  }
+
+  @protected
+  void sse_encode_tool_info(ToolInfo self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.category, serializer);
+  }
+
+  @protected
+  void sse_encode_transaction(Transaction self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_bool(self.isIncome, serializer);
+    sse_encode_CastedPrimitive_i_64(self.amount, serializer);
+    sse_encode_String(self.categoryId, serializer);
+    sse_encode_String(self.happenedOn, serializer);
+    sse_encode_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint32(self);
   }
 
   @protected
@@ -463,5 +4524,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.id, serializer);
     sse_encode_String(self.symbol, serializer);
+  }
+
+  @protected
+  void sse_encode_utility(Utility self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_zone_result(ZoneResult self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.localTime, serializer);
+    sse_encode_i_32(self.differenceMinutes, serializer);
   }
 }

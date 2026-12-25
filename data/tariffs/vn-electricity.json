@@ -1,0 +1,31 @@
+{
+  "id": "vn-evn-residential",
+  "currency": "VND",
+  "verified_on": "2026-12-26",
+  "versions": [
+    {
+      "effective_from": "2024-10-11",
+      "source": "Quyết định 2699/QĐ-BCT; VAT 8% theo chính sách giảm thuế",
+      "vat_percent": "8",
+      "tiers": [["50", "1893"], ["100", "1956"], ["200", "2271"], ["300", "2860"], ["400", "3197"], [null, "3302"]]
+    },
+    {
+      "effective_from": "2025-05-10",
+      "source": "Quyết định 1279/QĐ-BCT ngày 09/05/2025; VAT 8% theo chính sách giảm thuế",
+      "vat_percent": "8",
+      "tiers": [["50", "1984"], ["100", "2050"], ["200", "2380"], ["300", "2998"], ["400", "3350"], [null, "3460"]]
+    },
+    {
+      "effective_from": "2026-11-01",
+      "source": "Quyết định 2892/QĐ-BCT ngày 31/10/2026; VAT 8% theo Nghị quyết 204/2025/QH15",
+      "vat_percent": "8",
+      "tiers": [["100", "1901"], ["200", "2289"], ["400", "2894"], ["700", "3456"], [null, "3844"]]
+    },
+    {
+      "effective_from": "2027-01-01",
+      "source": "Giá theo Quyết định 2892/QĐ-BCT; VAT trở lại 10% khi Nghị quyết 204/2025/QH15 hết hiệu lực ngày 31/12/2026, chưa có văn bản gia hạn tính đến 26/12/2026",
+      "vat_percent": "10",
+      "tiers": [["100", "1901"], ["200", "2289"], ["400", "2894"], ["700", "3456"], [null, "3844"]]
+    }
+  ]
+}

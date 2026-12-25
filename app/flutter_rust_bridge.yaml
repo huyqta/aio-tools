@@ -1,3 +1,7 @@
 rust_root: ../crates/aio-ffi/
-rust_input: crate::api
+# Kiểu dữ liệu dùng thẳng từ core, không khai báo lại ở lớp FFI.
+rust_input: crate::api,aio-app::model,aio-store::records
 dart_output: lib/bridge
+# Số nguyên 64-bit thành `int` của Dart. Ứng dụng không chạy trên web.
+type_64bit_int: true
+web: false

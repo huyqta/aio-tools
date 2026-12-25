@@ -3,6 +3,8 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/store.dart';
+import 'api/tools.dart';
 import 'api/unit_converter.dart';
 
 import 'dart:async';
@@ -13,6 +15,9 @@ import 'frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
+import 'third_party/aio_app/model.dart';
+import 'third_party/aio_store/records.dart';
+
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
     required super.handler,
@@ -22,10 +27,73 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   @protected
+  int dco_decode_CastedPrimitive_i_64(dynamic raw);
+
+  @protected
   String dco_decode_String(dynamic raw);
 
   @protected
+  AppError dco_decode_app_error(dynamic raw);
+
+  @protected
+  ApplianceEnergy dco_decode_appliance_energy(dynamic raw);
+
+  @protected
+  Asset dco_decode_asset(dynamic raw);
+
+  @protected
+  AssetDetail dco_decode_asset_detail(dynamic raw);
+
+  @protected
+  AssetView dco_decode_asset_view(dynamic raw);
+
+  @protected
+  BillLineView dco_decode_bill_line_view(dynamic raw);
+
+  @protected
+  BillView dco_decode_bill_view(dynamic raw);
+
+  @protected
   bool dco_decode_bool(dynamic raw);
+
+  @protected
+  Asset dco_decode_box_autoadd_asset(dynamic raw);
+
+  @protected
+  BillView dco_decode_box_autoadd_bill_view(dynamic raw);
+
+  @protected
+  Category dco_decode_box_autoadd_category(dynamic raw);
+
+  @protected
+  MaintenanceTask dco_decode_box_autoadd_maintenance_task(dynamic raw);
+
+  @protected
+  Meter dco_decode_box_autoadd_meter(dynamic raw);
+
+  @protected
+  Reading dco_decode_box_autoadd_reading(dynamic raw);
+
+  @protected
+  ServiceLog dco_decode_box_autoadd_service_log(dynamic raw);
+
+  @protected
+  Tariff dco_decode_box_autoadd_tariff(dynamic raw);
+
+  @protected
+  Transaction dco_decode_box_autoadd_transaction(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  Category dco_decode_category(dynamic raw);
+
+  @protected
+  CategoryTotal dco_decode_category_total(dynamic raw);
+
+  @protected
+  CategoryView dco_decode_category_view(dynamic raw);
 
   @protected
   Conversion dco_decode_conversion(dynamic raw);
@@ -34,10 +102,67 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConvertError dco_decode_convert_error(dynamic raw);
 
   @protected
+  DateDifference dco_decode_date_difference(dynamic raw);
+
+  @protected
+  ErrorCode dco_decode_error_code(dynamic raw);
+
+  @protected
+  GrowthRow dco_decode_growth_row(dynamic raw);
+
+  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<AssetView> dco_decode_list_asset_view(dynamic raw);
+
+  @protected
+  List<BillLineView> dco_decode_list_bill_line_view(dynamic raw);
+
+  @protected
+  List<bool> dco_decode_list_bool(dynamic raw);
+
+  @protected
+  List<CategoryTotal> dco_decode_list_category_total(dynamic raw);
+
+  @protected
+  List<CategoryView> dco_decode_list_category_view(dynamic raw);
+
+  @protected
   List<Conversion> dco_decode_list_conversion(dynamic raw);
+
+  @protected
+  List<GrowthRow> dco_decode_list_growth_row(dynamic raw);
+
+  @protected
+  List<LoanRow> dco_decode_list_loan_row(dynamic raw);
+
+  @protected
+  List<MaintenanceTask> dco_decode_list_maintenance_task(dynamic raw);
+
+  @protected
+  List<MeasureResult> dco_decode_list_measure_result(dynamic raw);
+
+  @protected
+  List<MeterDetail> dco_decode_list_meter_detail(dynamic raw);
+
+  @protected
+  List<MeterPeriod> dco_decode_list_meter_period(dynamic raw);
+
+  @protected
+  List<PriceItem> dco_decode_list_price_item(dynamic raw);
+
+  @protected
+  List<PriceRank> dco_decode_list_price_rank(dynamic raw);
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -46,10 +171,127 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<QuantityInfo> dco_decode_list_quantity_info(dynamic raw);
 
   @protected
+  List<Reading> dco_decode_list_reading(dynamic raw);
+
+  @protected
+  List<Reminder> dco_decode_list_reminder(dynamic raw);
+
+  @protected
+  List<SearchEntry> dco_decode_list_search_entry(dynamic raw);
+
+  @protected
+  List<ServiceLog> dco_decode_list_service_log(dynamic raw);
+
+  @protected
+  List<ShapeInfo> dco_decode_list_shape_info(dynamic raw);
+
+  @protected
+  List<TariffTier> dco_decode_list_tariff_tier(dynamic raw);
+
+  @protected
+  List<TariffVersion> dco_decode_list_tariff_version(dynamic raw);
+
+  @protected
+  List<TariffView> dco_decode_list_tariff_view(dynamic raw);
+
+  @protected
+  List<ToolInfo> dco_decode_list_tool_info(dynamic raw);
+
+  @protected
+  List<Transaction> dco_decode_list_transaction(dynamic raw);
+
+  @protected
   List<UnitInfo> dco_decode_list_unit_info(dynamic raw);
 
   @protected
+  LoanResult dco_decode_loan_result(dynamic raw);
+
+  @protected
+  LoanRow dco_decode_loan_row(dynamic raw);
+
+  @protected
+  MaintenanceTask dco_decode_maintenance_task(dynamic raw);
+
+  @protected
+  MeasureResult dco_decode_measure_result(dynamic raw);
+
+  @protected
+  Meter dco_decode_meter(dynamic raw);
+
+  @protected
+  MeterDetail dco_decode_meter_detail(dynamic raw);
+
+  @protected
+  MeterPeriod dco_decode_meter_period(dynamic raw);
+
+  @protected
+  MonthSummary dco_decode_month_summary(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_CastedPrimitive_i_64(dynamic raw);
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  BillView? dco_decode_opt_box_autoadd_bill_view(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  PriceItem dco_decode_price_item(dynamic raw);
+
+  @protected
+  PriceRank dco_decode_price_rank(dynamic raw);
+
+  @protected
+  QrMatrix dco_decode_qr_matrix(dynamic raw);
+
+  @protected
   QuantityInfo dco_decode_quantity_info(dynamic raw);
+
+  @protected
+  Reading dco_decode_reading(dynamic raw);
+
+  @protected
+  ReadingSource dco_decode_reading_source(dynamic raw);
+
+  @protected
+  Reminder dco_decode_reminder(dynamic raw);
+
+  @protected
+  ReminderKind dco_decode_reminder_kind(dynamic raw);
+
+  @protected
+  SearchEntry dco_decode_search_entry(dynamic raw);
+
+  @protected
+  ServiceLog dco_decode_service_log(dynamic raw);
+
+  @protected
+  ShapeInfo dco_decode_shape_info(dynamic raw);
+
+  @protected
+  Tariff dco_decode_tariff(dynamic raw);
+
+  @protected
+  TariffTier dco_decode_tariff_tier(dynamic raw);
+
+  @protected
+  TariffVersion dco_decode_tariff_version(dynamic raw);
+
+  @protected
+  TariffView dco_decode_tariff_view(dynamic raw);
+
+  @protected
+  ToolInfo dco_decode_tool_info(dynamic raw);
+
+  @protected
+  Transaction dco_decode_transaction(dynamic raw);
+
+  @protected
+  int dco_decode_u_32(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -61,10 +303,81 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UnitInfo dco_decode_unit_info(dynamic raw);
 
   @protected
+  Utility dco_decode_utility(dynamic raw);
+
+  @protected
+  ZoneResult dco_decode_zone_result(dynamic raw);
+
+  @protected
+  int sse_decode_CastedPrimitive_i_64(SseDeserializer deserializer);
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  AppError sse_decode_app_error(SseDeserializer deserializer);
+
+  @protected
+  ApplianceEnergy sse_decode_appliance_energy(SseDeserializer deserializer);
+
+  @protected
+  Asset sse_decode_asset(SseDeserializer deserializer);
+
+  @protected
+  AssetDetail sse_decode_asset_detail(SseDeserializer deserializer);
+
+  @protected
+  AssetView sse_decode_asset_view(SseDeserializer deserializer);
+
+  @protected
+  BillLineView sse_decode_bill_line_view(SseDeserializer deserializer);
+
+  @protected
+  BillView sse_decode_bill_view(SseDeserializer deserializer);
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  Asset sse_decode_box_autoadd_asset(SseDeserializer deserializer);
+
+  @protected
+  BillView sse_decode_box_autoadd_bill_view(SseDeserializer deserializer);
+
+  @protected
+  Category sse_decode_box_autoadd_category(SseDeserializer deserializer);
+
+  @protected
+  MaintenanceTask sse_decode_box_autoadd_maintenance_task(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Meter sse_decode_box_autoadd_meter(SseDeserializer deserializer);
+
+  @protected
+  Reading sse_decode_box_autoadd_reading(SseDeserializer deserializer);
+
+  @protected
+  ServiceLog sse_decode_box_autoadd_service_log(SseDeserializer deserializer);
+
+  @protected
+  Tariff sse_decode_box_autoadd_tariff(SseDeserializer deserializer);
+
+  @protected
+  Transaction sse_decode_box_autoadd_transaction(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  Category sse_decode_category(SseDeserializer deserializer);
+
+  @protected
+  CategoryTotal sse_decode_category_total(SseDeserializer deserializer);
+
+  @protected
+  CategoryView sse_decode_category_view(SseDeserializer deserializer);
 
   @protected
   Conversion sse_decode_conversion(SseDeserializer deserializer);
@@ -73,10 +386,77 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConvertError sse_decode_convert_error(SseDeserializer deserializer);
 
   @protected
+  DateDifference sse_decode_date_difference(SseDeserializer deserializer);
+
+  @protected
+  ErrorCode sse_decode_error_code(SseDeserializer deserializer);
+
+  @protected
+  GrowthRow sse_decode_growth_row(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<AssetView> sse_decode_list_asset_view(SseDeserializer deserializer);
+
+  @protected
+  List<BillLineView> sse_decode_list_bill_line_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<bool> sse_decode_list_bool(SseDeserializer deserializer);
+
+  @protected
+  List<CategoryTotal> sse_decode_list_category_total(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CategoryView> sse_decode_list_category_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<Conversion> sse_decode_list_conversion(SseDeserializer deserializer);
+
+  @protected
+  List<GrowthRow> sse_decode_list_growth_row(SseDeserializer deserializer);
+
+  @protected
+  List<LoanRow> sse_decode_list_loan_row(SseDeserializer deserializer);
+
+  @protected
+  List<MaintenanceTask> sse_decode_list_maintenance_task(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MeasureResult> sse_decode_list_measure_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<MeterDetail> sse_decode_list_meter_detail(SseDeserializer deserializer);
+
+  @protected
+  List<MeterPeriod> sse_decode_list_meter_period(SseDeserializer deserializer);
+
+  @protected
+  List<PriceItem> sse_decode_list_price_item(SseDeserializer deserializer);
+
+  @protected
+  List<PriceRank> sse_decode_list_price_rank(SseDeserializer deserializer);
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
@@ -87,10 +467,129 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<Reading> sse_decode_list_reading(SseDeserializer deserializer);
+
+  @protected
+  List<Reminder> sse_decode_list_reminder(SseDeserializer deserializer);
+
+  @protected
+  List<SearchEntry> sse_decode_list_search_entry(SseDeserializer deserializer);
+
+  @protected
+  List<ServiceLog> sse_decode_list_service_log(SseDeserializer deserializer);
+
+  @protected
+  List<ShapeInfo> sse_decode_list_shape_info(SseDeserializer deserializer);
+
+  @protected
+  List<TariffTier> sse_decode_list_tariff_tier(SseDeserializer deserializer);
+
+  @protected
+  List<TariffVersion> sse_decode_list_tariff_version(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<TariffView> sse_decode_list_tariff_view(SseDeserializer deserializer);
+
+  @protected
+  List<ToolInfo> sse_decode_list_tool_info(SseDeserializer deserializer);
+
+  @protected
+  List<Transaction> sse_decode_list_transaction(SseDeserializer deserializer);
+
+  @protected
   List<UnitInfo> sse_decode_list_unit_info(SseDeserializer deserializer);
 
   @protected
+  LoanResult sse_decode_loan_result(SseDeserializer deserializer);
+
+  @protected
+  LoanRow sse_decode_loan_row(SseDeserializer deserializer);
+
+  @protected
+  MaintenanceTask sse_decode_maintenance_task(SseDeserializer deserializer);
+
+  @protected
+  MeasureResult sse_decode_measure_result(SseDeserializer deserializer);
+
+  @protected
+  Meter sse_decode_meter(SseDeserializer deserializer);
+
+  @protected
+  MeterDetail sse_decode_meter_detail(SseDeserializer deserializer);
+
+  @protected
+  MeterPeriod sse_decode_meter_period(SseDeserializer deserializer);
+
+  @protected
+  MonthSummary sse_decode_month_summary(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_CastedPrimitive_i_64(SseDeserializer deserializer);
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  BillView? sse_decode_opt_box_autoadd_bill_view(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  PriceItem sse_decode_price_item(SseDeserializer deserializer);
+
+  @protected
+  PriceRank sse_decode_price_rank(SseDeserializer deserializer);
+
+  @protected
+  QrMatrix sse_decode_qr_matrix(SseDeserializer deserializer);
+
+  @protected
   QuantityInfo sse_decode_quantity_info(SseDeserializer deserializer);
+
+  @protected
+  Reading sse_decode_reading(SseDeserializer deserializer);
+
+  @protected
+  ReadingSource sse_decode_reading_source(SseDeserializer deserializer);
+
+  @protected
+  Reminder sse_decode_reminder(SseDeserializer deserializer);
+
+  @protected
+  ReminderKind sse_decode_reminder_kind(SseDeserializer deserializer);
+
+  @protected
+  SearchEntry sse_decode_search_entry(SseDeserializer deserializer);
+
+  @protected
+  ServiceLog sse_decode_service_log(SseDeserializer deserializer);
+
+  @protected
+  ShapeInfo sse_decode_shape_info(SseDeserializer deserializer);
+
+  @protected
+  Tariff sse_decode_tariff(SseDeserializer deserializer);
+
+  @protected
+  TariffTier sse_decode_tariff_tier(SseDeserializer deserializer);
+
+  @protected
+  TariffVersion sse_decode_tariff_version(SseDeserializer deserializer);
+
+  @protected
+  TariffView sse_decode_tariff_view(SseDeserializer deserializer);
+
+  @protected
+  ToolInfo sse_decode_tool_info(SseDeserializer deserializer);
+
+  @protected
+  Transaction sse_decode_transaction(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -102,10 +601,94 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UnitInfo sse_decode_unit_info(SseDeserializer deserializer);
 
   @protected
+  Utility sse_decode_utility(SseDeserializer deserializer);
+
+  @protected
+  ZoneResult sse_decode_zone_result(SseDeserializer deserializer);
+
+  @protected
+  void sse_encode_CastedPrimitive_i_64(int self, SseSerializer serializer);
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
+  void sse_encode_app_error(AppError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_appliance_energy(
+    ApplianceEnergy self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_asset(Asset self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_asset_detail(AssetDetail self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_asset_view(AssetView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_bill_line_view(BillLineView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_bill_view(BillView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_asset(Asset self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_bill_view(
+    BillView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_category(Category self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_maintenance_task(
+    MaintenanceTask self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_meter(Meter self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_reading(Reading self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_service_log(
+    ServiceLog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_tariff(Tariff self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_transaction(
+    Transaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_category(Category self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_category_total(CategoryTotal self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_category_view(CategoryView self, SseSerializer serializer);
 
   @protected
   void sse_encode_conversion(Conversion self, SseSerializer serializer);
@@ -114,13 +697,106 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_convert_error(ConvertError self, SseSerializer serializer);
 
   @protected
+  void sse_encode_date_difference(
+    DateDifference self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_error_code(ErrorCode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_growth_row(GrowthRow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_asset_view(
+    List<AssetView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_bill_line_view(
+    List<BillLineView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_category_total(
+    List<CategoryTotal> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_category_view(
+    List<CategoryView> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_conversion(
     List<Conversion> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_growth_row(
+    List<GrowthRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_loan_row(List<LoanRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_maintenance_task(
+    List<MaintenanceTask> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_measure_result(
+    List<MeasureResult> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_meter_detail(
+    List<MeterDetail> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_meter_period(
+    List<MeterPeriod> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_price_item(
+    List<PriceItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_price_rank(
+    List<PriceRank> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -135,10 +811,154 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_reading(List<Reading> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_reminder(List<Reminder> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_search_entry(
+    List<SearchEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_service_log(
+    List<ServiceLog> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_shape_info(
+    List<ShapeInfo> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tariff_tier(
+    List<TariffTier> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tariff_version(
+    List<TariffVersion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tariff_view(
+    List<TariffView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tool_info(List<ToolInfo> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_transaction(
+    List<Transaction> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_unit_info(List<UnitInfo> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_loan_result(LoanResult self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_loan_row(LoanRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_maintenance_task(
+    MaintenanceTask self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_measure_result(MeasureResult self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter(Meter self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_detail(MeterDetail self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_period(MeterPeriod self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_month_summary(MonthSummary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_CastedPrimitive_i_64(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_bill_view(
+    BillView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_price_item(PriceItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_price_rank(PriceRank self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_qr_matrix(QrMatrix self, SseSerializer serializer);
+
+  @protected
   void sse_encode_quantity_info(QuantityInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_reading(Reading self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_reading_source(ReadingSource self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_reminder(Reminder self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_reminder_kind(ReminderKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_search_entry(SearchEntry self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_service_log(ServiceLog self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_shape_info(ShapeInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tariff(Tariff self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tariff_tier(TariffTier self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tariff_version(TariffVersion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tariff_view(TariffView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tool_info(ToolInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_transaction(Transaction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
@@ -148,6 +968,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_unit_info(UnitInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_utility(Utility self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_zone_result(ZoneResult self, SseSerializer serializer);
 }
 
 // Section: wire_class

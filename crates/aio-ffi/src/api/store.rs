@@ -1,0 +1,235 @@
+//! Truy cập dữ liệu đã lưu. Truy vấn nhỏ chạy đồng bộ (dưới một phần nghìn giây);
+//! sao lưu và khôi phục chạy ở luồng nền vì phải sinh khóa từ mật khẩu.
+
+use std::{
+    path::Path,
+    sync::{Mutex, PoisonError},
+};
+
+use aio_app::{expenses, home, meters, model::*, reminders, tariffs};
+use aio_store::{Store, records::*};
+use flutter_rust_bridge::frb;
+
+static STORE: Mutex<Option<Store>> = Mutex::new(None);
+
+fn with<T>(work: impl FnOnce(&Store) -> Result<T, AppError>) -> Result<T, AppError> {
+    // Một panic trước đó không làm hỏng dữ liệu, vì mọi thay đổi đều nằm trong transaction.
+    let guard = STORE.lock().unwrap_or_else(PoisonError::into_inner);
+    match guard.as_ref() {
+        Some(store) => work(store),
+        None => Err(AppError {
+            code: ErrorCode::Storage,
+            field: None,
+        }),
+    }
+}
+
+/// Mở file dữ liệu. Gọi một lần khi khởi động.
+#[frb(sync)]
+pub fn open_store(path: String) -> Result<(), AppError> {
+    let store = Store::open(Path::new(&path))?;
+    *STORE.lock().unwrap_or_else(PoisonError::into_inner) = Some(store);
+    Ok(())
+}
+
+pub fn export_backup(password: String) -> Result<Vec<u8>, AppError> {
+    check_password(&password)?;
+    with(|s| Ok(s.export_backup(&password)?))
+}
+
+pub fn import_backup(file: Vec<u8>, password: String) -> Result<(), AppError> {
+    with(|s| Ok(s.import_backup(&file, &password)?))
+}
+
+pub fn erase_all() -> Result<(), AppError> {
+    with(|s| Ok(s.erase_all()?))
+}
+
+fn check_password(password: &str) -> Result<(), AppError> {
+    if password.chars().count() < 8 {
+        return Err(AppError {
+            code: ErrorCode::WeakPassword,
+            field: Some("password".into()),
+        });
+    }
+    Ok(())
+}
+
+#[frb(sync)]
+pub fn get_setting(key: String) -> Result<Option<String>, AppError> {
+    with(|s| Ok(s.setting(&key)?))
+}
+
+#[frb(sync)]
+pub fn set_setting(key: String, value: String) -> Result<(), AppError> {
+    with(|s| Ok(s.set_setting(&key, &value)?))
+}
+
+#[frb(sync)]
+pub fn touch_tool(id: String) -> Result<(), AppError> {
+    with(|s| Ok(s.touch_tool(&id)?))
+}
+
+#[frb(sync)]
+pub fn set_favorite(id: String, favorite: bool) -> Result<(), AppError> {
+    with(|s| Ok(s.set_favorite(&id, favorite)?))
+}
+
+#[frb(sync)]
+pub fn favorite_tools() -> Result<Vec<String>, AppError> {
+    with(|s| Ok(s.favorite_tools()?))
+}
+
+#[frb(sync)]
+pub fn recent_tools() -> Result<Vec<String>, AppError> {
+    with(|s| Ok(s.recent_tools()?))
+}
+
+#[frb(sync)]
+pub fn list_meters(utility: Utility) -> Result<Vec<MeterDetail>, AppError> {
+    with(|s| meters::list(s, utility))
+}
+
+#[frb(sync)]
+pub fn meter_detail(id: String) -> Result<MeterDetail, AppError> {
+    with(|s| meters::detail(s, &id))
+}
+
+#[frb(sync)]
+pub fn save_meter(meter: Meter) -> Result<String, AppError> {
+    with(|s| meters::save(s, &meter))
+}
+
+#[frb(sync)]
+pub fn delete_meter(id: String) -> Result<(), AppError> {
+    with(|s| meters::delete(s, &id))
+}
+
+#[frb(sync)]
+pub fn save_reading(reading: Reading, today: String) -> Result<String, AppError> {
+    with(|s| meters::save_reading(s, &reading, &today))
+}
+
+#[frb(sync)]
+pub fn delete_reading(id: String) -> Result<(), AppError> {
+    with(|s| meters::delete_reading(s, &id))
+}
+
+#[frb(sync)]
+pub fn export_meter_csv(id: String, headers: Vec<String>) -> Result<String, AppError> {
+    with(|s| meters::export_csv(s, &id, &headers))
+}
+
+#[frb(sync)]
+pub fn list_tariffs(utility: Utility) -> Result<Vec<TariffView>, AppError> {
+    with(|s| tariffs::list(s, utility))
+}
+
+#[frb(sync)]
+pub fn save_tariff(tariff: Tariff, versions: Vec<TariffVersion>) -> Result<String, AppError> {
+    with(|s| tariffs::save(s, &tariff, &versions))
+}
+
+#[frb(sync)]
+pub fn delete_tariff(id: String) -> Result<(), AppError> {
+    with(|s| tariffs::delete(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_assets(today: String) -> Result<Vec<AssetView>, AppError> {
+    with(|s| home::list_assets(s, &today))
+}
+
+#[frb(sync)]
+pub fn asset_detail(id: String, today: String) -> Result<AssetDetail, AppError> {
+    with(|s| home::asset_detail(s, &id, &today))
+}
+
+#[frb(sync)]
+pub fn save_asset(asset: Asset) -> Result<String, AppError> {
+    with(|s| home::save_asset(s, &asset))
+}
+
+#[frb(sync)]
+pub fn delete_asset(id: String) -> Result<(), AppError> {
+    with(|s| home::delete_asset(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_tasks() -> Result<Vec<MaintenanceTask>, AppError> {
+    with(home::list_tasks)
+}
+
+#[frb(sync)]
+pub fn save_task(task: MaintenanceTask) -> Result<String, AppError> {
+    with(|s| home::save_task(s, &task))
+}
+
+#[frb(sync)]
+pub fn delete_task(id: String) -> Result<(), AppError> {
+    with(|s| home::delete_task(s, &id))
+}
+
+#[frb(sync)]
+pub fn log_service(log: ServiceLog, add_expense: bool, today: String) -> Result<String, AppError> {
+    with(|s| home::log_service(s, &log, add_expense, &today))
+}
+
+#[frb(sync)]
+pub fn delete_service_log(id: String) -> Result<(), AppError> {
+    with(|s| home::delete_log(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_categories() -> Result<Vec<CategoryView>, AppError> {
+    with(expenses::categories)
+}
+
+#[frb(sync)]
+pub fn save_category(category: Category) -> Result<String, AppError> {
+    with(|s| expenses::save_category(s, &category))
+}
+
+#[frb(sync)]
+pub fn delete_category(id: String) -> Result<(), AppError> {
+    with(|s| expenses::delete_category(s, &id))
+}
+
+#[frb(sync)]
+pub fn save_transaction(transaction: Transaction) -> Result<String, AppError> {
+    with(|s| expenses::save_transaction(s, &transaction))
+}
+
+#[frb(sync)]
+pub fn delete_transaction(id: String) -> Result<(), AppError> {
+    with(|s| expenses::delete_transaction(s, &id))
+}
+
+/// `month` có dạng `YYYY-MM`.
+#[frb(sync)]
+pub fn month_summary(month: String) -> Result<MonthSummary, AppError> {
+    with(|s| expenses::month_summary(s, &month))
+}
+
+/// `category_ids[i]` có tên hiển thị `category_names[i]`.
+#[frb(sync)]
+pub fn export_expenses_csv(
+    headers: Vec<String>,
+    category_ids: Vec<String>,
+    category_names: Vec<String>,
+) -> Result<String, AppError> {
+    let labels: Vec<_> = category_ids.into_iter().zip(category_names).collect();
+    with(|s| expenses::export_csv(s, &headers, &labels))
+}
+
+/// Mọi việc sắp tới, để đặt thông báo.
+#[frb(sync)]
+pub fn plan_reminders(today: String) -> Result<Vec<Reminder>, AppError> {
+    with(|s| reminders::plan(s, &today))
+}
+
+/// Việc cần hiện trên màn hình chính.
+#[frb(sync)]
+pub fn upcoming_reminders(today: String) -> Result<Vec<Reminder>, AppError> {
+    with(|s| reminders::upcoming(s, &today))
+}

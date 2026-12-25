@@ -1,0 +1,23 @@
+[package]
+name = "aio-store"
+description = "Lưu trữ cục bộ: SQLite, migration, sao lưu mã hóa."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+getrandom = "0.4"
+jiff.workspace = true
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache"] }
+serde.workspace = true
+serde_json.workspace = true
+uuid = { version = "1", features = ["v7"] }
+
+[dev-dependencies]
+tempfile = "3"
