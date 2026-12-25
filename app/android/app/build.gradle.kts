@@ -46,6 +46,7 @@ android {
             signingConfig = signingConfigs.getByName("testing")
         }
         release {
+            proguardFiles("proguard-rules.pro")
             signingConfig = signingConfigs.getByName("testing")
         }
     }
