@@ -73,7 +73,7 @@ Mục 01/01/2027 giả định VAT trở lại 10% vì tới 26/12/2026 chưa c�
 
 ## Kiểm tra trên thiết bị
 
-GitHub Actions build APK cho mỗi thay đổi ở `main`, kiểm tra căn chỉnh 16 KB và quyền, rồi chạy bản release lẫn bộ test thiết bị trên Android 15. Tải APK ở mục Artifacts, tên `aio-android`.
+GitHub Actions build APK cho mỗi thay đổi ở `main`, kiểm tra căn chỉnh 16 KB và quyền, rồi mở app và chạy bộ test thiết bị ở chế độ release trên Android 15. Tải APK ở mục Artifacts, tên `aio-android`.
 
 ## Trước khi phát hành
 

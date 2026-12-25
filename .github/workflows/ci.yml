@@ -82,7 +82,8 @@ jobs:
           name: aio-android
           path: app/build/app/outputs/flutter-apk/app-arm*-release.apk
           retention-days: 30
-      # Cùng bộ test thiết bị nhưng build ở chế độ release, để bắt lỗi do rút gọn mã.
+      # Test thiết bị chạy ở chế độ release: đúng thứ người dùng cài, bắt được lỗi do rút gọn mã,
+      # và không phụ thuộc vào dịch vụ gỡ lỗi của Flutter, thứ đôi khi không khởi động được.
       - run: |
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk ../app-release.apk
           flutter build apk --release --target-platform android-x64 -t integration_test/app_test.dart
@@ -101,7 +102,6 @@ jobs:
           script: |
             tools/smoke_release.sh app-release.apk smoke
             tools/release_tests.sh test-release.apk smoke
-            cd app && flutter test integration_test
       - uses: actions/upload-artifact@v7
         if: always()
         with:
