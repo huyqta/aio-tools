@@ -71,11 +71,7 @@ class _TimeZonePageState extends State<TimeZonePage> {
     };
     final display = DateFormat.yMMMEd(l10n.localeName).add_Hm();
     final (result, _) = compute(
-      () => convertTimeZone(
-        at: DateFormat("yyyy-MM-dd'T'HH:mm", 'en').format(_at),
-        from: _from,
-        to: _to,
-      ),
+      () => convertTimeZone(at: isoMinute(_at), from: _from, to: _to),
     );
     return ToolScaffold(
       toolId: 'time_zone',

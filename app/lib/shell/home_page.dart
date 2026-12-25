@@ -172,7 +172,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       }),
       title: Text(reminderTitle(context.l10n, r)),
       subtitle: Text(
-        '${context.date(r.dueOn)}, ${dueText(context.l10n, r.daysLeft)}',
+        '${dueText(context.l10n, r.daysLeft)}, ${context.date(r.dueOn)}',
         style: r.daysLeft < 0 ? TextStyle(color: colors.error) : null,
       ),
       trailing: const Icon(Icons.chevron_right),

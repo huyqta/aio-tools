@@ -4,7 +4,7 @@ Trạng thái: đã duyệt, 25/12/2026
 
 ## Quyết định
 - `aio-ffi` là crate duy nhất biết đến `flutter_rust_bridge`. Nó chỉ chuyển kiểu dữ liệu.
-- Kiểu dữ liệu có định nghĩa, lỗi là enum. Không truyền JSON tự do.
+- Kiểu dữ liệu lấy thẳng từ `aio-app::model` và `aio-store::records`, không khai báo lại. Lỗi là struct gồm mã và ô nhập. Không truyền JSON tự do.
 - Biên dịch bằng build hook (`app/hook/build.dart`), không dùng Cargokit.
 - Phiên bản bridge ghim cứng ở cả Rust, Dart và CI.
 
@@ -20,7 +20,7 @@ Trạng thái: đã duyệt, 25/12/2026
 | App release Linux, nạp trước libgcc | Thành exception, app chạy tiếp |
 | Android, iOS | Chưa thử |
 
-Linux desktop không phải nền tảng đích. Với Android, `tools/check_android_so.sh` kiểm tra unwinder đã nằm sẵn trong thư viện. Vẫn cần thử panic trên thiết bị Android thật trước khi coi rủi ro này đã đóng.
+Linux desktop không phải nền tảng đích. Với Android, `tools/check_apk.sh` kiểm tra unwinder đã nằm sẵn trong thư viện. Vẫn cần thử panic trên thiết bị Android thật trước khi coi rủi ro này đã đóng.
 
 ## Lối thoát
 Nếu flutter_rust_bridge ngừng bảo trì, chỉ cần viết lại `aio-ffi`.
