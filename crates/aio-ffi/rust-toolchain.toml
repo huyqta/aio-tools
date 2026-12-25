@@ -1,0 +1,16 @@
+# Build hook của Flutter chỉ đọc file này trong thư mục crate, và cần danh sách target.
+# `channel` phải trùng với file ở gốc repository; CI kiểm tra.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+targets = [
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "x86_64-linux-android",
+  "aarch64-apple-ios",
+  "aarch64-apple-ios-sim",
+  "x86_64-apple-ios",
+  "x86_64-unknown-linux-gnu",
+  "x86_64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+]

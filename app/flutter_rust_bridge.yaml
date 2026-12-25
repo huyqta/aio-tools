@@ -1,0 +1,3 @@
+rust_root: ../crates/aio-ffi/
+rust_input: crate::api
+dart_output: lib/bridge

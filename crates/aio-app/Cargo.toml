@@ -1,0 +1,16 @@
+[package]
+name = "aio-app"
+description = "Use case của AIO: nhận đầu vào từ UI, kiểm tra, gọi công thức, định dạng kết quả."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aio-calc.workspace = true
+
+[dev-dependencies]
+proptest = "1"

@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/aio-calc", "crates/aio-app", "crates/aio-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+
+[workspace.dependencies]
+aio-calc = { path = "crates/aio-calc" }
+aio-app = { path = "crates/aio-app" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+# Không đặt panic = "abort": flutter_rust_bridge cần unwind để biến panic
+# thành exception phía Dart thay vì làm sập app. Xem docs/adr/0002.
+[profile.release]
+lto = "thin"
+strip = "debuginfo"

@@ -1,0 +1,40 @@
+# value,from,to,expected,source
+# Các giá trị "definition" suy ra trực tiếp từ hệ số chính xác theo định nghĩa, tính tay độc lập với code.
+5,foot,centimeter,152.4,definition: 1 ft = 0.3048 m
+1,inch,millimeter,25.4,definition: 1 in = 25.4 mm
+1,mile,meter,1609.344,definition: 5280 ft
+1,nautical_mile,kilometer,1.852,definition
+3,yard,foot,9,definition: 1 yd = 3 ft
+1,pound,gram,453.59237,definition: 1 lb = 0.45359237 kg
+16,ounce,pound,1,definition: 1 lb = 16 oz
+1,luong_vang,gram,37.5,quy uoc nganh vang Viet Nam: 1 luong = 37.5 g
+10,chi_vang,luong_vang,1,quy uoc nganh vang Viet Nam: 1 luong = 10 chi
+1,hectare,square_meter,10000,definition
+1,sao_bac_bo,square_meter,360,quy uoc: 1 sao Bac Bo = 360 m2
+1,square_foot,square_meter,0.09290304,definition: 0.3048^2
+1,acre,square_meter,4046.8564224,definition: 43560 ft2 quoc te
+1,us_gallon,liter,3.785411784,definition: 231 in3
+1,us_gallon,us_cup,16,definition
+1,us_gallon,us_fluid_ounce,128,definition
+1,us_cup,us_tablespoon,16,definition
+1,us_tablespoon,us_teaspoon,3,definition
+1,cubic_foot,liter,28.316846592,definition: 0.3048^3 m3
+100,celsius,fahrenheit,212,definition: F = C * 9/5 + 32
+-40,celsius,fahrenheit,-40,definition
+0,celsius,kelvin,273.15,definition
+98.6,fahrenheit,celsius,37,definition
+0,kelvin,celsius,-273.15,definition
+1,atmosphere,pascal,101325,definition
+1,bar,kilopascal,100,definition
+1,psi,pascal,6894.757293168361,definition: lbf/in2
+1,atmosphere,mmhg,759.9998917,101325 / 133.322387415
+36,kilometer_per_hour,meter_per_second,10,definition
+1,mile_per_hour,kilometer_per_hour,1.609344,definition
+1,knot,kilometer_per_hour,1.852,definition
+1,kilowatt_hour,joule,3600000,definition
+1,kilocalorie,joule,4184,definition: calo nhiet hoa hoc
+1,btu,joule,1055.05585262,definition: BTU (IT)
+1,gigabyte,megabyte,1000,definition: SI
+1,gibibyte,mebibyte,1024,definition: IEC
+1,tebibyte,byte,1099511627776,definition: 2^40
+8,bit,byte,1,definition

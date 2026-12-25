@@ -1,0 +1,13 @@
+[package]
+name = "aio-calc"
+description = "Công thức thuần của AIO: không I/O, không biết gì về UI hay hệ điều hành."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest = "1"

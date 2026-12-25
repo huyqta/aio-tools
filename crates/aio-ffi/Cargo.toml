@@ -1,0 +1,19 @@
+[package]
+name = "aio-ffi"
+description = "Lớp mỏng giữa Flutter và Rust core. Chỉ chuyển kiểu dữ liệu, không có logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+# Không dùng [workspace.lints]: mã sinh bởi flutter_rust_bridge cần `unsafe`.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+[dependencies]
+aio-app.workspace = true
+aio-calc.workspace = true
+flutter_rust_bridge = "=2.13.0"

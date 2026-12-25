@@ -1,0 +1,4 @@
+# Dùng cho lệnh cargo ở gốc repository. Giữ `channel` trùng với crates/aio-ffi.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]

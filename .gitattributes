@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+Cargo.lock linguist-generated
+app/lib/bridge/** linguist-generated
+crates/aio-ffi/src/frb_generated.rs linguist-generated

@@ -1,0 +1,39 @@
+name: iOS
+# Máy macOS đắt gấp khoảng 10 lần Linux, nên không chạy trên mỗi pull request.
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'crates/**', 'Cargo.*', '.github/workflows/ios.yml']
+  schedule:
+    - cron: '0 20 * * 0' # 3 giờ sáng thứ Hai, giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+        working-directory: crates/aio-ffi
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - name: Build cho thiết bị, chưa ký
+        run: flutter build ios --release --no-codesign
+        working-directory: app
+      - name: Test trên simulator
+        working-directory: app
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid"
+          flutter test integration_test -d "$udid"
