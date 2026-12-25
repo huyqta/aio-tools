@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ios:
+  build:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -30,10 +30,26 @@ jobs:
       - name: Build cho thiết bị, chưa ký
         run: flutter build ios --release --no-codesign
         working-directory: app
+
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+        working-directory: crates/aio-ffi
+      # Flutter 3.50 có lỗi khiến `flutter test` treo trên simulator sau "Xcode build done"
+      # (flutter/flutter#181771). Bản sửa có từ 3.51 beta. Quay về bản ổn định khi 3.51+ ra stable.
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: beta
+          flutter-version: 3.51.0-0.3.pre
+          cache: true
       - name: Test trên simulator
         working-directory: app
+        timeout-minutes: 20
         run: |
           udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
           xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid"
+          xcrun simctl bootstatus "$udid" > /dev/null
           flutter test integration_test -d "$udid"
