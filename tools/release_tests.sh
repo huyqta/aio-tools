@@ -12,7 +12,8 @@ adb logcat -c
 adb shell am start -W -n "$package/.MainActivity"
 for _ in $(seq 1 60); do
   sleep 3
-  adb logcat -d >"$out/release-tests.txt"
+  # adb đôi khi ngắt giữa chừng; đọc lại ở vòng sau, hết giờ vẫn không đạt thì báo lỗi.
+  adb logcat -d >"$out/release-tests.txt" || continue
   if grep -q 'All tests passed!' "$out/release-tests.txt"; then
     grep 'flutter *:' "$out/release-tests.txt" | tail -12
     exit 0
