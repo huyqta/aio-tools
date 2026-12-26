@@ -4,6 +4,7 @@
 //! Khóa sinh từ mật khẩu bằng Argon2id. Phần đầu file được xác thực cùng bản mã.
 
 use argon2::{Algorithm, Argon2, Params, Version};
+use base64::{Engine, prelude::BASE64_STANDARD as BASE64};
 use chacha20poly1305::{
     KeyInit, XChaCha20Poly1305, XNonce,
     aead::{Aead, Payload},
@@ -12,7 +13,7 @@ use rusqlite::{params_from_iter, types::Value as SqlValue};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::{MIGRATIONS, Result, Store, StoreError, schema_version, snapshot};
+use crate::{MIGRATIONS, Result, Store, StoreError, records::Attachment, schema_version, snapshot};
 
 const MAGIC: &[u8; 8] = b"AIOBAK1\n";
 const SALT: usize = 16;
@@ -32,6 +33,13 @@ pub const TABLES: &[&str] = &[
     "service_logs",
     "categories",
     "transactions",
+    "attachments",
+    "budgets",
+    "recurring",
+    "vehicles",
+    "fuel_logs",
+    "food_items",
+    "shopping_items",
 ];
 
 #[derive(Serialize, Deserialize)]
@@ -39,6 +47,15 @@ struct Dump {
     schema_version: usize,
     created_at: String,
     tables: Vec<Table>,
+    /// Bản sao lưu từ schema 1 chưa có trường này.
+    #[serde(default)]
+    photos: Vec<Photo>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Photo {
+    id: String,
+    base64: String,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -128,6 +145,7 @@ impl Store {
             schema_version: schema_version(&self.db)?,
             created_at: crate::now(),
             tables,
+            photos: self.dump_photos()?,
         };
         seal(&serde_json::to_vec(&dump)?, password)
     }
@@ -140,7 +158,15 @@ impl Store {
             return Err(StoreError::NewerSchema);
         }
         snapshot(&self.db, &self.path.with_extension("before-import.bak"))?;
-        self.atomically(|store| {
+        // Ghi ảnh trước: tên là UUID nên không đè ảnh cũ, và nếu khôi phục lỗi thì
+        // `sweep_photos` dọn các ảnh thừa.
+        for photo in &dump.photos {
+            let bytes = BASE64
+                .decode(&photo.base64)
+                .map_err(|_| StoreError::BadBackup)?;
+            self.write_photo(&photo.id, &bytes)?;
+        }
+        let restored = self.atomically(|store| {
             for table in TABLES.iter().rev() {
                 store.db.execute(&format!("DELETE FROM {table}"), [])?;
             }
@@ -150,7 +176,23 @@ impl Store {
                 }
             }
             Ok(())
-        })
+        });
+        self.sweep_photos()?;
+        restored
+    }
+
+    fn dump_photos(&self) -> Result<Vec<Photo>> {
+        let mut photos = Vec::new();
+        for a in self.list::<Attachment>()? {
+            // Thiếu một file ảnh không được làm hỏng cả bản sao lưu.
+            if let Ok(bytes) = std::fs::read(self.photo_path(&a.id)?) {
+                photos.push(Photo {
+                    id: a.id,
+                    base64: BASE64.encode(bytes),
+                });
+            }
+        }
+        Ok(photos)
     }
 
     fn insert_rows(&self, name: &str, table: &Table) -> Result<()> {

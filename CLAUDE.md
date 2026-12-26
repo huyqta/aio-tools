@@ -3,7 +3,7 @@
 Đọc `docs/adr/` trước khi thay đổi kiến trúc. `docs/PRD.md` là tài liệu gốc; khi PRD và ADR khác nhau, theo ADR.
 
 ## Phạm vi
-Đã có: danh mục và tìm kiếm, các công cụ tính toán, đổi đơn vị, theo dõi điện nước, tài sản và bảo trì, thu chi, QR, OCR chỉ số công tơ, sao lưu mã hóa. Chưa làm và cần chủ dự án quyết định trước: gia đình, đồng bộ, AI. Không thêm công cụ khác khi chưa được yêu cầu. Android trước; build iOS chỉ chạy khi bấm tay.
+Đã có: danh mục và tìm kiếm, các công cụ tính toán, đổi đơn vị, theo dõi điện nước, tài sản và bảo trì, thu chi có hạn mức và khoản định kỳ, xe cộ, thực phẩm và mua sắm, công cụ văn bản/dữ liệu/ảnh, ảnh đính kèm, khóa ứng dụng, QR, OCR chỉ số công tơ, sao lưu mã hóa. Chưa làm và cần chủ dự án quyết định trước: gia đình, đồng bộ, AI. Không thêm công cụ khác khi chưa được yêu cầu. Android trước; build iOS chỉ chạy khi bấm tay.
 
 ## Kiến trúc
 - `aio-ffi` → `aio-app` → `aio-store` và `aio-calc`. Không có chiều ngược; `aio-calc` không biết `aio-store`.

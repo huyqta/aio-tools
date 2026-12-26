@@ -8,7 +8,7 @@ import '../aio_store/records.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Lỗi trả về UI. `field` là ID của ô nhập gây lỗi, nếu có.
 class AppError implements FrbException {
@@ -174,14 +174,22 @@ class CategoryTotal {
   final bool isIncome;
   final int amount;
 
+  /// Hạn mức tháng, nếu người dùng có đặt.
+  final int? budget;
+
   const CategoryTotal({
     required this.categoryId,
     required this.isIncome,
     required this.amount,
+    this.budget,
   });
 
   @override
-  int get hashCode => categoryId.hashCode ^ isIncome.hashCode ^ amount.hashCode;
+  int get hashCode =>
+      categoryId.hashCode ^
+      isIncome.hashCode ^
+      amount.hashCode ^
+      budget.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -190,7 +198,8 @@ class CategoryTotal {
           runtimeType == other.runtimeType &&
           categoryId == other.categoryId &&
           isIncome == other.isIncome &&
-          amount == other.amount;
+          amount == other.amount &&
+          budget == other.budget;
 }
 
 class CategoryView {
@@ -201,16 +210,24 @@ class CategoryView {
   final bool isIncome;
   final bool isBuiltin;
 
+  /// Hạn mức tháng.
+  final int? budget;
+
   const CategoryView({
     required this.id,
     required this.name,
     required this.isIncome,
     required this.isBuiltin,
+    this.budget,
   });
 
   @override
   int get hashCode =>
-      id.hashCode ^ name.hashCode ^ isIncome.hashCode ^ isBuiltin.hashCode;
+      id.hashCode ^
+      name.hashCode ^
+      isIncome.hashCode ^
+      isBuiltin.hashCode ^
+      budget.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -220,7 +237,8 @@ class CategoryView {
           id == other.id &&
           name == other.name &&
           isIncome == other.isIncome &&
-          isBuiltin == other.isBuiltin;
+          isBuiltin == other.isBuiltin &&
+          budget == other.budget;
 }
 
 class DateDifference {
@@ -258,6 +276,24 @@ class DateDifference {
           weekdays == other.weekdays;
 }
 
+class DiscountResult {
+  final String price;
+  final String saved;
+
+  const DiscountResult({required this.price, required this.saved});
+
+  @override
+  int get hashCode => price.hashCode ^ saved.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DiscountResult &&
+          runtimeType == other.runtimeType &&
+          price == other.price &&
+          saved == other.saved;
+}
+
 enum ErrorCode {
   required_,
   invalidNumber,
@@ -278,6 +314,12 @@ enum ErrorCode {
 
   /// Các bậc giá không tăng dần hoặc thiếu bậc cuối.
   invalidTiers,
+
+  /// Số km không khớp với thứ tự ngày của các lần đổ khác.
+  odometerOrder,
+
+  /// Văn bản không đúng định dạng cần giải mã.
+  invalidFormat,
   inUse,
   notFound,
   weakPassword,
@@ -285,6 +327,71 @@ enum ErrorCode {
   badBackup,
   newerData,
   storage,
+}
+
+class FoodList {
+  /// Hết hạn sớm nhất trước.
+  final List<FoodView> items;
+
+  /// Trong 30 ngày gần đây.
+  final int eaten;
+  final int wasted;
+
+  const FoodList({
+    required this.items,
+    required this.eaten,
+    required this.wasted,
+  });
+
+  @override
+  int get hashCode => items.hashCode ^ eaten.hashCode ^ wasted.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FoodList &&
+          runtimeType == other.runtimeType &&
+          items == other.items &&
+          eaten == other.eaten &&
+          wasted == other.wasted;
+}
+
+class FoodView {
+  final FoodItem item;
+  final int daysLeft;
+
+  const FoodView({required this.item, required this.daysLeft});
+
+  @override
+  int get hashCode => item.hashCode ^ daysLeft.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FoodView &&
+          runtimeType == other.runtimeType &&
+          item == other.item &&
+          daysLeft == other.daysLeft;
+}
+
+class FuelEntry {
+  final FuelLog log;
+
+  /// Tiêu thụ trên 100 km kể từ lần đổ đầy trước; chỉ có ở lần đổ đầy.
+  final String? per100Km;
+
+  const FuelEntry({required this.log, this.per100Km});
+
+  @override
+  int get hashCode => log.hashCode ^ per100Km.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FuelEntry &&
+          runtimeType == other.runtimeType &&
+          log == other.log &&
+          per100Km == other.per100Km;
 }
 
 class GrowthRow {
@@ -316,6 +423,27 @@ class GrowthRow {
           contributed == other.contributed &&
           interest == other.interest &&
           balance == other.balance;
+}
+
+class JsonResult {
+  /// `None` nếu JSON sai; khi đó `line` và `column` chỉ vị trí lỗi.
+  final String? output;
+  final int line;
+  final int column;
+
+  const JsonResult({this.output, required this.line, required this.column});
+
+  @override
+  int get hashCode => output.hashCode ^ line.hashCode ^ column.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JsonResult &&
+          runtimeType == other.runtimeType &&
+          output == other.output &&
+          line == other.line &&
+          column == other.column;
 }
 
 class LoanResult {
@@ -529,6 +657,24 @@ class MonthSummary {
           transactions == other.transactions;
 }
 
+class PhotoFile {
+  final String id;
+  final String path;
+
+  const PhotoFile({required this.id, required this.path});
+
+  @override
+  int get hashCode => id.hashCode ^ path.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PhotoFile &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          path == other.path;
+}
+
 class PriceItem {
   final String price;
   final String quantity;
@@ -609,6 +755,51 @@ class QrMatrix {
           modules == other.modules;
 }
 
+class RecurringList {
+  /// Đến hạn sớm nhất trước.
+  final List<RecurringView> items;
+
+  /// Tổng các khoản chi quy về một tháng.
+  final int monthlyExpense;
+
+  const RecurringList({required this.items, required this.monthlyExpense});
+
+  @override
+  int get hashCode => items.hashCode ^ monthlyExpense.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RecurringList &&
+          runtimeType == other.runtimeType &&
+          items == other.items &&
+          monthlyExpense == other.monthlyExpense;
+}
+
+class RecurringView {
+  final Recurring recurring;
+  final String nextOn;
+  final int daysLeft;
+
+  const RecurringView({
+    required this.recurring,
+    required this.nextOn,
+    required this.daysLeft,
+  });
+
+  @override
+  int get hashCode => recurring.hashCode ^ nextOn.hashCode ^ daysLeft.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RecurringView &&
+          runtimeType == other.runtimeType &&
+          recurring == other.recurring &&
+          nextOn == other.nextOn &&
+          daysLeft == other.daysLeft;
+}
+
 class Reminder {
   final ReminderKind kind;
 
@@ -656,7 +847,15 @@ class Reminder {
           daysLeft == other.daysLeft;
 }
 
-enum ReminderKind { meterReading, maintenance, warrantyEnding }
+enum ReminderKind {
+  meterReading,
+  maintenance,
+  warrantyEnding,
+  recurringPayment,
+  vehicleInspection,
+  vehicleInsurance,
+  foodExpiring,
+}
 
 /// Tên và từ khóa của một công cụ, theo ngôn ngữ đang dùng.
 class SearchEntry {
@@ -707,6 +906,32 @@ class ShapeInfo {
           dimensions == other.dimensions;
 }
 
+class SplitResult {
+  final String total;
+  final String perPerson;
+
+  /// Phần dư ra do làm tròn lên.
+  final String extra;
+
+  const SplitResult({
+    required this.total,
+    required this.perPerson,
+    required this.extra,
+  });
+
+  @override
+  int get hashCode => total.hashCode ^ perPerson.hashCode ^ extra.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SplitResult &&
+          runtimeType == other.runtimeType &&
+          total == other.total &&
+          perPerson == other.perPerson &&
+          extra == other.extra;
+}
+
 class TariffView {
   final String id;
 
@@ -744,6 +969,47 @@ class TariffView {
           versions == other.versions;
 }
 
+enum TextOperation {
+  uppercase,
+  lowercase,
+  titleCase,
+  removeAccents,
+  tidySpaces,
+  sortLines,
+  uniqueLines,
+}
+
+class TextStats {
+  final int characters;
+  final int withoutSpaces;
+  final int words;
+  final int lines;
+
+  const TextStats({
+    required this.characters,
+    required this.withoutSpaces,
+    required this.words,
+    required this.lines,
+  });
+
+  @override
+  int get hashCode =>
+      characters.hashCode ^
+      withoutSpaces.hashCode ^
+      words.hashCode ^
+      lines.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TextStats &&
+          runtimeType == other.runtimeType &&
+          characters == other.characters &&
+          withoutSpaces == other.withoutSpaces &&
+          words == other.words &&
+          lines == other.lines;
+}
+
 class ToolInfo {
   final String id;
   final String category;
@@ -760,6 +1026,87 @@ class ToolInfo {
           runtimeType == other.runtimeType &&
           id == other.id &&
           category == other.category;
+}
+
+class TripCost {
+  final String fuel;
+  final String total;
+  final String perPerson;
+
+  const TripCost({
+    required this.fuel,
+    required this.total,
+    required this.perPerson,
+  });
+
+  @override
+  int get hashCode => fuel.hashCode ^ total.hashCode ^ perPerson.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TripCost &&
+          runtimeType == other.runtimeType &&
+          fuel == other.fuel &&
+          total == other.total &&
+          perPerson == other.perPerson;
+}
+
+class VehicleDetail {
+  final VehicleView view;
+
+  /// Mới nhất trước.
+  final List<FuelEntry> fuel;
+  final String? averagePer100Km;
+  final String? costPerKm;
+  final int totalFuelCost;
+
+  const VehicleDetail({
+    required this.view,
+    required this.fuel,
+    this.averagePer100Km,
+    this.costPerKm,
+    required this.totalFuelCost,
+  });
+
+  @override
+  int get hashCode =>
+      view.hashCode ^
+      fuel.hashCode ^
+      averagePer100Km.hashCode ^
+      costPerKm.hashCode ^
+      totalFuelCost.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VehicleDetail &&
+          runtimeType == other.runtimeType &&
+          view == other.view &&
+          fuel == other.fuel &&
+          averagePer100Km == other.averagePer100Km &&
+          costPerKm == other.costPerKm &&
+          totalFuelCost == other.totalFuelCost;
+}
+
+class VehicleView {
+  final Vehicle vehicle;
+  final String name;
+  final int? odometer;
+
+  const VehicleView({required this.vehicle, required this.name, this.odometer});
+
+  @override
+  int get hashCode => vehicle.hashCode ^ name.hashCode ^ odometer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VehicleView &&
+          runtimeType == other.runtimeType &&
+          vehicle == other.vehicle &&
+          name == other.name &&
+          odometer == other.odometer;
 }
 
 class ZoneResult {

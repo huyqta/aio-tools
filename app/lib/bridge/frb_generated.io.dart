@@ -66,6 +66,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Category dco_decode_box_autoadd_category(dynamic raw);
 
   @protected
+  FoodItem dco_decode_box_autoadd_food_item(dynamic raw);
+
+  @protected
+  FoodOutcome dco_decode_box_autoadd_food_outcome(dynamic raw);
+
+  @protected
+  FuelLog dco_decode_box_autoadd_fuel_log(dynamic raw);
+
+  @protected
   MaintenanceTask dco_decode_box_autoadd_maintenance_task(dynamic raw);
 
   @protected
@@ -75,7 +84,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Reading dco_decode_box_autoadd_reading(dynamic raw);
 
   @protected
+  Recurring dco_decode_box_autoadd_recurring(dynamic raw);
+
+  @protected
   ServiceLog dco_decode_box_autoadd_service_log(dynamic raw);
+
+  @protected
+  ShoppingItem dco_decode_box_autoadd_shopping_item(dynamic raw);
 
   @protected
   Tariff dco_decode_box_autoadd_tariff(dynamic raw);
@@ -85,6 +100,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  Vehicle dco_decode_box_autoadd_vehicle(dynamic raw);
 
   @protected
   Category dco_decode_category(dynamic raw);
@@ -105,7 +123,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DateDifference dco_decode_date_difference(dynamic raw);
 
   @protected
+  DiscountResult dco_decode_discount_result(dynamic raw);
+
+  @protected
   ErrorCode dco_decode_error_code(dynamic raw);
+
+  @protected
+  FoodItem dco_decode_food_item(dynamic raw);
+
+  @protected
+  FoodList dco_decode_food_list(dynamic raw);
+
+  @protected
+  FoodOutcome dco_decode_food_outcome(dynamic raw);
+
+  @protected
+  FoodPlace dco_decode_food_place(dynamic raw);
+
+  @protected
+  FoodView dco_decode_food_view(dynamic raw);
+
+  @protected
+  FuelEntry dco_decode_fuel_entry(dynamic raw);
+
+  @protected
+  FuelLog dco_decode_fuel_log(dynamic raw);
 
   @protected
   GrowthRow dco_decode_growth_row(dynamic raw);
@@ -115,6 +157,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  JsonResult dco_decode_json_result(dynamic raw);
 
   @protected
   List<String> dco_decode_list_String(dynamic raw);
@@ -138,6 +183,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Conversion> dco_decode_list_conversion(dynamic raw);
 
   @protected
+  List<FoodView> dco_decode_list_food_view(dynamic raw);
+
+  @protected
+  List<FuelEntry> dco_decode_list_fuel_entry(dynamic raw);
+
+  @protected
   List<GrowthRow> dco_decode_list_growth_row(dynamic raw);
 
   @protected
@@ -154,6 +205,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<MeterPeriod> dco_decode_list_meter_period(dynamic raw);
+
+  @protected
+  List<PhotoFile> dco_decode_list_photo_file(dynamic raw);
 
   @protected
   List<PriceItem> dco_decode_list_price_item(dynamic raw);
@@ -174,6 +228,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Reading> dco_decode_list_reading(dynamic raw);
 
   @protected
+  List<RecurringView> dco_decode_list_recurring_view(dynamic raw);
+
+  @protected
   List<Reminder> dco_decode_list_reminder(dynamic raw);
 
   @protected
@@ -184,6 +241,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ShapeInfo> dco_decode_list_shape_info(dynamic raw);
+
+  @protected
+  List<ShoppingItem> dco_decode_list_shopping_item(dynamic raw);
 
   @protected
   List<TariffTier> dco_decode_list_tariff_tier(dynamic raw);
@@ -202,6 +262,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<UnitInfo> dco_decode_list_unit_info(dynamic raw);
+
+  @protected
+  List<VehicleView> dco_decode_list_vehicle_view(dynamic raw);
 
   @protected
   LoanResult dco_decode_loan_result(dynamic raw);
@@ -237,7 +300,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BillView? dco_decode_opt_box_autoadd_bill_view(dynamic raw);
 
   @protected
+  FoodOutcome? dco_decode_opt_box_autoadd_food_outcome(dynamic raw);
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
+
+  @protected
+  PhotoFile dco_decode_photo_file(dynamic raw);
 
   @protected
   PriceItem dco_decode_price_item(dynamic raw);
@@ -258,6 +327,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReadingSource dco_decode_reading_source(dynamic raw);
 
   @protected
+  Recurring dco_decode_recurring(dynamic raw);
+
+  @protected
+  RecurringList dco_decode_recurring_list(dynamic raw);
+
+  @protected
+  RecurringView dco_decode_recurring_view(dynamic raw);
+
+  @protected
   Reminder dco_decode_reminder(dynamic raw);
 
   @protected
@@ -273,6 +351,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShapeInfo dco_decode_shape_info(dynamic raw);
 
   @protected
+  ShoppingItem dco_decode_shopping_item(dynamic raw);
+
+  @protected
+  SplitResult dco_decode_split_result(dynamic raw);
+
+  @protected
   Tariff dco_decode_tariff(dynamic raw);
 
   @protected
@@ -285,10 +369,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TariffView dco_decode_tariff_view(dynamic raw);
 
   @protected
+  TextOperation dco_decode_text_operation(dynamic raw);
+
+  @protected
+  TextStats dco_decode_text_stats(dynamic raw);
+
+  @protected
   ToolInfo dco_decode_tool_info(dynamic raw);
 
   @protected
   Transaction dco_decode_transaction(dynamic raw);
+
+  @protected
+  TripCost dco_decode_trip_cost(dynamic raw);
 
   @protected
   int dco_decode_u_32(dynamic raw);
@@ -304,6 +397,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Utility dco_decode_utility(dynamic raw);
+
+  @protected
+  Vehicle dco_decode_vehicle(dynamic raw);
+
+  @protected
+  VehicleDetail dco_decode_vehicle_detail(dynamic raw);
+
+  @protected
+  VehicleEnergy dco_decode_vehicle_energy(dynamic raw);
+
+  @protected
+  VehicleView dco_decode_vehicle_view(dynamic raw);
 
   @protected
   ZoneResult dco_decode_zone_result(dynamic raw);
@@ -348,6 +453,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Category sse_decode_box_autoadd_category(SseDeserializer deserializer);
 
   @protected
+  FoodItem sse_decode_box_autoadd_food_item(SseDeserializer deserializer);
+
+  @protected
+  FoodOutcome sse_decode_box_autoadd_food_outcome(SseDeserializer deserializer);
+
+  @protected
+  FuelLog sse_decode_box_autoadd_fuel_log(SseDeserializer deserializer);
+
+  @protected
   MaintenanceTask sse_decode_box_autoadd_maintenance_task(
     SseDeserializer deserializer,
   );
@@ -359,7 +473,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Reading sse_decode_box_autoadd_reading(SseDeserializer deserializer);
 
   @protected
+  Recurring sse_decode_box_autoadd_recurring(SseDeserializer deserializer);
+
+  @protected
   ServiceLog sse_decode_box_autoadd_service_log(SseDeserializer deserializer);
+
+  @protected
+  ShoppingItem sse_decode_box_autoadd_shopping_item(
+    SseDeserializer deserializer,
+  );
 
   @protected
   Tariff sse_decode_box_autoadd_tariff(SseDeserializer deserializer);
@@ -369,6 +491,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  Vehicle sse_decode_box_autoadd_vehicle(SseDeserializer deserializer);
 
   @protected
   Category sse_decode_category(SseDeserializer deserializer);
@@ -389,7 +514,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DateDifference sse_decode_date_difference(SseDeserializer deserializer);
 
   @protected
+  DiscountResult sse_decode_discount_result(SseDeserializer deserializer);
+
+  @protected
   ErrorCode sse_decode_error_code(SseDeserializer deserializer);
+
+  @protected
+  FoodItem sse_decode_food_item(SseDeserializer deserializer);
+
+  @protected
+  FoodList sse_decode_food_list(SseDeserializer deserializer);
+
+  @protected
+  FoodOutcome sse_decode_food_outcome(SseDeserializer deserializer);
+
+  @protected
+  FoodPlace sse_decode_food_place(SseDeserializer deserializer);
+
+  @protected
+  FoodView sse_decode_food_view(SseDeserializer deserializer);
+
+  @protected
+  FuelEntry sse_decode_fuel_entry(SseDeserializer deserializer);
+
+  @protected
+  FuelLog sse_decode_fuel_log(SseDeserializer deserializer);
 
   @protected
   GrowthRow sse_decode_growth_row(SseDeserializer deserializer);
@@ -399,6 +548,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  JsonResult sse_decode_json_result(SseDeserializer deserializer);
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
@@ -428,6 +580,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Conversion> sse_decode_list_conversion(SseDeserializer deserializer);
 
   @protected
+  List<FoodView> sse_decode_list_food_view(SseDeserializer deserializer);
+
+  @protected
+  List<FuelEntry> sse_decode_list_fuel_entry(SseDeserializer deserializer);
+
+  @protected
   List<GrowthRow> sse_decode_list_growth_row(SseDeserializer deserializer);
 
   @protected
@@ -450,6 +608,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MeterPeriod> sse_decode_list_meter_period(SseDeserializer deserializer);
 
   @protected
+  List<PhotoFile> sse_decode_list_photo_file(SseDeserializer deserializer);
+
+  @protected
   List<PriceItem> sse_decode_list_price_item(SseDeserializer deserializer);
 
   @protected
@@ -470,6 +631,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Reading> sse_decode_list_reading(SseDeserializer deserializer);
 
   @protected
+  List<RecurringView> sse_decode_list_recurring_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<Reminder> sse_decode_list_reminder(SseDeserializer deserializer);
 
   @protected
@@ -480,6 +646,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ShapeInfo> sse_decode_list_shape_info(SseDeserializer deserializer);
+
+  @protected
+  List<ShoppingItem> sse_decode_list_shopping_item(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<TariffTier> sse_decode_list_tariff_tier(SseDeserializer deserializer);
@@ -500,6 +671,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<UnitInfo> sse_decode_list_unit_info(SseDeserializer deserializer);
+
+  @protected
+  List<VehicleView> sse_decode_list_vehicle_view(SseDeserializer deserializer);
 
   @protected
   LoanResult sse_decode_loan_result(SseDeserializer deserializer);
@@ -535,7 +709,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BillView? sse_decode_opt_box_autoadd_bill_view(SseDeserializer deserializer);
 
   @protected
+  FoodOutcome? sse_decode_opt_box_autoadd_food_outcome(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
+
+  @protected
+  PhotoFile sse_decode_photo_file(SseDeserializer deserializer);
 
   @protected
   PriceItem sse_decode_price_item(SseDeserializer deserializer);
@@ -556,6 +738,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReadingSource sse_decode_reading_source(SseDeserializer deserializer);
 
   @protected
+  Recurring sse_decode_recurring(SseDeserializer deserializer);
+
+  @protected
+  RecurringList sse_decode_recurring_list(SseDeserializer deserializer);
+
+  @protected
+  RecurringView sse_decode_recurring_view(SseDeserializer deserializer);
+
+  @protected
   Reminder sse_decode_reminder(SseDeserializer deserializer);
 
   @protected
@@ -571,6 +762,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShapeInfo sse_decode_shape_info(SseDeserializer deserializer);
 
   @protected
+  ShoppingItem sse_decode_shopping_item(SseDeserializer deserializer);
+
+  @protected
+  SplitResult sse_decode_split_result(SseDeserializer deserializer);
+
+  @protected
   Tariff sse_decode_tariff(SseDeserializer deserializer);
 
   @protected
@@ -583,10 +780,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TariffView sse_decode_tariff_view(SseDeserializer deserializer);
 
   @protected
+  TextOperation sse_decode_text_operation(SseDeserializer deserializer);
+
+  @protected
+  TextStats sse_decode_text_stats(SseDeserializer deserializer);
+
+  @protected
   ToolInfo sse_decode_tool_info(SseDeserializer deserializer);
 
   @protected
   Transaction sse_decode_transaction(SseDeserializer deserializer);
+
+  @protected
+  TripCost sse_decode_trip_cost(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
@@ -602,6 +808,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Utility sse_decode_utility(SseDeserializer deserializer);
+
+  @protected
+  Vehicle sse_decode_vehicle(SseDeserializer deserializer);
+
+  @protected
+  VehicleDetail sse_decode_vehicle_detail(SseDeserializer deserializer);
+
+  @protected
+  VehicleEnergy sse_decode_vehicle_energy(SseDeserializer deserializer);
+
+  @protected
+  VehicleView sse_decode_vehicle_view(SseDeserializer deserializer);
 
   @protected
   ZoneResult sse_decode_zone_result(SseDeserializer deserializer);
@@ -652,6 +870,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_category(Category self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_food_item(
+    FoodItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_food_outcome(
+    FoodOutcome self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_fuel_log(FuelLog self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_maintenance_task(
     MaintenanceTask self,
     SseSerializer serializer,
@@ -664,8 +897,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_reading(Reading self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_recurring(
+    Recurring self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_service_log(
     ServiceLog self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_shopping_item(
+    ShoppingItem self,
     SseSerializer serializer,
   );
 
@@ -680,6 +925,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_vehicle(Vehicle self, SseSerializer serializer);
 
   @protected
   void sse_encode_category(Category self, SseSerializer serializer);
@@ -703,7 +951,34 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_discount_result(
+    DiscountResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_error_code(ErrorCode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_food_item(FoodItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_food_list(FoodList self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_food_outcome(FoodOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_food_place(FoodPlace self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_food_view(FoodView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fuel_entry(FuelEntry self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fuel_log(FuelLog self, SseSerializer serializer);
 
   @protected
   void sse_encode_growth_row(GrowthRow self, SseSerializer serializer);
@@ -713,6 +988,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_json_result(JsonResult self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
@@ -751,6 +1029,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_food_view(List<FoodView> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_fuel_entry(
+    List<FuelEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_growth_row(
     List<GrowthRow> self,
     SseSerializer serializer,
@@ -780,6 +1067,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_meter_period(
     List<MeterPeriod> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_photo_file(
+    List<PhotoFile> self,
     SseSerializer serializer,
   );
 
@@ -814,6 +1107,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_reading(List<Reading> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_recurring_view(
+    List<RecurringView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_reminder(List<Reminder> self, SseSerializer serializer);
 
   @protected
@@ -831,6 +1130,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_shape_info(
     List<ShapeInfo> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_shopping_item(
+    List<ShoppingItem> self,
     SseSerializer serializer,
   );
 
@@ -863,6 +1168,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_unit_info(List<UnitInfo> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_vehicle_view(
+    List<VehicleView> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_loan_result(LoanResult self, SseSerializer serializer);
@@ -904,7 +1215,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_food_outcome(
+    FoodOutcome? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_photo_file(PhotoFile self, SseSerializer serializer);
 
   @protected
   void sse_encode_price_item(PriceItem self, SseSerializer serializer);
@@ -925,6 +1245,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_reading_source(ReadingSource self, SseSerializer serializer);
 
   @protected
+  void sse_encode_recurring(Recurring self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_recurring_list(RecurringList self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_recurring_view(RecurringView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_reminder(Reminder self, SseSerializer serializer);
 
   @protected
@@ -940,6 +1269,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_shape_info(ShapeInfo self, SseSerializer serializer);
 
   @protected
+  void sse_encode_shopping_item(ShoppingItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_split_result(SplitResult self, SseSerializer serializer);
+
+  @protected
   void sse_encode_tariff(Tariff self, SseSerializer serializer);
 
   @protected
@@ -952,10 +1287,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_tariff_view(TariffView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_text_operation(TextOperation self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_text_stats(TextStats self, SseSerializer serializer);
+
+  @protected
   void sse_encode_tool_info(ToolInfo self, SseSerializer serializer);
 
   @protected
   void sse_encode_transaction(Transaction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_trip_cost(TripCost self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
@@ -971,6 +1315,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_utility(Utility self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_vehicle(Vehicle self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_vehicle_detail(VehicleDetail self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_vehicle_energy(VehicleEnergy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_vehicle_view(VehicleView self, SseSerializer serializer);
 
   @protected
   void sse_encode_zone_result(ZoneResult self, SseSerializer serializer);

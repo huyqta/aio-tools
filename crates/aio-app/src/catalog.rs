@@ -10,16 +10,24 @@ const TOOLS: &[(&str, &str)] = &[
     ("water", "home"),
     ("assets", "home"),
     ("maintenance", "home"),
+    ("vehicles", "home"),
+    ("food", "home"),
+    ("shopping", "home"),
     ("expenses", "money"),
+    ("recurring", "money"),
     ("electricity_bill", "money"),
     ("loan", "money"),
     ("compound", "money"),
     ("unit_price", "money"),
+    ("discount", "money"),
+    ("split_bill", "money"),
     ("energy", "calculate"),
     ("date", "calculate"),
     ("time_zone", "calculate"),
     ("area", "calculate"),
     ("volume", "calculate"),
+    ("trip_cost", "calculate"),
+    ("recipe", "calculate"),
     ("unit.length", "convert"),
     ("unit.mass", "convert"),
     ("unit.area", "convert"),
@@ -31,6 +39,14 @@ const TOOLS: &[(&str, &str)] = &[
     ("unit.data", "convert"),
     ("qr_scan", "scan"),
     ("qr_create", "scan"),
+    ("image", "data"),
+    ("text", "data"),
+    ("password", "data"),
+    ("json", "data"),
+    ("base64", "data"),
+    ("hash", "data"),
+    ("uuid", "data"),
+    ("timestamp", "data"),
 ];
 
 pub fn tools() -> Vec<ToolInfo> {
@@ -83,13 +99,15 @@ fn one_typo_apart(a: &str, b: &str) -> bool {
     }
 }
 
+const TYPO_SCORE: u32 = 2;
+
 fn word_score(query: &str, word: &str) -> u32 {
     if query == word {
         6
     } else if query.len() >= 2 && word.starts_with(query) {
         4
     } else if query.len() >= 4 && one_typo_apart(query, word) {
-        2
+        TYPO_SCORE
     } else {
         0
     }
@@ -106,16 +124,38 @@ pub fn search(query: &str, entries: &[SearchEntry]) -> Vec<String> {
         return Vec::new();
     }
     let needed = if query.len() <= 2 { query.len() } else { 2 };
-    let mut ranked: Vec<(u32, usize)> = entries
+    let entry_words: Vec<(Vec<String>, Vec<String>)> = entries
+        .iter()
+        .map(|e| (words(&e.name), words(&e.keywords)))
+        .collect();
+    // Chỉ đoán là gõ sai khi không mục nào có từ đó: "xăng" có thật thì không hiểu thành "sang".
+    let floors: Vec<u32> = query
+        .iter()
+        .map(|q| {
+            let known = entry_words
+                .iter()
+                .flat_map(|(name, keywords)| name.iter().chain(keywords))
+                .any(|w| word_score(q, w) > TYPO_SCORE);
+            if known { TYPO_SCORE + 1 } else { TYPO_SCORE }
+        })
+        .collect();
+    let mut ranked: Vec<(u32, usize)> = entry_words
         .iter()
         .enumerate()
-        .filter_map(|(index, entry)| {
-            let (name, keywords) = (words(&entry.name), words(&entry.keywords));
-            let best =
-                |q: &str, list: &[String]| list.iter().map(|w| word_score(q, w)).max().unwrap_or(0);
+        .filter_map(|(index, (name, keywords))| {
             let scores: Vec<u32> = query
                 .iter()
-                .map(|q| (best(q, &name) * 2).max(best(q, &keywords)))
+                .zip(&floors)
+                .map(|(q, floor)| {
+                    let best = |list: &[String]| {
+                        list.iter()
+                            .map(|w| word_score(q, w))
+                            .filter(|s| s >= floor)
+                            .max()
+                            .unwrap_or(0)
+                    };
+                    (best(name) * 2).max(best(keywords))
+                })
                 .collect();
             let matched = scores.iter().filter(|s| **s > 0).count();
             (matched >= needed).then(|| (scores.iter().sum(), index))

@@ -3,14 +3,14 @@
 use aio_calc::dates;
 use aio_store::{
     Store,
-    records::{Asset, MaintenanceTask, ServiceLog, Transaction},
+    records::{Asset, Attachment, FuelLog, MaintenanceTask, ServiceLog, Transaction, Vehicle},
 };
 use jiff::civil::Date;
 
 use crate::{
     expenses,
     input::{Result, date, error, fail, name, optional_date},
-    model::{AssetDetail, AssetView, ErrorCode},
+    model::{AppError, AssetDetail, AssetView, ErrorCode},
 };
 
 fn view(asset: Asset, today: Date) -> Result<AssetView> {
@@ -75,9 +75,19 @@ pub fn save_asset(store: &Store, asset: &Asset) -> Result<String> {
 pub fn delete_asset(store: &Store, id: &str) -> Result<()> {
     store.atomically(|store| {
         store.delete_where::<MaintenanceTask>("asset_id", id)?;
+        for log in store.query::<ServiceLog>("asset_id = ?", &[&id])? {
+            store.delete_where::<Attachment>("owner_id", &log.id)?;
+        }
         store.delete_where::<ServiceLog>("asset_id", id)?;
-        Ok(store.delete::<Asset>(id)?)
-    })
+        for vehicle in store.query::<Vehicle>("asset_id = ?", &[&id])? {
+            store.delete_where::<FuelLog>("vehicle_id", &vehicle.id)?;
+            store.delete::<Vehicle>(&vehicle.id)?;
+        }
+        store.delete_where::<Attachment>("owner_id", id)?;
+        store.delete::<Asset>(id)?;
+        Ok::<_, AppError>(())
+    })?;
+    Ok(store.sweep_photos()?)
 }
 
 /// Việc đến hạn sớm nhất trước, việc đã xong hẳn ở cuối.
@@ -158,7 +168,9 @@ pub fn log_service(
 }
 
 pub fn delete_log(store: &Store, id: &str) -> Result<()> {
-    Ok(store.delete::<ServiceLog>(id)?)
+    store.delete::<ServiceLog>(id)?;
+    store.delete_where::<Attachment>("owner_id", id)?;
+    Ok(store.sweep_photos()?)
 }
 
 #[cfg(test)]

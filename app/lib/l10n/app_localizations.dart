@@ -101,12 +101,6 @@ abstract class AppLocalizations {
   /// **'AIO'**
   String get appTitle;
 
-  /// No description provided for @converterTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đổi đơn vị'**
-  String get converterTitle;
-
   /// No description provided for @inputLabel.
   ///
   /// In vi, this message translates to:
@@ -730,12 +724,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không thể hoàn tác.'**
   String get deleteBody;
-
-  /// No description provided for @optional.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không bắt buộc'**
-  String get optional;
 
   /// No description provided for @notSet.
   ///
@@ -1901,12 +1889,6 @@ abstract class AppLocalizations {
   /// **'Các lần ghi'**
   String get readingHistory;
 
-  /// No description provided for @periodLatest.
-  ///
-  /// In vi, this message translates to:
-  /// **'Kỳ gần nhất'**
-  String get periodLatest;
-
   /// No description provided for @periodHistory.
   ///
   /// In vi, this message translates to:
@@ -2267,12 +2249,6 @@ abstract class AppLocalizations {
   /// **'Một lần'**
   String get taskOnce;
 
-  /// No description provided for @taskEveryCustom.
-  ///
-  /// In vi, this message translates to:
-  /// **'Số tháng'**
-  String get taskEveryCustom;
-
   /// No description provided for @taskNext.
   ///
   /// In vi, this message translates to:
@@ -2356,12 +2332,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa có khoản nào trong tháng này.'**
   String get expenseEmpty;
-
-  /// No description provided for @expenseKind.
-  ///
-  /// In vi, this message translates to:
-  /// **'Loại'**
-  String get expenseKind;
 
   /// No description provided for @expenseOut.
   ///
@@ -2878,6 +2848,1008 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ngày {day}'**
   String dayOfMonth(int day);
+
+  /// No description provided for @errOdometer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số km không khớp với các lần đổ trước hoặc sau'**
+  String get errOdometer;
+
+  /// No description provided for @errInvalidFormat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung không đúng định dạng'**
+  String get errInvalidFormat;
+
+  /// No description provided for @toolVehicles.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xe cộ'**
+  String get toolVehicles;
+
+  /// No description provided for @toolFood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thực phẩm và hạn dùng'**
+  String get toolFood;
+
+  /// No description provided for @toolShopping.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách mua sắm'**
+  String get toolShopping;
+
+  /// No description provided for @toolRecurring.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoản định kỳ'**
+  String get toolRecurring;
+
+  /// No description provided for @toolDiscount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính giá sau giảm'**
+  String get toolDiscount;
+
+  /// No description provided for @toolSplitBill.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia hóa đơn'**
+  String get toolSplitBill;
+
+  /// No description provided for @toolTripCost.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi phí chuyến đi'**
+  String get toolTripCost;
+
+  /// No description provided for @toolRecipe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉnh định lượng món ăn'**
+  String get toolRecipe;
+
+  /// No description provided for @toolImage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu nhỏ và nén ảnh'**
+  String get toolImage;
+
+  /// No description provided for @toolText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xử lý văn bản'**
+  String get toolText;
+
+  /// No description provided for @toolPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mật khẩu'**
+  String get toolPassword;
+
+  /// No description provided for @toolJson.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định dạng JSON'**
+  String get toolJson;
+
+  /// No description provided for @toolBase64.
+  ///
+  /// In vi, this message translates to:
+  /// **'Base64'**
+  String get toolBase64;
+
+  /// No description provided for @toolHash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã băm SHA'**
+  String get toolHash;
+
+  /// No description provided for @toolUuid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo UUID'**
+  String get toolUuid;
+
+  /// No description provided for @toolTimestamp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi Unix timestamp'**
+  String get toolTimestamp;
+
+  /// No description provided for @categoryData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh, văn bản và dữ liệu'**
+  String get categoryData;
+
+  /// No description provided for @kwVehicles.
+  ///
+  /// In vi, this message translates to:
+  /// **'ô tô xe máy xăng dầu đổ nhiên liệu tiêu hao lít trên 100km đăng kiểm bảo hiểm biển số'**
+  String get kwVehicles;
+
+  /// No description provided for @kwFood.
+  ///
+  /// In vi, this message translates to:
+  /// **'tủ lạnh tủ đông hết hạn đồ ăn sữa thịt bảo quản lãng phí'**
+  String get kwFood;
+
+  /// No description provided for @kwShopping.
+  ///
+  /// In vi, this message translates to:
+  /// **'đi chợ siêu thị cần mua ghi nhớ'**
+  String get kwShopping;
+
+  /// No description provided for @kwRecurring.
+  ///
+  /// In vi, this message translates to:
+  /// **'thuê bao đăng ký netflix tiền nhà internet mỗi tháng trả góp hóa đơn nhắc'**
+  String get kwRecurring;
+
+  /// No description provided for @kwDiscount.
+  ///
+  /// In vi, this message translates to:
+  /// **'khuyến mãi sale phần trăm mã giảm giá voucher'**
+  String get kwDiscount;
+
+  /// No description provided for @kwSplitBill.
+  ///
+  /// In vi, this message translates to:
+  /// **'chia tiền ăn nhà hàng bạn bè mỗi người tip'**
+  String get kwSplitBill;
+
+  /// No description provided for @kwTripCost.
+  ///
+  /// In vi, this message translates to:
+  /// **'đi xa xăng cầu đường phí quãng đường mỗi người'**
+  String get kwTripCost;
+
+  /// No description provided for @kwRecipe.
+  ///
+  /// In vi, this message translates to:
+  /// **'nấu ăn công thức khẩu phần số người nguyên liệu'**
+  String get kwRecipe;
+
+  /// No description provided for @kwImage.
+  ///
+  /// In vi, this message translates to:
+  /// **'resize giảm dung lượng jpg png webp heic đổi định dạng chụp hình'**
+  String get kwImage;
+
+  /// No description provided for @kwText.
+  ///
+  /// In vi, this message translates to:
+  /// **'đếm từ ký tự chữ hoa chữ thường bỏ dấu sắp xếp dòng'**
+  String get kwText;
+
+  /// No description provided for @kwPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'ngẫu nhiên bảo mật mạnh password'**
+  String get kwPassword;
+
+  /// No description provided for @kwJson.
+  ///
+  /// In vi, this message translates to:
+  /// **'format validate kiểm tra làm đẹp lập trình'**
+  String get kwJson;
+
+  /// No description provided for @kwBase64.
+  ///
+  /// In vi, this message translates to:
+  /// **'encode decode mã hóa giải mã lập trình'**
+  String get kwBase64;
+
+  /// No description provided for @kwHash.
+  ///
+  /// In vi, this message translates to:
+  /// **'sha256 sha512 checksum kiểm tra lập trình'**
+  String get kwHash;
+
+  /// No description provided for @kwUuid.
+  ///
+  /// In vi, this message translates to:
+  /// **'guid mã định danh ngẫu nhiên lập trình'**
+  String get kwUuid;
+
+  /// No description provided for @kwTimestamp.
+  ///
+  /// In vi, this message translates to:
+  /// **'epoch unix thời gian giây mili giây lập trình'**
+  String get kwTimestamp;
+
+  /// No description provided for @photos.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh'**
+  String get photos;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp ảnh'**
+  String get photoAdd;
+
+  /// No description provided for @photoPick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh có sẵn'**
+  String get photoPick;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ ảnh này'**
+  String get photoRemove;
+
+  /// No description provided for @photoView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem ảnh'**
+  String get photoView;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lấy được ảnh'**
+  String get photoFailed;
+
+  /// No description provided for @photoUnsaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh được lưu khi bấm Lưu'**
+  String get photoUnsaved;
+
+  /// No description provided for @lockSetting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng'**
+  String get lockSetting;
+
+  /// No description provided for @lockSettingHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỏi vân tay, khuôn mặt hoặc mã mở máy khi mở AIO'**
+  String get lockSettingHelp;
+
+  /// No description provided for @lockUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy đặt khóa màn hình cho máy trước'**
+  String get lockUnavailable;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khóa AIO'**
+  String get lockReason;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'AIO đang khóa'**
+  String get lockTitle;
+
+  /// No description provided for @lockOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khóa'**
+  String get lockOpen;
+
+  /// No description provided for @budget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn mức mỗi tháng'**
+  String get budget;
+
+  /// No description provided for @budgetHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để trống nếu không muốn đặt hạn mức'**
+  String get budgetHelp;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm khoản định kỳ'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoản định kỳ'**
+  String get recurringEdit;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm tiền nhà, Internet, thuê bao… AIO nhắc khi đến kỳ và ghi vào sổ giúp bạn.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỳ tới'**
+  String get recurringNext;
+
+  /// No description provided for @recurringMonthly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoản chi cố định mỗi tháng'**
+  String get recurringMonthly;
+
+  /// No description provided for @recurringRecord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi vào sổ'**
+  String get recurringRecord;
+
+  /// No description provided for @recurringSkip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua kỳ này'**
+  String get recurringSkip;
+
+  /// No description provided for @recurringRecorded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ghi vào sổ'**
+  String get recurringRecorded;
+
+  /// No description provided for @remindRecurring.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến kỳ: {name}'**
+  String remindRecurring(String name);
+
+  /// No description provided for @remindInspection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp hết đăng kiểm: {name}'**
+  String remindInspection(String name);
+
+  /// No description provided for @remindInsurance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp hết bảo hiểm xe: {name}'**
+  String remindInsurance(String name);
+
+  /// No description provided for @remindFood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp hết hạn: {name}'**
+  String remindFood(String name);
+
+  /// No description provided for @vehicleAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm xe'**
+  String get vehicleAdd;
+
+  /// No description provided for @vehicleEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin xe'**
+  String get vehicleEdit;
+
+  /// No description provided for @vehicleEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm xe để ghi các lần đổ xăng, xem mức tiêu hao và được nhắc hạn đăng kiểm, bảo hiểm.'**
+  String get vehicleEmpty;
+
+  /// No description provided for @vehiclePlate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biển số'**
+  String get vehiclePlate;
+
+  /// No description provided for @vehicleEnergy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhiên liệu'**
+  String get vehicleEnergy;
+
+  /// No description provided for @energyPetrol.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xăng'**
+  String get energyPetrol;
+
+  /// No description provided for @energyDiesel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dầu'**
+  String get energyDiesel;
+
+  /// No description provided for @energyElectric.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điện'**
+  String get energyElectric;
+
+  /// No description provided for @vehicleInspection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn đăng kiểm'**
+  String get vehicleInspection;
+
+  /// No description provided for @vehicleInsurance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn bảo hiểm'**
+  String get vehicleInsurance;
+
+  /// No description provided for @vehicleService.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảo trì, sửa chữa, ảnh'**
+  String get vehicleService;
+
+  /// No description provided for @vehicleDeleteBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử đổ xăng, bảo trì và sửa chữa của xe cũng bị xóa.'**
+  String get vehicleDeleteBody;
+
+  /// No description provided for @vehicleAverage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu hao trung bình'**
+  String get vehicleAverage;
+
+  /// No description provided for @vehicleCostPerKm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi phí nhiên liệu mỗi km'**
+  String get vehicleCostPerKm;
+
+  /// No description provided for @vehicleTotalFuel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng tiền nhiên liệu'**
+  String get vehicleTotalFuel;
+
+  /// No description provided for @vehicleNeedTwoFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần hai lần đổ đầy bình để tính mức tiêu hao.'**
+  String get vehicleNeedTwoFull;
+
+  /// No description provided for @fuelAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi lần đổ'**
+  String get fuelAdd;
+
+  /// No description provided for @fuelEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần đổ'**
+  String get fuelEdit;
+
+  /// No description provided for @fuelHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các lần đổ'**
+  String get fuelHistory;
+
+  /// No description provided for @fuelDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày đổ'**
+  String get fuelDate;
+
+  /// No description provided for @fuelOdometer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số km trên đồng hồ'**
+  String get fuelOdometer;
+
+  /// No description provided for @fuelQuantity.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lượng đổ'**
+  String get fuelQuantity;
+
+  /// No description provided for @fuelCost.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tiền'**
+  String get fuelCost;
+
+  /// No description provided for @fuelFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổ đầy bình'**
+  String get fuelFull;
+
+  /// No description provided for @fuelFullHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mức tiêu hao tính từ lần đầy bình này đến lần đầy bình sau'**
+  String get fuelFullHelp;
+
+  /// No description provided for @foodAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm thực phẩm'**
+  String get foodAdd;
+
+  /// No description provided for @foodEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thực phẩm'**
+  String get foodEdit;
+
+  /// No description provided for @foodEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm đồ trong tủ lạnh cùng hạn dùng. AIO nhắc trước 2 ngày.'**
+  String get foodEmpty;
+
+  /// No description provided for @foodPlace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nơi để'**
+  String get foodPlace;
+
+  /// No description provided for @placeFridge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngăn mát'**
+  String get placeFridge;
+
+  /// No description provided for @placeFreezer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngăn đông'**
+  String get placeFreezer;
+
+  /// No description provided for @placePantry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tủ bếp'**
+  String get placePantry;
+
+  /// No description provided for @foodQuantity.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số lượng'**
+  String get foodQuantity;
+
+  /// No description provided for @foodExpires.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn dùng'**
+  String get foodExpires;
+
+  /// No description provided for @foodEaten.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã dùng hết'**
+  String get foodEaten;
+
+  /// No description provided for @foodWasted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã bỏ đi'**
+  String get foodWasted;
+
+  /// No description provided for @foodUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get foodUndo;
+
+  /// No description provided for @foodSafety.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn dùng chỉ để nhắc. Thực phẩm có mùi hoặc màu lạ thì nên bỏ, kể cả khi còn hạn.'**
+  String get foodSafety;
+
+  /// No description provided for @shoppingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần mua gì?'**
+  String get shoppingHint;
+
+  /// No description provided for @shoppingEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách đang trống.'**
+  String get shoppingEmpty;
+
+  /// No description provided for @shoppingClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa các món đã mua'**
+  String get shoppingClear;
+
+  /// No description provided for @tripDistance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quãng đường'**
+  String get tripDistance;
+
+  /// No description provided for @tripConsumption.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiêu hao trên 100 km'**
+  String get tripConsumption;
+
+  /// No description provided for @tripFuelPrice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá nhiên liệu'**
+  String get tripFuelPrice;
+
+  /// No description provided for @tripExtra.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cầu đường, gửi xe'**
+  String get tripExtra;
+
+  /// No description provided for @tripPeople.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số người'**
+  String get tripPeople;
+
+  /// No description provided for @tripPerPerson.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi người'**
+  String get tripPerPerson;
+
+  /// No description provided for @tripFuel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhiên liệu'**
+  String get tripFuel;
+
+  /// No description provided for @tripTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng chi phí'**
+  String get tripTotal;
+
+  /// No description provided for @discountPrice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá gốc'**
+  String get discountPrice;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm'**
+  String get discountPercent;
+
+  /// No description provided for @discountExtra.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm thêm trên giá đã giảm'**
+  String get discountExtra;
+
+  /// No description provided for @discountResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá phải trả'**
+  String get discountResult;
+
+  /// No description provided for @discountSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiết kiệm'**
+  String get discountSaved;
+
+  /// No description provided for @splitTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng hóa đơn'**
+  String get splitTotal;
+
+  /// No description provided for @splitTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiền tip'**
+  String get splitTip;
+
+  /// No description provided for @splitRound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm tròn lên'**
+  String get splitRound;
+
+  /// No description provided for @splitNoRound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không làm tròn'**
+  String get splitNoRound;
+
+  /// No description provided for @splitExtra.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dư ra'**
+  String get splitExtra;
+
+  /// No description provided for @recipeServings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công thức cho'**
+  String get recipeServings;
+
+  /// No description provided for @recipeWanted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần nấu cho'**
+  String get recipeWanted;
+
+  /// No description provided for @recipeInput.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguyên liệu, mỗi dòng một thứ'**
+  String get recipeInput;
+
+  /// No description provided for @recipeSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'200 g thịt bò\n1/2 thìa muối\n2 quả trứng'**
+  String get recipeSample;
+
+  /// No description provided for @recipeNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ nhân số ở đầu dòng. Thời gian và nhiệt độ nấu không tăng theo tỷ lệ.'**
+  String get recipeNote;
+
+  /// No description provided for @peopleShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'người'**
+  String get peopleShort;
+
+  /// No description provided for @imageChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh'**
+  String get imageChoose;
+
+  /// No description provided for @imageSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cạnh dài nhất'**
+  String get imageSize;
+
+  /// No description provided for @imageOriginalSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ nguyên'**
+  String get imageOriginalSize;
+
+  /// No description provided for @imageFormat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định dạng'**
+  String get imageFormat;
+
+  /// No description provided for @imageQuality.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chất lượng'**
+  String get imageQuality;
+
+  /// No description provided for @imageBefore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước'**
+  String get imageBefore;
+
+  /// No description provided for @imageAfter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau'**
+  String get imageAfter;
+
+  /// No description provided for @imageSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu ảnh'**
+  String get imageSave;
+
+  /// No description provided for @imageFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được ảnh này'**
+  String get imageFailed;
+
+  /// No description provided for @imagePrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vị trí chụp và thông tin máy ảnh được gỡ khỏi ảnh mới.'**
+  String get imagePrivacy;
+
+  /// No description provided for @imagePng.
+  ///
+  /// In vi, this message translates to:
+  /// **'PNG không giảm chất lượng, nên file có thể lớn hơn ảnh gốc.'**
+  String get imagePng;
+
+  /// No description provided for @textInput.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung'**
+  String get textInput;
+
+  /// No description provided for @textUpper.
+  ///
+  /// In vi, this message translates to:
+  /// **'CHỮ HOA'**
+  String get textUpper;
+
+  /// No description provided for @textLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'chữ thường'**
+  String get textLower;
+
+  /// No description provided for @textTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết Hoa Đầu Từ'**
+  String get textTitle;
+
+  /// No description provided for @textNoAccents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ dấu'**
+  String get textNoAccents;
+
+  /// No description provided for @textTidy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dọn khoảng trắng'**
+  String get textTidy;
+
+  /// No description provided for @textSort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp dòng A đến Z'**
+  String get textSort;
+
+  /// No description provided for @textUnique.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ dòng trùng'**
+  String get textUnique;
+
+  /// No description provided for @jsonPretty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dễ đọc'**
+  String get jsonPretty;
+
+  /// No description provided for @jsonCompact.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu gọn'**
+  String get jsonCompact;
+
+  /// No description provided for @base64Encode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã hóa'**
+  String get base64Encode;
+
+  /// No description provided for @base64Decode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải mã'**
+  String get base64Decode;
+
+  /// No description provided for @base64Note.
+  ///
+  /// In vi, this message translates to:
+  /// **'Base64 không phải là bảo mật. Ai cũng giải mã được.'**
+  String get base64Note;
+
+  /// No description provided for @uuidRandom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngẫu nhiên (v4)'**
+  String get uuidRandom;
+
+  /// No description provided for @uuidOrdered.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo thời gian (v7)'**
+  String get uuidOrdered;
+
+  /// No description provided for @generateAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mã khác'**
+  String get generateAgain;
+
+  /// No description provided for @passwordAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mật khẩu khác'**
+  String get passwordAgain;
+
+  /// No description provided for @passwordSymbols.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có ký hiệu như ! @ #'**
+  String get passwordSymbols;
+
+  /// No description provided for @passwordNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'AIO không lưu mật khẩu này. Hãy cất vào trình quản lý mật khẩu.'**
+  String get passwordNote;
+
+  /// No description provided for @timestampInput.
+  ///
+  /// In vi, this message translates to:
+  /// **'Timestamp hoặc thời điểm ISO'**
+  String get timestampInput;
+
+  /// No description provided for @timestampLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ trên máy này'**
+  String get timestampLocal;
+
+  /// No description provided for @timestampSeconds.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giây'**
+  String get timestampSeconds;
+
+  /// No description provided for @timestampMillis.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mili giây'**
+  String get timestampMillis;
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {left} trong hạn mức {budget}'**
+  String budgetLeft(String left, String budget);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vượt {over} so với hạn mức {budget}'**
+  String budgetOver(String over, String budget);
+
+  /// No description provided for @foodStats.
+  ///
+  /// In vi, this message translates to:
+  /// **'30 ngày qua: dùng hết {eaten}, bỏ đi {wasted}'**
+  String foodStats(int eaten, int wasted);
+
+  /// No description provided for @textCounts.
+  ///
+  /// In vi, this message translates to:
+  /// **'{words} từ, {characters} ký tự ({noSpaces} không tính khoảng trắng), {lines} dòng'**
+  String textCounts(int words, int characters, int noSpaces, int lines);
+
+  /// No description provided for @jsonError.
+  ///
+  /// In vi, this message translates to:
+  /// **'JSON sai ở dòng {line}, cột {column}'**
+  String jsonError(int line, int column);
+
+  /// No description provided for @passwordLength.
+  ///
+  /// In vi, this message translates to:
+  /// **'Độ dài: {length}'**
+  String passwordLength(int length);
 }
 
 class _AppLocalizationsDelegate

@@ -1,14 +1,17 @@
 //! Sổ thu chi. Mọi số liệu do người dùng nhập; ứng dụng không kết nối ngân hàng.
 
+use aio_calc::dates;
 use aio_store::{
     Store,
-    records::{Category, Transaction},
+    records::{Attachment, Budget, Category, Recurring, Transaction},
 };
 
+use jiff::civil::Date;
+
 use crate::{
-    input::{Result, date, fail, name},
+    input::{Result, calc_error, date, error, fail, name},
     meters::csv_row,
-    model::{CategoryTotal, CategoryView, ErrorCode, MonthSummary},
+    model::{CategoryTotal, CategoryView, ErrorCode, MonthSummary, RecurringList, RecurringView},
 };
 
 pub(crate) const MAX_AMOUNT: i64 = 1_000_000_000_000;
@@ -34,6 +37,7 @@ pub fn categories(store: &Store) -> Result<Vec<CategoryView>> {
         name: String::new(),
         is_income,
         is_builtin: true,
+        budget: None,
     });
     let custom = store.list::<Category>()?;
     let custom = custom.into_iter().map(|c| CategoryView {
@@ -41,8 +45,15 @@ pub fn categories(store: &Store) -> Result<Vec<CategoryView>> {
         name: c.name,
         is_income: c.is_income,
         is_builtin: false,
+        budget: None,
     });
-    Ok(builtin.chain(custom).collect())
+    let mut all: Vec<CategoryView> = builtin.chain(custom).collect();
+    for budget in store.list::<Budget>()? {
+        if let Some(category) = all.iter_mut().find(|c| c.id == budget.category_id) {
+            category.budget = Some(budget.amount);
+        }
+    }
+    Ok(all)
 }
 
 pub fn save_category(store: &Store, category: &Category) -> Result<String> {
@@ -57,23 +68,41 @@ pub fn delete_category(store: &Store, id: &str) -> Result<()> {
     if !used.is_empty() {
         return fail(ErrorCode::InUse, "");
     }
-    Ok(store.delete::<Category>(id)?)
+    if !store
+        .query::<Recurring>("category_id = ?", &[&id])?
+        .is_empty()
+    {
+        return fail(ErrorCode::InUse, "");
+    }
+    store.atomically(|store| {
+        store.delete_where::<Budget>("category_id", id)?;
+        Ok(store.delete::<Category>(id)?)
+    })
+}
+
+fn check_amount(amount: i64) -> Result<()> {
+    match amount {
+        ..=0 => fail(ErrorCode::MustBePositive, "amount"),
+        MAX_AMOUNT.. => fail(ErrorCode::OutOfRange, "amount"),
+        _ => Ok(()),
+    }
+}
+
+fn check_category(store: &Store, id: &str, is_income: bool) -> Result<()> {
+    if categories(store)?
+        .iter()
+        .any(|c| c.id == id && c.is_income == is_income)
+    {
+        Ok(())
+    } else {
+        fail(ErrorCode::Required, "category")
+    }
 }
 
 pub fn save_transaction(store: &Store, transaction: &Transaction) -> Result<String> {
-    if transaction.amount <= 0 {
-        return fail(ErrorCode::MustBePositive, "amount");
-    }
-    if transaction.amount > MAX_AMOUNT {
-        return fail(ErrorCode::OutOfRange, "amount");
-    }
+    check_amount(transaction.amount)?;
     let day = date(&transaction.happened_on, "happened_on")?;
-    if !categories(store)?
-        .iter()
-        .any(|c| c.id == transaction.category_id && c.is_income == transaction.is_income)
-    {
-        return fail(ErrorCode::Required, "category");
-    }
+    check_category(store, &transaction.category_id, transaction.is_income)?;
     Ok(store.save(&Transaction {
         happened_on: day.to_string(),
         note: transaction.note.trim().to_owned(),
@@ -82,7 +111,112 @@ pub fn save_transaction(store: &Store, transaction: &Transaction) -> Result<Stri
 }
 
 pub fn delete_transaction(store: &Store, id: &str) -> Result<()> {
-    Ok(store.delete::<Transaction>(id)?)
+    store.delete::<Transaction>(id)?;
+    store.delete_where::<Attachment>("owner_id", id)?;
+    Ok(store.sweep_photos()?)
+}
+
+/// Đặt hạn mức tháng cho một danh mục chi. `None` là bỏ hạn mức.
+pub fn set_budget(store: &Store, category_id: &str, amount: Option<i64>) -> Result<()> {
+    if let Some(amount) = amount {
+        check_amount(amount)?;
+        check_category(store, category_id, false)?;
+    }
+    store.atomically(|store| {
+        store.delete_where::<Budget>("category_id", category_id)?;
+        if let Some(amount) = amount {
+            store.save(&Budget {
+                id: String::new(),
+                category_id: category_id.to_owned(),
+                amount,
+            })?;
+        }
+        Ok(())
+    })
+}
+
+/// Ngày của kỳ chưa xử lý gần nhất.
+pub(crate) fn next_due(r: &Recurring) -> Result<Date> {
+    let months = i32::try_from(u64::from(r.handled) * u64::from(r.every_months))
+        .map_err(|_| error(ErrorCode::OutOfRange, "next_on"))?;
+    dates::add(date(&r.start_on, "next_on")?, 0, months, 0).map_err(|e| calc_error(e, "next_on"))
+}
+
+pub fn list_recurring(store: &Store, today: &str) -> Result<RecurringList> {
+    let today = date(today, "today")?;
+    let all = store.list::<Recurring>()?;
+    let monthly_expense = all
+        .iter()
+        .filter(|r| !r.is_income)
+        .map(|r| (r.amount + i64::from(r.every_months) / 2) / i64::from(r.every_months))
+        .sum();
+    let mut items = all
+        .into_iter()
+        .map(|recurring| {
+            let next = next_due(&recurring)?;
+            Ok(RecurringView {
+                next_on: next.to_string(),
+                days_left: dates::days_between(today, next),
+                recurring,
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    items.sort_by(|a, b| a.next_on.cmp(&b.next_on));
+    Ok(RecurringList {
+        items,
+        monthly_expense,
+    })
+}
+
+/// Lưu khoản định kỳ. `next_on` là ngày của kỳ tới mà người dùng thấy và sửa; `start_on` và
+/// `handled` do core quản lý.
+pub fn save_recurring(store: &Store, recurring: &Recurring, next_on: &str) -> Result<String> {
+    check_amount(recurring.amount)?;
+    check_category(store, &recurring.category_id, recurring.is_income)?;
+    if !(1..=120).contains(&recurring.every_months) {
+        return fail(ErrorCode::OutOfRange, "every_months");
+    }
+    let next = date(next_on, "next_on")?.to_string();
+    let mut saved = Recurring {
+        note: name(&recurring.note, "note")?,
+        start_on: next.clone(),
+        handled: 0,
+        ..recurring.clone()
+    };
+    if !recurring.id.is_empty() {
+        let old: Recurring = store.get(&recurring.id)?;
+        // Không đổi lịch thì giữ mốc cũ, để khoản ngày 31 không bị kéo về ngày 28.
+        if old.every_months == recurring.every_months && next_due(&old)?.to_string() == next {
+            saved.start_on = old.start_on;
+            saved.handled = old.handled;
+        }
+    }
+    Ok(store.save(&saved)?)
+}
+
+/// Xử lý kỳ đang chờ: ghi vào sổ hoặc bỏ qua, rồi chuyển sang kỳ sau.
+pub fn settle_recurring(store: &Store, id: &str, record: bool) -> Result<()> {
+    let mut recurring: Recurring = store.get(id)?;
+    let due = next_due(&recurring)?;
+    store.atomically(|store| {
+        if record {
+            store.save(&Transaction {
+                id: String::new(),
+                is_income: recurring.is_income,
+                amount: recurring.amount,
+                category_id: recurring.category_id.clone(),
+                happened_on: due.to_string(),
+                note: recurring.note.clone(),
+            })?;
+        }
+        recurring.handled += 1;
+        store.save(&recurring)?;
+        Ok(())
+    })
+}
+
+pub fn delete_recurring(store: &Store, id: &str) -> Result<()> {
+    Ok(store.delete::<Recurring>(id)?)
 }
 
 /// `month` có dạng `YYYY-MM`.
@@ -105,6 +239,22 @@ pub fn month_summary(store: &Store, month: &str) -> Result<MonthSummary> {
                 category_id: t.category_id.clone(),
                 is_income: t.is_income,
                 amount: t.amount,
+                budget: None,
+            }),
+        }
+    }
+    // Danh mục có hạn mức vẫn hiện dù chưa chi, để thấy còn bao nhiêu.
+    for budget in store.list::<Budget>()? {
+        match by_category
+            .iter_mut()
+            .find(|c| c.category_id == budget.category_id)
+        {
+            Some(total) => total.budget = Some(budget.amount),
+            None => by_category.push(CategoryTotal {
+                category_id: budget.category_id,
+                is_income: false,
+                amount: 0,
+                budget: Some(budget.amount),
             }),
         }
     }
@@ -228,6 +378,79 @@ mod tests {
         assert_eq!(
             delete_category(&store, &custom).unwrap_err().code,
             ErrorCode::InUse
+        );
+    }
+
+    #[test]
+    fn budgets_show_even_before_spending() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(&dir.path().join("aio.db")).unwrap();
+        set_budget(&store, "food", Some(3_000_000)).unwrap();
+        set_budget(&store, "food", Some(2_000_000)).unwrap();
+        save_transaction(&store, &entry(50_000, "home", false, "2026-12-01")).unwrap();
+        let s = month_summary(&store, "2026-12").unwrap();
+        let food = s
+            .by_category
+            .iter()
+            .find(|c| c.category_id == "food")
+            .unwrap();
+        assert_eq!((food.amount, food.budget), (0, Some(2_000_000)));
+        set_budget(&store, "food", None).unwrap();
+        assert_eq!(
+            month_summary(&store, "2026-12").unwrap().by_category.len(),
+            1
+        );
+        assert!(set_budget(&store, "salary", Some(1)).is_err());
+    }
+
+    #[test]
+    fn recurring_keeps_its_day_and_records_each_period_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(&dir.path().join("aio.db")).unwrap();
+        let mut rent = Recurring {
+            id: String::new(),
+            is_income: false,
+            amount: 5_000_000,
+            category_id: "home".into(),
+            note: "Tiền nhà".into(),
+            start_on: String::new(),
+            every_months: 1,
+            handled: 0,
+        };
+        rent.id = save_recurring(&store, &rent, "2026-12-31").unwrap();
+        let next = || {
+            list_recurring(&store, "2026-12-26").unwrap().items[0]
+                .next_on
+                .clone()
+        };
+        settle_recurring(&store, &rent.id, true).unwrap();
+        settle_recurring(&store, &rent.id, false).unwrap();
+        assert_eq!(next(), "2027-02-28");
+        // Sửa số tiền mà không đổi lịch: kỳ sau vẫn là ngày 31.
+        rent.amount = 6_000_000;
+        save_recurring(&store, &rent, "2027-02-28").unwrap();
+        settle_recurring(&store, &rent.id, true).unwrap();
+        assert_eq!(next(), "2027-03-31");
+        let days: Vec<String> = store
+            .list::<Transaction>()
+            .unwrap()
+            .into_iter()
+            .map(|t| t.happened_on)
+            .collect();
+        assert_eq!(days, ["2026-12-31", "2027-02-28"]);
+
+        let yearly = Recurring {
+            id: String::new(),
+            every_months: 12,
+            amount: 1_200_000,
+            ..rent
+        };
+        save_recurring(&store, &yearly, "2027-01-01").unwrap();
+        assert_eq!(
+            list_recurring(&store, "2026-12-26")
+                .unwrap()
+                .monthly_expense,
+            6_100_000
         );
     }
 }

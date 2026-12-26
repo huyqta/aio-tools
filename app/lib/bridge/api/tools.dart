@@ -126,3 +126,86 @@ List<String> meterCandidates({required List<String> lines, String? previous}) =>
       lines: lines,
       previous: previous,
     );
+
+TripCost tripCost({
+  required String distance,
+  required String per100Km,
+  required String fuelPrice,
+  required String extra,
+  required String people,
+}) => RustLib.instance.api.crateApiToolsTripCost(
+  distance: distance,
+  per100Km: per100Km,
+  fuelPrice: fuelPrice,
+  extra: extra,
+  people: people,
+);
+
+DiscountResult discount({
+  required String price,
+  required String percent,
+  required String extraPercent,
+}) => RustLib.instance.api.crateApiToolsDiscount(
+  price: price,
+  percent: percent,
+  extraPercent: extraPercent,
+);
+
+SplitResult splitBill({
+  required String total,
+  required String tipPercent,
+  required String people,
+  required int roundTo,
+}) => RustLib.instance.api.crateApiToolsSplitBill(
+  total: total,
+  tipPercent: tipPercent,
+  people: people,
+  roundTo: roundTo,
+);
+
+String scaleRecipe({
+  required String text,
+  required String servings,
+  required String wanted,
+  required bool decimalComma,
+}) => RustLib.instance.api.crateApiToolsScaleRecipe(
+  text: text,
+  servings: servings,
+  wanted: wanted,
+  decimalComma: decimalComma,
+);
+
+TextStats textStats({required String text}) =>
+    RustLib.instance.api.crateApiToolsTextStats(text: text);
+
+String transformText({
+  required String text,
+  required TextOperation operation,
+}) => RustLib.instance.api.crateApiToolsTransformText(
+  text: text,
+  operation: operation,
+);
+
+JsonResult formatJson({required String text, required bool compact}) =>
+    RustLib.instance.api.crateApiToolsFormatJson(text: text, compact: compact);
+
+String base64Encode({required String text}) =>
+    RustLib.instance.api.crateApiToolsBase64Encode(text: text);
+
+String base64Decode({required String text}) =>
+    RustLib.instance.api.crateApiToolsBase64Decode(text: text);
+
+String hashText({required String text, required bool sha512}) =>
+    RustLib.instance.api.crateApiToolsHashText(text: text, sha512: sha512);
+
+String newUuid({required bool timeOrdered}) =>
+    RustLib.instance.api.crateApiToolsNewUuid(timeOrdered: timeOrdered);
+
+/// Mili giây kể từ 01/01/1970 UTC.
+int parseTimestamp({required String text}) =>
+    RustLib.instance.api.crateApiToolsParseTimestamp(text: text);
+
+String generatePassword({required int length, required bool symbols}) => RustLib
+    .instance
+    .api
+    .crateApiToolsGeneratePassword(length: length, symbols: symbols);

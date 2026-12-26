@@ -25,6 +25,8 @@ String errorText(AppLocalizations l10n, ErrorCode code, {String? example}) =>
       ErrorCode.wrongPassword => l10n.errWrongPassword,
       ErrorCode.badBackup => l10n.errBadBackup,
       ErrorCode.newerData => l10n.errNewerData,
+      ErrorCode.odometerOrder => l10n.errOdometer,
+      ErrorCode.invalidFormat => l10n.errInvalidFormat,
       ErrorCode.storage => l10n.errStorage,
     };
 

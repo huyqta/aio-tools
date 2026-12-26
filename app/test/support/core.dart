@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:aio/bridge/api/store.dart';
 import 'package:aio/bridge/frb_generated.dart';
+import 'package:aio/l10n/app_localizations.dart';
+import 'package:aio/platform/authenticator.dart';
 import 'package:aio/platform/files.dart';
+import 'package:aio/platform/images.dart';
 import 'package:aio/platform/notifier.dart';
 import 'package:aio/platform/scanner.dart';
 import 'package:aio/shell/app.dart';
@@ -61,6 +64,42 @@ class FakeTextScanner implements TextScanner {
   Future<List<String>?> scan() async => lines;
 }
 
+class FakeAuthenticator implements Authenticator {
+  bool available = true;
+  bool accepts = true;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<bool> authenticate(AppLocalizations l10n) async => accepts;
+}
+
+/// Trả lại nguyên ảnh đã đặt sẵn, không qua bộ mã hóa của hệ điều hành.
+class FakeImages implements ImageTools {
+  Uint8List? next;
+  int? lastSide;
+
+  @override
+  Future<Uint8List?> pick({required bool camera}) async => next;
+
+  @override
+  Future<(int, int)> size(Uint8List image) async => (1, 1);
+
+  @override
+  Future<Uint8List> encode(
+    Uint8List image, {
+    int? longestSide,
+    ImageKind kind = ImageKind.jpeg,
+    int quality = 80,
+  }) async {
+    lastSide = longestSide;
+    return image;
+  }
+}
+
+late FakeAuthenticator fakeAuthenticator;
+late FakeImages fakeImages;
 late FakeNotifier fakeNotifier;
 late FakeFiles fakeFiles;
 
@@ -72,6 +111,8 @@ void useFreshStore() {
     openStore(path: '${directory.path}/aio.db');
     notifier = fakeNotifier = FakeNotifier();
     files = fakeFiles = FakeFiles();
+    images = fakeImages = FakeImages();
+    authenticator = fakeAuthenticator = FakeAuthenticator();
   });
   tearDown(() => directory.deleteSync(recursive: true));
 }

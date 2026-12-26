@@ -117,6 +117,9 @@ class PlainTextField extends StatelessWidget {
     this.error,
     this.maxLines = 1,
     this.obscure = false,
+    this.raw = false,
+    this.hint,
+    this.errorMessage,
     this.onChanged,
   });
 
@@ -127,6 +130,13 @@ class PlainTextField extends StatelessWidget {
   final AppError? error;
   final int maxLines;
   final bool obscure;
+
+  /// Mã hoặc dữ liệu: tắt tự sửa chữ và tự viết hoa.
+  final bool raw;
+  final String? hint;
+
+  /// Thay cho câu mặc định của [error].
+  final String? errorMessage;
   final VoidCallback? onChanged;
 
   @override
@@ -136,9 +146,9 @@ class PlainTextField extends StatelessWidget {
     minLines: 1,
     maxLines: maxLines,
     obscureText: obscure,
-    autocorrect: !obscure,
-    enableSuggestions: !obscure,
-    textCapitalization: obscure
+    autocorrect: !obscure && !raw,
+    enableSuggestions: !obscure && !raw,
+    textCapitalization: obscure || raw
         ? TextCapitalization.none
         : TextCapitalization.sentences,
     decoration: InputDecoration(
@@ -146,9 +156,11 @@ class PlainTextField extends StatelessWidget {
       helperText: helper,
       helperMaxLines: 4,
       errorMaxLines: 3,
-      errorText: error?.field == id
-          ? errorText(context.l10n, error!.code)
-          : null,
+      hintText: hint,
+      hintMaxLines: 4,
+      errorText:
+          errorMessage ??
+          (error?.field == id ? errorText(context.l10n, error!.code) : null),
     ),
     onChanged: (_) => onChanged?.call(),
   );

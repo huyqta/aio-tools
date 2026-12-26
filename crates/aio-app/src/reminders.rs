@@ -3,11 +3,12 @@
 use aio_calc::dates;
 use aio_store::{
     Store,
-    records::{Asset, MaintenanceTask, Meter, Reading},
+    records::{Asset, FoodItem, MaintenanceTask, Meter, Reading, Recurring, Vehicle},
 };
 use jiff::civil::Date;
 
 use crate::{
+    expenses,
     input::{Result, date},
     model::{Reminder, ReminderKind},
 };
@@ -16,6 +17,9 @@ use crate::{
 const WARRANTY_NOTICE_DAYS: i32 = 30;
 /// Đã ghi chỉ số trong khoảng này trước ngày nhắc thì coi như xong kỳ đó.
 const READING_GRACE_DAYS: i64 = 10;
+/// Đăng kiểm và bảo hiểm xe cần thời gian đặt lịch.
+const PAPERS_NOTICE_DAYS: i32 = 14;
+const FOOD_NOTICE_DAYS: i32 = 2;
 const MONTHS_AHEAD: i32 = 3;
 
 /// Mọi việc từ quá hạn đến ba tháng tới, gần nhất trước.
@@ -76,6 +80,46 @@ pub fn plan(store: &Store, today: &str) -> Result<Vec<Reminder>> {
             }
         }
     }
+    let mut before = |kind, id: &str, title: &str, until: &str, notice: i32| -> Result<()> {
+        let due = date(until, "until")?;
+        let notify = dates::add(due, 0, 0, -notice).unwrap_or(due);
+        all.push(reminder(kind, id, title, due, notify, today));
+        Ok(())
+    };
+    for r in store.list::<Recurring>()? {
+        let due = expenses::next_due(&r)?.to_string();
+        before(ReminderKind::RecurringPayment, &r.id, &r.note, &due, 0)?;
+    }
+    for v in store.list::<Vehicle>()? {
+        let name = store.get::<Asset>(&v.asset_id)?.name;
+        if let Some(until) = &v.inspection_until {
+            before(
+                ReminderKind::VehicleInspection,
+                &v.id,
+                &name,
+                until,
+                PAPERS_NOTICE_DAYS,
+            )?;
+        }
+        if let Some(until) = &v.insurance_until {
+            before(
+                ReminderKind::VehicleInsurance,
+                &v.id,
+                &name,
+                until,
+                PAPERS_NOTICE_DAYS,
+            )?;
+        }
+    }
+    for f in store.query::<FoodItem>("outcome IS NULL", &[])? {
+        before(
+            ReminderKind::FoodExpiring,
+            &f.id,
+            &f.name,
+            &f.expires_on,
+            FOOD_NOTICE_DAYS,
+        )?;
+    }
     all.sort_by(|a, b| (&a.due_on, &a.title).cmp(&(&b.due_on, &b.title)));
     Ok(all)
 }
@@ -83,7 +127,10 @@ pub fn plan(store: &Store, today: &str) -> Result<Vec<Reminder>> {
 /// Việc cần hiện trên màn hình chính: đã đến ngày báo, hoặc còn không quá một tuần.
 pub fn upcoming(store: &Store, today: &str) -> Result<Vec<Reminder>> {
     let mut all = plan(store, today)?;
-    all.retain(|r| r.notify_on.as_str() <= today || r.days_left <= 7);
+    // Thực phẩm thì nhiều và thay đổi nhanh, nên chỉ hiện khi đã sát ngày.
+    all.retain(|r| {
+        r.notify_on.as_str() <= today || (r.days_left <= 7 && r.kind != ReminderKind::FoodExpiring)
+    });
     // Một công tơ chỉ hiện một lần dù đã lỡ kỳ trước.
     let mut seen = std::collections::HashSet::new();
     all.retain(|r| r.kind != ReminderKind::MeterReading || seen.insert(r.target_id.clone()));

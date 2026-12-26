@@ -7,7 +7,8 @@ import '../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Attachment`, `Budget`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 class Asset {
   final String id;
@@ -94,6 +95,98 @@ class Category {
           id == other.id &&
           name == other.name &&
           isIncome == other.isIncome;
+}
+
+class FoodItem {
+  final String id;
+  final String name;
+  final FoodPlace place;
+  final String quantity;
+  final String expiresOn;
+  final FoodOutcome? outcome;
+  final String? finishedOn;
+
+  const FoodItem({
+    required this.id,
+    required this.name,
+    required this.place,
+    required this.quantity,
+    required this.expiresOn,
+    this.outcome,
+    this.finishedOn,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      name.hashCode ^
+      place.hashCode ^
+      quantity.hashCode ^
+      expiresOn.hashCode ^
+      outcome.hashCode ^
+      finishedOn.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FoodItem &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          name == other.name &&
+          place == other.place &&
+          quantity == other.quantity &&
+          expiresOn == other.expiresOn &&
+          outcome == other.outcome &&
+          finishedOn == other.finishedOn;
+}
+
+enum FoodOutcome { eaten, wasted }
+
+enum FoodPlace { fridge, freezer, pantry }
+
+class FuelLog {
+  final String id;
+  final String vehicleId;
+  final String filledOn;
+  final int odometer;
+
+  /// Lít hoặc kWh.
+  final String quantity;
+  final int cost;
+  final bool isFull;
+
+  const FuelLog({
+    required this.id,
+    required this.vehicleId,
+    required this.filledOn,
+    required this.odometer,
+    required this.quantity,
+    required this.cost,
+    required this.isFull,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      vehicleId.hashCode ^
+      filledOn.hashCode ^
+      odometer.hashCode ^
+      quantity.hashCode ^
+      cost.hashCode ^
+      isFull.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FuelLog &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          vehicleId == other.vehicleId &&
+          filledOn == other.filledOn &&
+          odometer == other.odometer &&
+          quantity == other.quantity &&
+          cost == other.cost &&
+          isFull == other.isFull;
 }
 
 class MaintenanceTask {
@@ -223,6 +316,57 @@ class Reading {
 
 enum ReadingSource { manual, ocr }
 
+class Recurring {
+  final String id;
+  final bool isIncome;
+  final int amount;
+  final String categoryId;
+  final String note;
+
+  /// Ngày của kỳ đầu tiên.
+  final String startOn;
+  final int everyMonths;
+
+  /// Số kỳ đã ghi vào sổ hoặc bỏ qua.
+  final int handled;
+
+  const Recurring({
+    required this.id,
+    required this.isIncome,
+    required this.amount,
+    required this.categoryId,
+    required this.note,
+    required this.startOn,
+    required this.everyMonths,
+    required this.handled,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      isIncome.hashCode ^
+      amount.hashCode ^
+      categoryId.hashCode ^
+      note.hashCode ^
+      startOn.hashCode ^
+      everyMonths.hashCode ^
+      handled.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Recurring &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          isIncome == other.isIncome &&
+          amount == other.amount &&
+          categoryId == other.categoryId &&
+          note == other.note &&
+          startOn == other.startOn &&
+          everyMonths == other.everyMonths &&
+          handled == other.handled;
+}
+
 class ServiceLog {
   final String id;
   final String? assetId;
@@ -268,6 +412,34 @@ class ServiceLog {
           cost == other.cost &&
           provider == other.provider &&
           note == other.note;
+}
+
+class ShoppingItem {
+  final String id;
+  final String name;
+  final String quantity;
+  final bool isDone;
+
+  const ShoppingItem({
+    required this.id,
+    required this.name,
+    required this.quantity,
+    required this.isDone,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^ name.hashCode ^ quantity.hashCode ^ isDone.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ShoppingItem &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          name == other.name &&
+          quantity == other.quantity &&
+          isDone == other.isDone;
 }
 
 class Tariff {
@@ -384,3 +556,45 @@ class Transaction {
 }
 
 enum Utility { electricity, water }
+
+/// Phần riêng của xe; tên và phần còn lại nằm ở tài sản `asset_id`.
+class Vehicle {
+  final String id;
+  final String assetId;
+  final String plate;
+  final VehicleEnergy energy;
+  final String? inspectionUntil;
+  final String? insuranceUntil;
+
+  const Vehicle({
+    required this.id,
+    required this.assetId,
+    required this.plate,
+    required this.energy,
+    this.inspectionUntil,
+    this.insuranceUntil,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      assetId.hashCode ^
+      plate.hashCode ^
+      energy.hashCode ^
+      inspectionUntil.hashCode ^
+      insuranceUntil.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Vehicle &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          assetId == other.assetId &&
+          plate == other.plate &&
+          energy == other.energy &&
+          inspectionUntil == other.inspectionUntil &&
+          insuranceUntil == other.insuranceUntil;
+}
+
+enum VehicleEnergy { petrol, diesel, electric }

@@ -7,6 +7,7 @@ import '../../design/errors.dart';
 import '../../design/fields.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
+import '../../design/photo_field.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/files.dart';
 import '../assets/asset_edit_page.dart';
@@ -74,7 +75,10 @@ class _ExpensesPageState extends State<ExpensesPage> {
     final categories =
         compute(store.listCategories).$1 ?? const <CategoryView>[];
     final names = {for (final c in categories) c.id: categoryLabel(l10n, c)};
-    final expense = summary?.expense ?? 0;
+    final spending = [
+      for (final c in summary?.byCategory ?? const <CategoryTotal>[])
+        if (!c.isIncome) c,
+    ];
     return ToolScaffold(
       toolId: 'expenses',
       title: l10n.toolExpenses,
@@ -124,8 +128,10 @@ class _ExpensesPageState extends State<ExpensesPage> {
           EmptyState(
             icon: Icons.account_balance_wallet_outlined,
             text: l10n.expenseEmpty,
-          )
-        else ...[
+          ),
+        if (summary != null &&
+            (summary.transactions.isNotEmpty ||
+                summary.byCategory.isNotEmpty)) ...[
           ResultPanel(
             label: l10n.expenseOut,
             value: context.money(summary.expense),
@@ -136,47 +142,80 @@ class _ExpensesPageState extends State<ExpensesPage> {
               ],
             ],
           ),
-          if (expense > 0) ...[
+          if (spending.isNotEmpty) ...[
             SectionTitle(l10n.expenseByCategory),
-            for (final c in summary.byCategory)
-              if (!c.isIncome)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 4,
-                    children: [
-                      Text(
-                        '${names[c.categoryId] ?? c.categoryId}: ${context.money(c.amount)}',
-                      ),
-                      LinearProgressIndicator(
-                        value: c.amount / expense,
-                        minHeight: 8,
-                        semanticsLabel: '',
-                      ),
-                    ],
-                  ),
-                ),
+            for (final c in spending)
+              _CategoryBar(
+                name: names[c.categoryId] ?? c.categoryId,
+                total: c,
+                expense: summary.expense,
+              ),
           ],
-          SectionTitle(l10n.expenseEntries),
+          if (summary.transactions.isNotEmpty)
+            SectionTitle(l10n.expenseEntries),
           for (final t in summary.transactions)
             ListTile(
               key: ValueKey('transaction-${t.note}'),
-              title: Text(names[t.categoryId] ?? t.categoryId),
+              title: TitleWithAmount(
+                names[t.categoryId] ?? t.categoryId,
+                '${t.isIncome ? '+' : '−'}${context.money(t.amount)}',
+              ),
               subtitle: Text(
                 [
                   context.date(t.happenedOn),
                   if (t.note.isNotEmpty) t.note,
                 ].join(', '),
               ),
-              trailing: Text(
-                '${t.isIncome ? '+' : '−'}${context.money(t.amount)}',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
               onTap: () => _open(TransactionPage(transaction: t)),
             ),
         ],
       ],
+    );
+  }
+}
+
+/// Có hạn mức thì thanh cho biết đã dùng bao nhiêu hạn mức; không thì là tỷ trọng trong tháng.
+class _CategoryBar extends StatelessWidget {
+  const _CategoryBar({
+    required this.name,
+    required this.total,
+    required this.expense,
+  });
+
+  final String name;
+  final CategoryTotal total;
+  final int expense;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final budget = total.budget;
+    final left = (budget ?? 0) - total.amount;
+    final over = budget != null && left < 0;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 4,
+        children: [
+          Text('$name: ${context.money(total.amount)}'),
+          LinearProgressIndicator(
+            value: (total.amount / (budget ?? expense)).clamp(0, 1),
+            minHeight: 8,
+            color: over ? colors.error : null,
+            semanticsLabel: '',
+          ),
+          if (budget != null)
+            Text(
+              over
+                  ? l10n.budgetOver(context.money(-left), context.money(budget))
+                  : l10n.budgetLeft(context.money(left), context.money(budget)),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: over ? colors.error : null),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -195,6 +234,7 @@ class _TransactionPageState extends State<TransactionPage> {
   late bool _income = widget.transaction?.isIncome ?? false;
   late String _category = widget.transaction?.categoryId ?? 'food';
   late String _day = widget.transaction?.happenedOn ?? todayIso();
+  late final _photos = PhotoDraft(widget.transaction?.id);
   AppError? _error;
   bool _filled = false;
 
@@ -214,20 +254,17 @@ class _TransactionPageState extends State<TransactionPage> {
   }
 
   void _save() {
-    final amount = readMoney(context, _fields, 'amount');
-    if (amount == null) {
-      throw const AppError(code: ErrorCode.required_, field: 'amount');
-    }
-    store.saveTransaction(
+    final id = store.saveTransaction(
       transaction: Transaction(
         id: widget.transaction?.id ?? '',
         isIncome: _income,
-        amount: amount,
+        amount: requireWhole(context, _fields, 'amount'),
         categoryId: _category,
         happenedOn: _day,
         note: _fields.text('note'),
       ),
     );
+    _photos.commit(context, id);
   }
 
   @override
@@ -290,6 +327,7 @@ class _TransactionPageState extends State<TransactionPage> {
           label: l10n.note,
           maxLines: 3,
         ),
+        PhotoField(draft: _photos),
       ],
     );
   }
@@ -328,9 +366,17 @@ class _CategoriesPageState extends State<CategoriesPage> {
             for (final c in categories)
               ListTile(
                 title: Text(categoryLabel(l10n, c)),
-                subtitle: Text(c.isIncome ? l10n.expenseIn : l10n.expenseOut),
-                trailing: c.isBuiltin ? null : const Icon(Icons.chevron_right),
-                onTap: c.isBuiltin ? null : () => _edit(c),
+                key: ValueKey('category-${c.id}'),
+                subtitle: Text(
+                  c.budget == null
+                      ? (c.isIncome ? l10n.expenseIn : l10n.expenseOut)
+                      : '${l10n.budget}: ${context.money(c.budget!)}',
+                ),
+                // Danh mục thu có sẵn thì không có gì để sửa.
+                trailing: c.isBuiltin && c.isIncome
+                    ? null
+                    : const Icon(Icons.chevron_right),
+                onTap: c.isBuiltin && c.isIncome ? null : () => _edit(c),
               ),
           ],
         ),
@@ -352,6 +398,35 @@ class _CategoryEditPageState extends State<_CategoryEditPage> {
   late final _fields = Fields({'name': widget.category?.name ?? ''});
   late bool _income = widget.category?.isIncome ?? false;
   AppError? _error;
+  bool _filled = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final budget = widget.category?.budget;
+    if (_filled || budget == null) return;
+    _filled = true;
+    _fields['amount'].text = context.number('$budget');
+  }
+
+  void _save() {
+    // Đọc hạn mức trước, để số sai không để lại danh mục mới lưu dở.
+    final budget = _income ? null : readMoney(context, _fields, 'amount');
+    if (budget != null && budget <= 0) {
+      throw const AppError(code: ErrorCode.mustBePositive, field: 'amount');
+    }
+    final category = widget.category;
+    final id = category != null && category.isBuiltin
+        ? category.id
+        : store.saveCategory(
+            category: Category(
+              id: category?.id ?? '',
+              name: _fields.text('name'),
+              isIncome: _income,
+            ),
+          );
+    store.setBudget(categoryId: id, amount: budget);
+  }
 
   @override
   void dispose() {
@@ -364,25 +439,22 @@ class _CategoryEditPageState extends State<_CategoryEditPage> {
     final l10n = context.l10n;
     final category = widget.category;
     return EditScaffold(
-      title: category == null ? l10n.categoryAdd : l10n.expenseCategory,
-      onSave: () => store.saveCategory(
-        category: Category(
-          id: category?.id ?? '',
-          name: _fields.text('name'),
-          isIncome: _income,
-        ),
-      ),
+      title: category == null
+          ? l10n.categoryAdd
+          : categoryLabel(l10n, category),
+      onSave: _save,
       onError: (e) => setState(() => _error = e),
-      onDelete: category == null
+      onDelete: category == null || category.isBuiltin
           ? null
           : () => store.deleteCategory(id: category.id),
       children: [
-        PlainTextField(
-          fields: _fields,
-          id: 'name',
-          label: l10n.name,
-          error: _error,
-        ),
+        if (category == null || !category.isBuiltin)
+          PlainTextField(
+            fields: _fields,
+            id: 'name',
+            label: l10n.name,
+            error: _error,
+          ),
         // Đổi loại của danh mục đang dùng sẽ làm sai các khoản cũ.
         if (category == null)
           SegmentedButton<bool>(
@@ -392,6 +464,16 @@ class _CategoryEditPageState extends State<_CategoryEditPage> {
             ],
             selected: {_income},
             onSelectionChanged: (s) => setState(() => _income = s.first),
+          ),
+        if (!_income)
+          NumberField(
+            fields: _fields,
+            id: 'amount',
+            label: l10n.budget,
+            suffix: '₫',
+            helper: l10n.budgetHelp,
+            error: _error,
+            onChanged: () => setState(() => _error = null),
           ),
       ],
     );

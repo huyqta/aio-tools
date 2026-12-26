@@ -274,20 +274,67 @@ class ResultPanel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.copy),
-                    color: colors.onPrimaryContainer,
-                    tooltip: l10n.copyTooltip,
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: value));
-                      if (context.mounted) showMessage(context, l10n.copied);
-                    },
-                  ),
+                  CopyButton(value, color: colors.onPrimaryContainer),
                 ],
               ),
       ),
     );
   }
+}
+
+/// Kết quả là văn bản dài, kèm nút sao chép.
+class OutputText extends StatelessWidget {
+  const OutputText(this.value, {super.key, this.monospace = false});
+
+  /// `null` hoặc rỗng khi chưa có gì để hiện.
+  final String? value;
+  final bool monospace;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = this.value;
+    if (value == null || value.isEmpty) return const SizedBox.shrink();
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      color: colors.primaryContainer,
+      padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              value,
+              key: const ValueKey('result'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: colors.onPrimaryContainer,
+                fontFamily: monospace ? 'monospace' : null,
+              ),
+            ),
+          ),
+          CopyButton(value, color: colors.onPrimaryContainer),
+        ],
+      ),
+    );
+  }
+}
+
+class CopyButton extends StatelessWidget {
+  const CopyButton(this.text, {super.key, this.color});
+
+  final String text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    icon: const Icon(Icons.copy),
+    color: color,
+    tooltip: context.l10n.copyTooltip,
+    onPressed: () async {
+      await Clipboard.setData(ClipboardData(text: text));
+      if (context.mounted) showMessage(context, context.l10n.copied);
+    },
+  );
 }
 
 /// Một dòng nhãn và giá trị; tự xuống dòng khi chữ lớn.
@@ -315,6 +362,22 @@ class ValueRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tiêu đề của một dòng danh sách có số tiền; tiền tự xuống dòng khi chữ lớn.
+/// Không dùng `ListTile.trailing`, vì số tiền dài ở cỡ chữ lớn chiếm hết chiều ngang.
+class TitleWithAmount extends StatelessWidget {
+  const TitleWithAmount(this.title, this.amount, {super.key});
+
+  final String title;
+  final String amount;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    spacing: 16,
+    children: [Text(title), Text(amount)],
+  );
 }
 
 /// Chạy phép tính của core; lỗi được trả về để hiện ở ô nhập.

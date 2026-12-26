@@ -1,5 +1,6 @@
 package io.github.huyqta.aio
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// Hộp thoại vân tay của Android cần một FragmentActivity.
+class MainActivity : FlutterFragmentActivity()

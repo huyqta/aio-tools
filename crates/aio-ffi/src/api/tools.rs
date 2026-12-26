@@ -1,6 +1,6 @@
 //! Công cụ không cần dữ liệu đã lưu.
 
-use aio_app::{catalog, model::*, scan, tariffs, tools};
+use aio_app::{catalog, food, model::*, scan, tariffs, text_tools, tools};
 use flutter_rust_bridge::frb;
 
 #[frb(sync)]
@@ -107,4 +107,90 @@ pub fn qr_matrix(text: String) -> Result<QrMatrix, AppError> {
 #[frb(sync)]
 pub fn meter_candidates(lines: Vec<String>, previous: Option<String>) -> Vec<String> {
     scan::meter_candidates(&lines, previous)
+}
+
+#[frb(sync)]
+pub fn trip_cost(
+    distance: String,
+    per100km: String,
+    fuel_price: String,
+    extra: String,
+    people: String,
+) -> Result<TripCost, AppError> {
+    tools::trip_cost(&distance, &per100km, &fuel_price, &extra, &people)
+}
+
+#[frb(sync)]
+pub fn discount(
+    price: String,
+    percent: String,
+    extra_percent: String,
+) -> Result<DiscountResult, AppError> {
+    tools::discount(&price, &percent, &extra_percent)
+}
+
+#[frb(sync)]
+pub fn split_bill(
+    total: String,
+    tip_percent: String,
+    people: String,
+    round_to: u32,
+) -> Result<SplitResult, AppError> {
+    tools::split_bill(&total, &tip_percent, &people, round_to)
+}
+
+#[frb(sync)]
+pub fn scale_recipe(
+    text: String,
+    servings: String,
+    wanted: String,
+    decimal_comma: bool,
+) -> Result<String, AppError> {
+    food::scale_recipe(&text, &servings, &wanted, decimal_comma)
+}
+
+#[frb(sync)]
+pub fn text_stats(text: String) -> TextStats {
+    text_tools::text_stats(&text)
+}
+
+#[frb(sync)]
+pub fn transform_text(text: String, operation: TextOperation) -> String {
+    text_tools::transform_text(&text, operation)
+}
+
+#[frb(sync)]
+pub fn format_json(text: String, compact: bool) -> JsonResult {
+    text_tools::format_json(&text, compact)
+}
+
+#[frb(sync)]
+pub fn base64_encode(text: String) -> String {
+    text_tools::base64_encode(&text)
+}
+
+#[frb(sync)]
+pub fn base64_decode(text: String) -> Result<String, AppError> {
+    text_tools::base64_decode(&text)
+}
+
+#[frb(sync)]
+pub fn hash_text(text: String, sha512: bool) -> String {
+    text_tools::hash_text(&text, sha512)
+}
+
+#[frb(sync)]
+pub fn new_uuid(time_ordered: bool) -> String {
+    text_tools::new_uuid(time_ordered)
+}
+
+/// Mili giây kể từ 01/01/1970 UTC.
+#[frb(sync)]
+pub fn parse_timestamp(text: String) -> Result<i64, AppError> {
+    text_tools::parse_timestamp(&text)
+}
+
+#[frb(sync)]
+pub fn generate_password(length: u32, symbols: bool) -> Result<String, AppError> {
+    text_tools::generate_password(length, symbols)
 }

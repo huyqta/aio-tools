@@ -6,6 +6,7 @@ import '../../bridge/third_party/aio_store/records.dart';
 import '../../design/fields.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
+import '../../design/photo_field.dart';
 import 'assets_page.dart';
 
 /// Số tiền nguyên từ ô nhập. Rỗng là không ghi; số lẻ hoặc sai thì báo lỗi ở ô đó.
@@ -18,6 +19,11 @@ int? readMoney(BuildContext context, Fields fields, String id) {
   }
   return amount;
 }
+
+/// Như [readMoney], nhưng bắt buộc nhập.
+int requireWhole(BuildContext context, Fields fields, String id) =>
+    readMoney(context, fields, id) ??
+    (throw AppError(code: ErrorCode.required_, field: id));
 
 class AssetEditPage extends StatefulWidget {
   const AssetEditPage({super.key, this.asset});
@@ -41,6 +47,7 @@ class _AssetEditPageState extends State<AssetEditPage> {
   late String _category = widget.asset?.category ?? assetCategories.first;
   late String? _purchased = widget.asset?.purchasedOn;
   late String? _until = widget.asset?.warrantyUntil;
+  late final _photos = PhotoDraft(widget.asset?.id);
   AppError? _error;
   bool _filled = false;
 
@@ -60,7 +67,7 @@ class _AssetEditPageState extends State<AssetEditPage> {
   }
 
   void _save() {
-    store.saveAsset(
+    final id = store.saveAsset(
       asset: Asset(
         id: widget.asset?.id ?? '',
         name: _fields.text('name'),
@@ -76,6 +83,7 @@ class _AssetEditPageState extends State<AssetEditPage> {
         note: _fields.text('note'),
       ),
     );
+    _photos.commit(context, id);
   }
 
   @override
@@ -136,6 +144,7 @@ class _AssetEditPageState extends State<AssetEditPage> {
         text('serial', l10n.assetSerial),
         text('supplier', l10n.assetSupplier),
         text('note', l10n.note, maxLines: 4),
+        PhotoField(draft: _photos),
       ],
     );
   }

@@ -6,6 +6,7 @@ import '../../bridge/third_party/aio_store/records.dart';
 import '../../design/fields.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
+import '../../design/photo_field.dart';
 import 'asset_edit_page.dart';
 
 /// Ghi một lần bảo trì ([task]) hoặc sửa chữa ([assetId]), hay sửa bản ghi cũ ([log]).
@@ -28,6 +29,7 @@ class _ServiceLogPageState extends State<ServiceLogPage> {
   });
   late String _doneOn = widget.log?.doneOn ?? todayIso();
   bool _addExpense = false;
+  late final _photos = PhotoDraft(widget.log?.id);
   AppError? _error;
   bool _filled = false;
 
@@ -47,7 +49,7 @@ class _ServiceLogPageState extends State<ServiceLogPage> {
   }
 
   void _save() {
-    store.logService(
+    final id = store.logService(
       log: ServiceLog(
         id: widget.log?.id ?? '',
         assetId: widget.log?.assetId ?? widget.task?.assetId ?? widget.assetId,
@@ -61,6 +63,7 @@ class _ServiceLogPageState extends State<ServiceLogPage> {
       addExpense: _addExpense,
       today: todayIso(),
     );
+    _photos.commit(context, id);
   }
 
   @override
@@ -115,6 +118,7 @@ class _ServiceLogPageState extends State<ServiceLogPage> {
           label: l10n.note,
           maxLines: 4,
         ),
+        PhotoField(draft: _photos),
       ],
     );
   }

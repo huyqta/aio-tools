@@ -231,6 +231,86 @@ pub fn compound(
         .collect())
 }
 
+/// `per_100km` là lít hoặc kWh trên 100 km. `extra` là cầu đường, gửi xe; có thể để trống.
+pub fn trip_cost(
+    distance: &str,
+    per_100km: &str,
+    fuel_price: &str,
+    extra: &str,
+    people: &str,
+) -> Result<TripCost> {
+    let fuel = positive(distance, "distance")?
+        .checked_mul(positive(per_100km, "per_100km")?)
+        .and_then(|x| x.checked_div(Decimal::ONE_HUNDRED))
+        .and_then(|used| used.checked_mul(positive(fuel_price, "fuel_price").ok()?));
+    positive(fuel_price, "fuel_price")?;
+    let fuel = fuel.ok_or_else(|| error(ErrorCode::OutOfRange, "distance"))?;
+    let extra = if extra.is_empty() {
+        Decimal::ZERO
+    } else {
+        number(extra, "extra")?
+    };
+    let people = whole(people, "people", 1000)?;
+    let total = fuel + extra;
+    Ok(TripCost {
+        fuel: show(fuel, 0),
+        total: show(total, 0),
+        per_person: show(total / Decimal::from(people), 0),
+    })
+}
+
+/// Giá sau giảm. `extra_percent` là phần giảm thêm trên giá đã giảm, như mã giảm giá.
+pub fn discount(price: &str, percent: &str, extra_percent: &str) -> Result<DiscountResult> {
+    let price = positive(price, "price")?;
+    let factor = |text: &str, field| -> Result<Decimal> {
+        let percent = if text.is_empty() {
+            Decimal::ZERO
+        } else {
+            number(text, field)?
+        };
+        if percent > Decimal::ONE_HUNDRED {
+            return fail(ErrorCode::OutOfRange, field);
+        }
+        Ok(Decimal::ONE - percent / Decimal::ONE_HUNDRED)
+    };
+    if percent.is_empty() {
+        return fail(ErrorCode::Required, "percent");
+    }
+    let after = price * factor(percent, "percent")? * factor(extra_percent, "extra_percent")?;
+    Ok(DiscountResult {
+        price: show(after, 0),
+        saved: show(price - after, 0),
+    })
+}
+
+/// Chia đều hóa đơn. `round_to` là mức làm tròn lên phần mỗi người (0 là không làm tròn).
+pub fn split_bill(
+    total: &str,
+    tip_percent: &str,
+    people: &str,
+    round_to: u32,
+) -> Result<SplitResult> {
+    let bill = positive(total, "total")?;
+    let tip = if tip_percent.is_empty() {
+        Decimal::ZERO
+    } else {
+        number(tip_percent, "tip")?
+    };
+    if tip > Decimal::ONE_HUNDRED {
+        return fail(ErrorCode::OutOfRange, "tip");
+    }
+    let people = Decimal::from(whole(people, "people", 1000)?);
+    let total = finance::round_money(bill * (Decimal::ONE + tip / Decimal::ONE_HUNDRED), 0);
+    // Tối thiểu làm tròn tới đồng, để tổng thu không bao giờ thiếu.
+    let step = Decimal::from(round_to.max(1));
+    let each = (total / people / step).ceil() * step;
+    Ok(SplitResult {
+        total: show(total, 0),
+        per_person: show(each, 0),
+        extra: show(each * people - total, 0),
+    })
+}
+
 /// So sánh giá theo kg, lít hoặc cái. Mọi mặt hàng phải cùng một loại đơn vị.
 pub fn compare_prices(items: &[PriceItem]) -> Result<Vec<PriceRank>> {
     let mut prices = Vec::new();
@@ -386,6 +466,40 @@ mod tests {
         assert_eq!(
             compound("", "", "6", "1", 12).unwrap_err().field.as_deref(),
             Some("principal")
+        );
+    }
+
+    #[test]
+    fn trip_discount_and_split() {
+        // 300 km × 7 lít/100 km = 21 lít × 20.000 = 420.000; thêm 180.000 phí, 4 người.
+        let t = trip_cost("300", "7", "20000", "180000", "4").unwrap();
+        assert_eq!(
+            (t.fuel.as_str(), t.total.as_str(), t.per_person.as_str()),
+            ("420000", "600000", "150000")
+        );
+        assert_eq!(
+            trip_cost("300", "7", "", "", "1")
+                .unwrap_err()
+                .field
+                .as_deref(),
+            Some("fuel_price")
+        );
+        // 500.000 giảm 20% rồi giảm thêm 10% còn 360.000, không phải giảm 30%.
+        let d = discount("500000", "20", "10").unwrap();
+        assert_eq!((d.price.as_str(), d.saved.as_str()), ("360000", "140000"));
+        assert_eq!(
+            discount("1", "101", "").unwrap_err().field.as_deref(),
+            Some("percent")
+        );
+        let s = split_bill("1000000", "", "3", 1000).unwrap();
+        assert_eq!(
+            (s.per_person.as_str(), s.extra.as_str()),
+            ("334000", "2000")
+        );
+        let s = split_bill("1000000", "10", "3", 0).unwrap();
+        assert_eq!(
+            (s.total.as_str(), s.per_person.as_str(), s.extra.as_str()),
+            ("1100000", "366667", "1")
         );
     }
 

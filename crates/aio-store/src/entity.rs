@@ -23,6 +23,9 @@ macro_rules! text_enum {
 }
 text_enum!(Utility { Electricity = "electricity", Water = "water" });
 text_enum!(ReadingSource { Manual = "manual", Ocr = "ocr" });
+text_enum!(VehicleEnergy { Petrol = "petrol", Diesel = "diesel", Electric = "electric" });
+text_enum!(FoodPlace { Fridge = "fridge", Freezer = "freezer", Pantry = "pantry" });
+text_enum!(FoodOutcome { Eaten = "eaten", Wasted = "wasted" });
 
 /// Bản ghi có thể thêm, sửa, xóa, liệt kê qua `Store`.
 pub trait Entity: Sized {
@@ -60,6 +63,13 @@ entity!(MaintenanceTask in "maintenance_tasks": id, asset_id, name, every_months
 entity!(ServiceLog in "service_logs": id, asset_id, task_id, title, done_on, cost, provider, note);
 entity!(Category in "categories": id, name, is_income);
 entity!(Transaction in "transactions": id, is_income, amount, category_id, happened_on, note);
+entity!(Attachment in "attachments": id, owner_id);
+entity!(Budget in "budgets": id, category_id, amount);
+entity!(Recurring in "recurring": id, is_income, amount, category_id, note, start_on, every_months, handled);
+entity!(Vehicle in "vehicles": id, asset_id, plate, energy, inspection_until, insurance_until);
+entity!(FuelLog in "fuel_logs": id, vehicle_id, filled_on, odometer, quantity, cost, is_full);
+entity!(FoodItem in "food_items": id, name, place, quantity, expires_on, outcome, finished_on);
+entity!(ShoppingItem in "shopping_items": id, name, quantity, is_done);
 entity!(TariffVersionRow in "tariff_versions": id, tariff_id, effective_from, vat_percent, tiers);
 
 /// Dạng lưu trong bảng: danh sách bậc nằm trong một cột JSON.

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:aio/bridge/api/store.dart';
@@ -6,6 +7,8 @@ import 'package:aio/bridge/api/tools.dart';
 import 'package:aio/bridge/third_party/aio_store/records.dart';
 import 'package:aio/features/qr/qr_create_page.dart';
 import 'package:aio/main.dart' as app;
+import 'package:aio/platform/authenticator.dart';
+import 'package:aio/platform/images.dart';
 import 'package:aio/platform/notifier.dart';
 import 'package:aio/platform/scanner.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -88,6 +91,31 @@ void main() {
     expect(capture?.barcodes.single.rawValue, content);
     await controller.dispose();
   }, skip: skipMlKit);
+
+  testWidgets('thu nhỏ ảnh bằng bộ mã hóa của máy và đính kèm được', (
+    tester,
+  ) async {
+    final source = Uint8List.fromList(await _drawText('01350'));
+    const tools = SystemImages();
+    for (final kind in ImageKind.values) {
+      final small = await tools.encode(source, longestSide: 300, kind: kind);
+      expect(await tools.size(small), (300, 150), reason: kind.name);
+    }
+    // Không phóng to ảnh nhỏ hơn giới hạn.
+    final same = await tools.encode(source, longestSide: 4000);
+    expect(await tools.size(same), (800, 400));
+
+    addPhoto(ownerId: 'thử', jpeg: same);
+    final photo = listPhotos(ownerId: 'thử').single;
+    expect(await File(photo.path).length(), same.length);
+    await eraseAll();
+    expect(await File(photo.path).exists(), isFalse);
+  });
+
+  testWidgets('hỏi được hệ điều hành về khóa màn hình', (tester) async {
+    // Emulator không đặt khóa; điều cần kiểm tra là plugin trả lời mà không lỗi.
+    expect(await authenticator.isAvailable(), isA<bool>());
+  });
 }
 
 /// `tester.enterText` không hoạt động trong bản release.

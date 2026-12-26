@@ -13,9 +13,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'AIO';
 
   @override
-  String get converterTitle => 'Đổi đơn vị';
-
-  @override
   String get inputLabel => 'Giá trị';
 
   @override
@@ -333,9 +330,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deleteBody => 'Không thể hoàn tác.';
-
-  @override
-  String get optional => 'Không bắt buộc';
 
   @override
   String get notSet => 'Chưa chọn';
@@ -948,9 +942,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get readingHistory => 'Các lần ghi';
 
   @override
-  String get periodLatest => 'Kỳ gần nhất';
-
-  @override
   String get periodHistory => 'Lượng dùng các kỳ';
 
   @override
@@ -1136,9 +1127,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get taskOnce => 'Một lần';
 
   @override
-  String get taskEveryCustom => 'Số tháng';
-
-  @override
   String get taskNext => 'Lần tới';
 
   @override
@@ -1179,9 +1167,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get expenseEmpty => 'Chưa có khoản nào trong tháng này.';
-
-  @override
-  String get expenseKind => 'Loại';
 
   @override
   String get expenseOut => 'Chi';
@@ -1501,5 +1486,543 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String dayOfMonth(int day) {
     return 'Ngày $day';
+  }
+
+  @override
+  String get errOdometer => 'Số km không khớp với các lần đổ trước hoặc sau';
+
+  @override
+  String get errInvalidFormat => 'Nội dung không đúng định dạng';
+
+  @override
+  String get toolVehicles => 'Xe cộ';
+
+  @override
+  String get toolFood => 'Thực phẩm và hạn dùng';
+
+  @override
+  String get toolShopping => 'Danh sách mua sắm';
+
+  @override
+  String get toolRecurring => 'Khoản định kỳ';
+
+  @override
+  String get toolDiscount => 'Tính giá sau giảm';
+
+  @override
+  String get toolSplitBill => 'Chia hóa đơn';
+
+  @override
+  String get toolTripCost => 'Chi phí chuyến đi';
+
+  @override
+  String get toolRecipe => 'Chỉnh định lượng món ăn';
+
+  @override
+  String get toolImage => 'Thu nhỏ và nén ảnh';
+
+  @override
+  String get toolText => 'Xử lý văn bản';
+
+  @override
+  String get toolPassword => 'Tạo mật khẩu';
+
+  @override
+  String get toolJson => 'Định dạng JSON';
+
+  @override
+  String get toolBase64 => 'Base64';
+
+  @override
+  String get toolHash => 'Mã băm SHA';
+
+  @override
+  String get toolUuid => 'Tạo UUID';
+
+  @override
+  String get toolTimestamp => 'Đổi Unix timestamp';
+
+  @override
+  String get categoryData => 'Ảnh, văn bản và dữ liệu';
+
+  @override
+  String get kwVehicles =>
+      'ô tô xe máy xăng dầu đổ nhiên liệu tiêu hao lít trên 100km đăng kiểm bảo hiểm biển số';
+
+  @override
+  String get kwFood =>
+      'tủ lạnh tủ đông hết hạn đồ ăn sữa thịt bảo quản lãng phí';
+
+  @override
+  String get kwShopping => 'đi chợ siêu thị cần mua ghi nhớ';
+
+  @override
+  String get kwRecurring =>
+      'thuê bao đăng ký netflix tiền nhà internet mỗi tháng trả góp hóa đơn nhắc';
+
+  @override
+  String get kwDiscount => 'khuyến mãi sale phần trăm mã giảm giá voucher';
+
+  @override
+  String get kwSplitBill => 'chia tiền ăn nhà hàng bạn bè mỗi người tip';
+
+  @override
+  String get kwTripCost => 'đi xa xăng cầu đường phí quãng đường mỗi người';
+
+  @override
+  String get kwRecipe => 'nấu ăn công thức khẩu phần số người nguyên liệu';
+
+  @override
+  String get kwImage =>
+      'resize giảm dung lượng jpg png webp heic đổi định dạng chụp hình';
+
+  @override
+  String get kwText => 'đếm từ ký tự chữ hoa chữ thường bỏ dấu sắp xếp dòng';
+
+  @override
+  String get kwPassword => 'ngẫu nhiên bảo mật mạnh password';
+
+  @override
+  String get kwJson => 'format validate kiểm tra làm đẹp lập trình';
+
+  @override
+  String get kwBase64 => 'encode decode mã hóa giải mã lập trình';
+
+  @override
+  String get kwHash => 'sha256 sha512 checksum kiểm tra lập trình';
+
+  @override
+  String get kwUuid => 'guid mã định danh ngẫu nhiên lập trình';
+
+  @override
+  String get kwTimestamp => 'epoch unix thời gian giây mili giây lập trình';
+
+  @override
+  String get photos => 'Ảnh';
+
+  @override
+  String get photoAdd => 'Chụp ảnh';
+
+  @override
+  String get photoPick => 'Chọn ảnh có sẵn';
+
+  @override
+  String get photoRemove => 'Bỏ ảnh này';
+
+  @override
+  String get photoView => 'Xem ảnh';
+
+  @override
+  String get photoFailed => 'Không lấy được ảnh';
+
+  @override
+  String get photoUnsaved => 'Ảnh được lưu khi bấm Lưu';
+
+  @override
+  String get lockSetting => 'Khóa ứng dụng';
+
+  @override
+  String get lockSettingHelp =>
+      'Hỏi vân tay, khuôn mặt hoặc mã mở máy khi mở AIO';
+
+  @override
+  String get lockUnavailable => 'Hãy đặt khóa màn hình cho máy trước';
+
+  @override
+  String get lockReason => 'Mở khóa AIO';
+
+  @override
+  String get lockTitle => 'AIO đang khóa';
+
+  @override
+  String get lockOpen => 'Mở khóa';
+
+  @override
+  String get budget => 'Hạn mức mỗi tháng';
+
+  @override
+  String get budgetHelp => 'Để trống nếu không muốn đặt hạn mức';
+
+  @override
+  String get recurringAdd => 'Thêm khoản định kỳ';
+
+  @override
+  String get recurringEdit => 'Khoản định kỳ';
+
+  @override
+  String get recurringEmpty =>
+      'Thêm tiền nhà, Internet, thuê bao… AIO nhắc khi đến kỳ và ghi vào sổ giúp bạn.';
+
+  @override
+  String get recurringNext => 'Kỳ tới';
+
+  @override
+  String get recurringMonthly => 'Khoản chi cố định mỗi tháng';
+
+  @override
+  String get recurringRecord => 'Ghi vào sổ';
+
+  @override
+  String get recurringSkip => 'Bỏ qua kỳ này';
+
+  @override
+  String get recurringRecorded => 'Đã ghi vào sổ';
+
+  @override
+  String remindRecurring(String name) {
+    return 'Đến kỳ: $name';
+  }
+
+  @override
+  String remindInspection(String name) {
+    return 'Sắp hết đăng kiểm: $name';
+  }
+
+  @override
+  String remindInsurance(String name) {
+    return 'Sắp hết bảo hiểm xe: $name';
+  }
+
+  @override
+  String remindFood(String name) {
+    return 'Sắp hết hạn: $name';
+  }
+
+  @override
+  String get vehicleAdd => 'Thêm xe';
+
+  @override
+  String get vehicleEdit => 'Thông tin xe';
+
+  @override
+  String get vehicleEmpty =>
+      'Thêm xe để ghi các lần đổ xăng, xem mức tiêu hao và được nhắc hạn đăng kiểm, bảo hiểm.';
+
+  @override
+  String get vehiclePlate => 'Biển số';
+
+  @override
+  String get vehicleEnergy => 'Nhiên liệu';
+
+  @override
+  String get energyPetrol => 'Xăng';
+
+  @override
+  String get energyDiesel => 'Dầu';
+
+  @override
+  String get energyElectric => 'Điện';
+
+  @override
+  String get vehicleInspection => 'Hạn đăng kiểm';
+
+  @override
+  String get vehicleInsurance => 'Hạn bảo hiểm';
+
+  @override
+  String get vehicleService => 'Bảo trì, sửa chữa, ảnh';
+
+  @override
+  String get vehicleDeleteBody =>
+      'Lịch sử đổ xăng, bảo trì và sửa chữa của xe cũng bị xóa.';
+
+  @override
+  String get vehicleAverage => 'Tiêu hao trung bình';
+
+  @override
+  String get vehicleCostPerKm => 'Chi phí nhiên liệu mỗi km';
+
+  @override
+  String get vehicleTotalFuel => 'Tổng tiền nhiên liệu';
+
+  @override
+  String get vehicleNeedTwoFull =>
+      'Cần hai lần đổ đầy bình để tính mức tiêu hao.';
+
+  @override
+  String get fuelAdd => 'Ghi lần đổ';
+
+  @override
+  String get fuelEdit => 'Lần đổ';
+
+  @override
+  String get fuelHistory => 'Các lần đổ';
+
+  @override
+  String get fuelDate => 'Ngày đổ';
+
+  @override
+  String get fuelOdometer => 'Số km trên đồng hồ';
+
+  @override
+  String get fuelQuantity => 'Lượng đổ';
+
+  @override
+  String get fuelCost => 'Số tiền';
+
+  @override
+  String get fuelFull => 'Đổ đầy bình';
+
+  @override
+  String get fuelFullHelp =>
+      'Mức tiêu hao tính từ lần đầy bình này đến lần đầy bình sau';
+
+  @override
+  String get foodAdd => 'Thêm thực phẩm';
+
+  @override
+  String get foodEdit => 'Thực phẩm';
+
+  @override
+  String get foodEmpty =>
+      'Thêm đồ trong tủ lạnh cùng hạn dùng. AIO nhắc trước 2 ngày.';
+
+  @override
+  String get foodPlace => 'Nơi để';
+
+  @override
+  String get placeFridge => 'Ngăn mát';
+
+  @override
+  String get placeFreezer => 'Ngăn đông';
+
+  @override
+  String get placePantry => 'Tủ bếp';
+
+  @override
+  String get foodQuantity => 'Số lượng';
+
+  @override
+  String get foodExpires => 'Hạn dùng';
+
+  @override
+  String get foodEaten => 'Đã dùng hết';
+
+  @override
+  String get foodWasted => 'Đã bỏ đi';
+
+  @override
+  String get foodUndo => 'Hoàn tác';
+
+  @override
+  String get foodSafety =>
+      'Hạn dùng chỉ để nhắc. Thực phẩm có mùi hoặc màu lạ thì nên bỏ, kể cả khi còn hạn.';
+
+  @override
+  String get shoppingHint => 'Cần mua gì?';
+
+  @override
+  String get shoppingEmpty => 'Danh sách đang trống.';
+
+  @override
+  String get shoppingClear => 'Xóa các món đã mua';
+
+  @override
+  String get tripDistance => 'Quãng đường';
+
+  @override
+  String get tripConsumption => 'Tiêu hao trên 100 km';
+
+  @override
+  String get tripFuelPrice => 'Giá nhiên liệu';
+
+  @override
+  String get tripExtra => 'Cầu đường, gửi xe';
+
+  @override
+  String get tripPeople => 'Số người';
+
+  @override
+  String get tripPerPerson => 'Mỗi người';
+
+  @override
+  String get tripFuel => 'Nhiên liệu';
+
+  @override
+  String get tripTotal => 'Tổng chi phí';
+
+  @override
+  String get discountPrice => 'Giá gốc';
+
+  @override
+  String get discountPercent => 'Giảm';
+
+  @override
+  String get discountExtra => 'Giảm thêm trên giá đã giảm';
+
+  @override
+  String get discountResult => 'Giá phải trả';
+
+  @override
+  String get discountSaved => 'Tiết kiệm';
+
+  @override
+  String get splitTotal => 'Tổng hóa đơn';
+
+  @override
+  String get splitTip => 'Tiền tip';
+
+  @override
+  String get splitRound => 'Làm tròn lên';
+
+  @override
+  String get splitNoRound => 'Không làm tròn';
+
+  @override
+  String get splitExtra => 'Dư ra';
+
+  @override
+  String get recipeServings => 'Công thức cho';
+
+  @override
+  String get recipeWanted => 'Cần nấu cho';
+
+  @override
+  String get recipeInput => 'Nguyên liệu, mỗi dòng một thứ';
+
+  @override
+  String get recipeSample => '200 g thịt bò\n1/2 thìa muối\n2 quả trứng';
+
+  @override
+  String get recipeNote =>
+      'Chỉ nhân số ở đầu dòng. Thời gian và nhiệt độ nấu không tăng theo tỷ lệ.';
+
+  @override
+  String get peopleShort => 'người';
+
+  @override
+  String get imageChoose => 'Chọn ảnh';
+
+  @override
+  String get imageSize => 'Cạnh dài nhất';
+
+  @override
+  String get imageOriginalSize => 'Giữ nguyên';
+
+  @override
+  String get imageFormat => 'Định dạng';
+
+  @override
+  String get imageQuality => 'Chất lượng';
+
+  @override
+  String get imageBefore => 'Trước';
+
+  @override
+  String get imageAfter => 'Sau';
+
+  @override
+  String get imageSave => 'Lưu ảnh';
+
+  @override
+  String get imageFailed => 'Không đọc được ảnh này';
+
+  @override
+  String get imagePrivacy =>
+      'Vị trí chụp và thông tin máy ảnh được gỡ khỏi ảnh mới.';
+
+  @override
+  String get imagePng =>
+      'PNG không giảm chất lượng, nên file có thể lớn hơn ảnh gốc.';
+
+  @override
+  String get textInput => 'Nội dung';
+
+  @override
+  String get textUpper => 'CHỮ HOA';
+
+  @override
+  String get textLower => 'chữ thường';
+
+  @override
+  String get textTitle => 'Viết Hoa Đầu Từ';
+
+  @override
+  String get textNoAccents => 'Bỏ dấu';
+
+  @override
+  String get textTidy => 'Dọn khoảng trắng';
+
+  @override
+  String get textSort => 'Xếp dòng A đến Z';
+
+  @override
+  String get textUnique => 'Bỏ dòng trùng';
+
+  @override
+  String get jsonPretty => 'Dễ đọc';
+
+  @override
+  String get jsonCompact => 'Thu gọn';
+
+  @override
+  String get base64Encode => 'Mã hóa';
+
+  @override
+  String get base64Decode => 'Giải mã';
+
+  @override
+  String get base64Note =>
+      'Base64 không phải là bảo mật. Ai cũng giải mã được.';
+
+  @override
+  String get uuidRandom => 'Ngẫu nhiên (v4)';
+
+  @override
+  String get uuidOrdered => 'Theo thời gian (v7)';
+
+  @override
+  String get generateAgain => 'Tạo mã khác';
+
+  @override
+  String get passwordAgain => 'Tạo mật khẩu khác';
+
+  @override
+  String get passwordSymbols => 'Có ký hiệu như ! @ #';
+
+  @override
+  String get passwordNote =>
+      'AIO không lưu mật khẩu này. Hãy cất vào trình quản lý mật khẩu.';
+
+  @override
+  String get timestampInput => 'Timestamp hoặc thời điểm ISO';
+
+  @override
+  String get timestampLocal => 'Giờ trên máy này';
+
+  @override
+  String get timestampSeconds => 'Giây';
+
+  @override
+  String get timestampMillis => 'Mili giây';
+
+  @override
+  String budgetLeft(String left, String budget) {
+    return 'Còn $left trong hạn mức $budget';
+  }
+
+  @override
+  String budgetOver(String over, String budget) {
+    return 'Vượt $over so với hạn mức $budget';
+  }
+
+  @override
+  String foodStats(int eaten, int wasted) {
+    return '30 ngày qua: dùng hết $eaten, bỏ đi $wasted';
+  }
+
+  @override
+  String textCounts(int words, int characters, int noSpaces, int lines) {
+    return '$words từ, $characters ký tự ($noSpaces không tính khoảng trắng), $lines dòng';
+  }
+
+  @override
+  String jsonError(int line, int column) {
+    return 'JSON sai ở dòng $line, cột $column';
+  }
+
+  @override
+  String passwordLength(int length) {
+    return 'Độ dài: $length';
   }
 }

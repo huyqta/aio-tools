@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'AIO';
 
   @override
-  String get converterTitle => 'Unit converter';
-
-  @override
   String get inputLabel => 'Value';
 
   @override
@@ -333,9 +330,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteBody => 'This cannot be undone.';
-
-  @override
-  String get optional => 'Optional';
 
   @override
   String get notSet => 'Not set';
@@ -946,9 +940,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingHistory => 'Readings';
 
   @override
-  String get periodLatest => 'Latest period';
-
-  @override
   String get periodHistory => 'Use per period';
 
   @override
@@ -1133,9 +1124,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskOnce => 'Once';
 
   @override
-  String get taskEveryCustom => 'Months';
-
-  @override
   String get taskNext => 'Next';
 
   @override
@@ -1176,9 +1164,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseEmpty => 'No entries this month.';
-
-  @override
-  String get expenseKind => 'Type';
 
   @override
   String get expenseOut => 'Expense';
@@ -1529,5 +1514,544 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dayOfMonth(int day) {
     return 'Day $day';
+  }
+
+  @override
+  String get errOdometer =>
+      'The odometer does not fit with earlier or later entries';
+
+  @override
+  String get errInvalidFormat => 'This content is not in the right format';
+
+  @override
+  String get toolVehicles => 'Vehicles';
+
+  @override
+  String get toolFood => 'Food and expiry dates';
+
+  @override
+  String get toolShopping => 'Shopping list';
+
+  @override
+  String get toolRecurring => 'Recurring payments';
+
+  @override
+  String get toolDiscount => 'Discount calculator';
+
+  @override
+  String get toolSplitBill => 'Split a bill';
+
+  @override
+  String get toolTripCost => 'Trip cost';
+
+  @override
+  String get toolRecipe => 'Recipe scaler';
+
+  @override
+  String get toolImage => 'Resize and compress images';
+
+  @override
+  String get toolText => 'Text tools';
+
+  @override
+  String get toolPassword => 'Password generator';
+
+  @override
+  String get toolJson => 'JSON formatter';
+
+  @override
+  String get toolBase64 => 'Base64';
+
+  @override
+  String get toolHash => 'SHA hash';
+
+  @override
+  String get toolUuid => 'UUID generator';
+
+  @override
+  String get toolTimestamp => 'Unix timestamp';
+
+  @override
+  String get categoryData => 'Images, text and data';
+
+  @override
+  String get kwVehicles =>
+      'car motorbike fuel petrol consumption mileage inspection insurance plate xe may';
+
+  @override
+  String get kwFood =>
+      'fridge freezer expiry groceries waste milk meat thuc pham';
+
+  @override
+  String get kwShopping => 'groceries supermarket buy checklist di cho';
+
+  @override
+  String get kwRecurring =>
+      'subscription rent internet monthly bills remind dinh ky';
+
+  @override
+  String get kwDiscount => 'sale percent off voucher coupon giam gia';
+
+  @override
+  String get kwSplitBill =>
+      'restaurant friends each person tip share chia tien';
+
+  @override
+  String get kwTripCost => 'travel fuel toll distance per person xang';
+
+  @override
+  String get kwRecipe => 'cooking servings ingredients cong thuc';
+
+  @override
+  String get kwImage => 'resize shrink jpg png webp heic convert photo nen anh';
+
+  @override
+  String get kwText =>
+      'count words characters uppercase lowercase accents sort lines van ban';
+
+  @override
+  String get kwPassword => 'random strong secure mat khau';
+
+  @override
+  String get kwJson => 'format validate pretty minify developer';
+
+  @override
+  String get kwBase64 => 'encode decode developer';
+
+  @override
+  String get kwHash => 'sha256 sha512 checksum developer';
+
+  @override
+  String get kwUuid => 'guid identifier random developer';
+
+  @override
+  String get kwTimestamp => 'epoch unix time seconds milliseconds developer';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get photoAdd => 'Take photo';
+
+  @override
+  String get photoPick => 'Choose from gallery';
+
+  @override
+  String get photoRemove => 'Remove this photo';
+
+  @override
+  String get photoView => 'View photo';
+
+  @override
+  String get photoFailed => 'The photo could not be loaded';
+
+  @override
+  String get photoUnsaved => 'Photos are kept when you tap Save';
+
+  @override
+  String get lockSetting => 'App lock';
+
+  @override
+  String get lockSettingHelp =>
+      'Ask for your fingerprint, face or screen lock when opening AIO';
+
+  @override
+  String get lockUnavailable => 'Set up a screen lock on your device first';
+
+  @override
+  String get lockReason => 'Unlock AIO';
+
+  @override
+  String get lockTitle => 'AIO is locked';
+
+  @override
+  String get lockOpen => 'Unlock';
+
+  @override
+  String get budget => 'Monthly budget';
+
+  @override
+  String get budgetHelp => 'Leave empty for no budget';
+
+  @override
+  String get recurringAdd => 'Add recurring payment';
+
+  @override
+  String get recurringEdit => 'Recurring payment';
+
+  @override
+  String get recurringEmpty =>
+      'Add rent, internet or subscriptions. AIO reminds you when they are due and adds them to your records.';
+
+  @override
+  String get recurringNext => 'Next date';
+
+  @override
+  String get recurringMonthly => 'Fixed expenses per month';
+
+  @override
+  String get recurringRecord => 'Record';
+
+  @override
+  String get recurringSkip => 'Skip this time';
+
+  @override
+  String get recurringRecorded => 'Recorded';
+
+  @override
+  String remindRecurring(String name) {
+    return 'Due: $name';
+  }
+
+  @override
+  String remindInspection(String name) {
+    return 'Inspection ending: $name';
+  }
+
+  @override
+  String remindInsurance(String name) {
+    return 'Vehicle insurance ending: $name';
+  }
+
+  @override
+  String remindFood(String name) {
+    return 'Expiring soon: $name';
+  }
+
+  @override
+  String get vehicleAdd => 'Add vehicle';
+
+  @override
+  String get vehicleEdit => 'Vehicle details';
+
+  @override
+  String get vehicleEmpty =>
+      'Add a vehicle to track fuel, consumption and paperwork dates.';
+
+  @override
+  String get vehiclePlate => 'License plate';
+
+  @override
+  String get vehicleEnergy => 'Energy';
+
+  @override
+  String get energyPetrol => 'Petrol';
+
+  @override
+  String get energyDiesel => 'Diesel';
+
+  @override
+  String get energyElectric => 'Electric';
+
+  @override
+  String get vehicleInspection => 'Inspection until';
+
+  @override
+  String get vehicleInsurance => 'Insurance until';
+
+  @override
+  String get vehicleService => 'Maintenance, repairs, photos';
+
+  @override
+  String get vehicleDeleteBody =>
+      'Its fuel, maintenance and repair history will be deleted too.';
+
+  @override
+  String get vehicleAverage => 'Average consumption';
+
+  @override
+  String get vehicleCostPerKm => 'Fuel cost per km';
+
+  @override
+  String get vehicleTotalFuel => 'Total fuel cost';
+
+  @override
+  String get vehicleNeedTwoFull =>
+      'Two full tanks are needed to work out consumption.';
+
+  @override
+  String get fuelAdd => 'Add fill-up';
+
+  @override
+  String get fuelEdit => 'Fill-up';
+
+  @override
+  String get fuelHistory => 'Fill-ups';
+
+  @override
+  String get fuelDate => 'Date';
+
+  @override
+  String get fuelOdometer => 'Odometer';
+
+  @override
+  String get fuelQuantity => 'Amount';
+
+  @override
+  String get fuelCost => 'Cost';
+
+  @override
+  String get fuelFull => 'Full tank';
+
+  @override
+  String get fuelFullHelp =>
+      'Consumption is measured from one full tank to the next';
+
+  @override
+  String get foodAdd => 'Add food';
+
+  @override
+  String get foodEdit => 'Food item';
+
+  @override
+  String get foodEmpty =>
+      'Add what is in your fridge with its expiry date. AIO reminds you 2 days before.';
+
+  @override
+  String get foodPlace => 'Where';
+
+  @override
+  String get placeFridge => 'Fridge';
+
+  @override
+  String get placeFreezer => 'Freezer';
+
+  @override
+  String get placePantry => 'Pantry';
+
+  @override
+  String get foodQuantity => 'Amount';
+
+  @override
+  String get foodExpires => 'Use by';
+
+  @override
+  String get foodEaten => 'Used up';
+
+  @override
+  String get foodWasted => 'Thrown away';
+
+  @override
+  String get foodUndo => 'Undo';
+
+  @override
+  String get foodSafety =>
+      'Dates are only reminders. Throw food away if it smells or looks off, even before its date.';
+
+  @override
+  String get shoppingHint => 'What do you need?';
+
+  @override
+  String get shoppingEmpty => 'Your list is empty.';
+
+  @override
+  String get shoppingClear => 'Clear bought items';
+
+  @override
+  String get tripDistance => 'Distance';
+
+  @override
+  String get tripConsumption => 'Consumption per 100 km';
+
+  @override
+  String get tripFuelPrice => 'Fuel price';
+
+  @override
+  String get tripExtra => 'Tolls and parking';
+
+  @override
+  String get tripPeople => 'People';
+
+  @override
+  String get tripPerPerson => 'Per person';
+
+  @override
+  String get tripFuel => 'Fuel';
+
+  @override
+  String get tripTotal => 'Total cost';
+
+  @override
+  String get discountPrice => 'Original price';
+
+  @override
+  String get discountPercent => 'Discount';
+
+  @override
+  String get discountExtra => 'Extra discount on the reduced price';
+
+  @override
+  String get discountResult => 'You pay';
+
+  @override
+  String get discountSaved => 'You save';
+
+  @override
+  String get splitTotal => 'Bill total';
+
+  @override
+  String get splitTip => 'Tip';
+
+  @override
+  String get splitRound => 'Round up to';
+
+  @override
+  String get splitNoRound => 'No rounding';
+
+  @override
+  String get splitExtra => 'Left over';
+
+  @override
+  String get recipeServings => 'Recipe serves';
+
+  @override
+  String get recipeWanted => 'You need';
+
+  @override
+  String get recipeInput => 'Ingredients, one per line';
+
+  @override
+  String get recipeSample => '200 g beef\n1/2 tsp salt\n2 eggs';
+
+  @override
+  String get recipeNote =>
+      'Only the number at the start of each line is scaled. Cooking times and temperatures do not scale.';
+
+  @override
+  String get peopleShort => 'people';
+
+  @override
+  String get imageChoose => 'Choose image';
+
+  @override
+  String get imageSize => 'Longest side';
+
+  @override
+  String get imageOriginalSize => 'Keep original';
+
+  @override
+  String get imageFormat => 'Format';
+
+  @override
+  String get imageQuality => 'Quality';
+
+  @override
+  String get imageBefore => 'Before';
+
+  @override
+  String get imageAfter => 'After';
+
+  @override
+  String get imageSave => 'Save image';
+
+  @override
+  String get imageFailed => 'This image could not be read';
+
+  @override
+  String get imagePrivacy =>
+      'Location and camera details are removed from the new image.';
+
+  @override
+  String get imagePng =>
+      'PNG keeps full quality, so the file may be larger than the original.';
+
+  @override
+  String get textInput => 'Text';
+
+  @override
+  String get textUpper => 'UPPERCASE';
+
+  @override
+  String get textLower => 'lowercase';
+
+  @override
+  String get textTitle => 'Title Case';
+
+  @override
+  String get textNoAccents => 'Remove accents';
+
+  @override
+  String get textTidy => 'Tidy spaces';
+
+  @override
+  String get textSort => 'Sort lines A to Z';
+
+  @override
+  String get textUnique => 'Remove duplicate lines';
+
+  @override
+  String get jsonPretty => 'Pretty';
+
+  @override
+  String get jsonCompact => 'Compact';
+
+  @override
+  String get base64Encode => 'Encode';
+
+  @override
+  String get base64Decode => 'Decode';
+
+  @override
+  String get base64Note => 'Base64 is not encryption. Anyone can decode it.';
+
+  @override
+  String get uuidRandom => 'Random (v4)';
+
+  @override
+  String get uuidOrdered => 'Time ordered (v7)';
+
+  @override
+  String get generateAgain => 'Generate another';
+
+  @override
+  String get passwordAgain => 'Generate another';
+
+  @override
+  String get passwordSymbols => 'Include symbols such as ! @ #';
+
+  @override
+  String get passwordNote =>
+      'AIO does not keep this password. Save it in a password manager.';
+
+  @override
+  String get timestampInput => 'Timestamp or ISO time';
+
+  @override
+  String get timestampLocal => 'This device';
+
+  @override
+  String get timestampSeconds => 'Seconds';
+
+  @override
+  String get timestampMillis => 'Milliseconds';
+
+  @override
+  String budgetLeft(String left, String budget) {
+    return '$left left of $budget';
+  }
+
+  @override
+  String budgetOver(String over, String budget) {
+    return '$over over the $budget budget';
+  }
+
+  @override
+  String foodStats(int eaten, int wasted) {
+    return 'Last 30 days: $eaten used up, $wasted thrown away';
+  }
+
+  @override
+  String textCounts(int words, int characters, int noSpaces, int lines) {
+    return '$words words, $characters characters ($noSpaces without spaces), $lines lines';
+  }
+
+  @override
+  String jsonError(int line, int column) {
+    return 'Invalid JSON at line $line, column $column';
+  }
+
+  @override
+  String passwordLength(int length) {
+    return 'Length: $length';
   }
 }

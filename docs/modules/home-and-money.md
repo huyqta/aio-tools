@@ -6,4 +6,4 @@
 - **Nhắc việc:** thông báo lúc 9 giờ sáng. Ghi chỉ số nhắc đúng ngày đã chọn, trừ khi đã ghi trong 10 ngày trước đó. Bảo hành nhắc trước 30 ngày. Lịch được đặt lại mỗi lần mở ứng dụng, tối đa 50 thông báo cho 3 tháng tới.
 - **CSV:** có BOM để Excel đọc đúng tiếng Việt; ô bắt đầu bằng `=`, `+`, `-`, `@` được vô hiệu để không thành công thức.
 
-Chưa có: ảnh hóa đơn đính kèm, ngân sách theo tháng, khóa ứng dụng bằng vân tay.
+Ảnh đính kèm được cho tài sản, lần sửa chữa và khoản thu chi. Xem thêm [xe cộ, thực phẩm, khoản định kỳ](vehicles-and-food.md).

@@ -9,8 +9,10 @@ import '../../design/fields.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
 import '../../design/reminder_prompt.dart';
+import '../../platform/authenticator.dart';
 import '../../platform/files.dart';
 import '../../platform/notifier.dart';
+import '../../shell/app_lock.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -40,6 +42,24 @@ class _SettingsPageState extends State<SettingsPage> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (message != null) showMessage(context, message);
+  }
+
+  /// Bật hay tắt đều phải xác nhận được danh tính trước.
+  Future<void> _setLock(bool enabled) async {
+    final l10n = context.l10n;
+    final available = await authenticator.isAvailable();
+    if (!mounted) return;
+    if (enabled && !available) {
+      showMessage(context, l10n.lockUnavailable);
+      return;
+    }
+    if (available && !await authenticator.authenticate(l10n)) return;
+    if (!mounted) return;
+    attempt(
+      context,
+      () => store.setSetting(key: lockSetting, value: enabled ? 'on' : 'off'),
+    );
+    setState(() {});
   }
 
   Future<void> _export() async {
@@ -120,6 +140,13 @@ class _SettingsPageState extends State<SettingsPage> {
                 await setReminders(context, v);
                 if (mounted) setState(() {});
               },
+            ),
+            SwitchListTile(
+              key: const ValueKey('app-lock'),
+              title: Text(l10n.lockSetting),
+              subtitle: Text(l10n.lockSettingHelp),
+              value: lockEnabled,
+              onChanged: _setLock,
             ),
             SectionTitle(l10n.settingsData),
             NoteText(l10n.settingsDataHelp),

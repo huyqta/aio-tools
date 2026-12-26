@@ -50,6 +50,13 @@ void main() {
       'quét mã': 'qr_scan',
       'lãi kép': 'compound',
       'chi tiêu': 'expenses',
+      'đổ xăng': 'vehicles',
+      'đồ ăn hết hạn': 'food',
+      'đi chợ': 'shopping',
+      'tiền nhà': 'recurring',
+      'chia tiền ăn': 'split_bill',
+      'giảm dung lượng ảnh': 'image',
+      'đếm từ': 'text',
     };
     cases.forEach((query, id) {
       expect(search('vi', query).firstOrNull, id, reason: query);

@@ -2,7 +2,8 @@
 //! ngày là `YYYY-MM-DD`.
 
 use aio_store::records::{
-    Asset, MaintenanceTask, Meter, Reading, ServiceLog, TariffVersion, Transaction, Utility,
+    Asset, FoodItem, FuelLog, MaintenanceTask, Meter, Reading, Recurring, ServiceLog,
+    TariffVersion, Transaction, Utility, Vehicle,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,6 +24,10 @@ pub enum ErrorCode {
     ReadingTooHigh,
     /// Các bậc giá không tăng dần hoặc thiếu bậc cuối.
     InvalidTiers,
+    /// Số km không khớp với thứ tự ngày của các lần đổ khác.
+    OdometerOrder,
+    /// Văn bản không đúng định dạng cần giải mã.
+    InvalidFormat,
     InUse,
     NotFound,
     WeakPassword,
@@ -208,6 +213,8 @@ pub struct CategoryTotal {
     pub category_id: String,
     pub is_income: bool,
     pub amount: i64,
+    /// Hạn mức tháng, nếu người dùng có đặt.
+    pub budget: Option<i64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -227,6 +234,8 @@ pub struct CategoryView {
     pub name: String,
     pub is_income: bool,
     pub is_builtin: bool,
+    /// Hạn mức tháng.
+    pub budget: Option<i64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -234,6 +243,10 @@ pub enum ReminderKind {
     MeterReading,
     Maintenance,
     WarrantyEnding,
+    RecurringPayment,
+    VehicleInspection,
+    VehicleInsurance,
+    FoodExpiring,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -255,4 +268,112 @@ pub struct QrMatrix {
     pub size: u32,
     /// Theo từng hàng, `true` là ô đen.
     pub modules: Vec<bool>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RecurringView {
+    pub recurring: Recurring,
+    pub next_on: String,
+    pub days_left: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RecurringList {
+    /// Đến hạn sớm nhất trước.
+    pub items: Vec<RecurringView>,
+    /// Tổng các khoản chi quy về một tháng.
+    pub monthly_expense: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VehicleView {
+    pub vehicle: Vehicle,
+    pub name: String,
+    pub odometer: Option<i64>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FuelEntry {
+    pub log: FuelLog,
+    /// Tiêu thụ trên 100 km kể từ lần đổ đầy trước; chỉ có ở lần đổ đầy.
+    pub per_100km: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VehicleDetail {
+    pub view: VehicleView,
+    /// Mới nhất trước.
+    pub fuel: Vec<FuelEntry>,
+    pub average_per_100km: Option<String>,
+    pub cost_per_km: Option<String>,
+    pub total_fuel_cost: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FoodView {
+    pub item: FoodItem,
+    pub days_left: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FoodList {
+    /// Hết hạn sớm nhất trước.
+    pub items: Vec<FoodView>,
+    /// Trong 30 ngày gần đây.
+    pub eaten: u32,
+    pub wasted: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TripCost {
+    pub fuel: String,
+    pub total: String,
+    pub per_person: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DiscountResult {
+    pub price: String,
+    pub saved: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SplitResult {
+    pub total: String,
+    pub per_person: String,
+    /// Phần dư ra do làm tròn lên.
+    pub extra: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TextStats {
+    pub characters: u32,
+    pub without_spaces: u32,
+    pub words: u32,
+    pub lines: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TextOperation {
+    Uppercase,
+    Lowercase,
+    TitleCase,
+    RemoveAccents,
+    TidySpaces,
+    SortLines,
+    UniqueLines,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct JsonResult {
+    /// `None` nếu JSON sai; khi đó `line` và `column` chỉ vị trí lỗi.
+    pub output: Option<String>,
+    pub line: u32,
+    pub column: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PhotoFile {
+    pub id: String,
+    pub path: String,
 }

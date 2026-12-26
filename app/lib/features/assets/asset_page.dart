@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../bridge/api/store.dart' as store;
@@ -5,6 +7,7 @@ import '../../bridge/third_party/aio_app/model.dart';
 import '../../bridge/third_party/aio_store/records.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
+import '../../design/photo_field.dart';
 import '../../design/reminder_prompt.dart';
 import '../../l10n/app_localizations.dart';
 import 'asset_edit_page.dart';
@@ -44,6 +47,9 @@ class _AssetPageState extends State<AssetPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final asset = _detail.asset.asset;
+    final photos =
+        compute(() => store.listPhotos(ownerId: asset.id)).$1 ??
+        const <PhotoFile>[];
     final facts = {
       l10n.assetCategory: assetCategoryLabel(l10n, asset.category),
       l10n.assetLocation: asset.location,
@@ -76,6 +82,18 @@ class _AssetPageState extends State<AssetPage> {
             ResultBanner(text: warrantyText(l10n, _detail.asset)),
             for (final f in facts.entries)
               if (f.value.isNotEmpty) ValueRow(f.key, f.value),
+            if (photos.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final p in photos)
+                      PhotoThumbnail(image: FileImage(File(p.path))),
+                  ],
+                ),
+              ),
             SectionTitle(l10n.toolMaintenance),
             for (final t in _detail.tasks)
               TaskTile(

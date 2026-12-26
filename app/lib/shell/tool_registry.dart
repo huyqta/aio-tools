@@ -12,13 +12,21 @@ import '../features/calculators/growth_page.dart';
 import '../features/calculators/loan_page.dart';
 import '../features/calculators/price_page.dart';
 import '../features/calculators/shape_page.dart';
+import '../features/calculators/shopping_math_pages.dart';
 import '../features/calculators/time_zone_page.dart';
 import '../features/converter/converter_page.dart';
 import '../features/converter/labels.dart';
+import '../features/data/image_page.dart';
+import '../features/data/text_pages.dart';
 import '../features/expenses/expenses_page.dart';
+import '../features/expenses/recurring_page.dart';
+import '../features/food/food_page.dart';
+import '../features/food/recipe_page.dart';
+import '../features/food/shopping_page.dart';
 import '../features/meters/meters_page.dart';
 import '../features/qr/qr_create_page.dart';
 import '../features/qr/qr_scan_page.dart';
+import '../features/vehicles/vehicles_page.dart';
 import '../l10n/app_localizations.dart';
 
 /// Phần hiển thị của một công cụ trong danh mục của core.
@@ -131,6 +139,102 @@ ToolView? toolView(AppLocalizations l, String id) {
       l.kwQrCreate,
       (_) => const QrCreatePage(),
     ),
+    'vehicles' => ToolView(
+      Icons.directions_car_outlined,
+      l.toolVehicles,
+      l.kwVehicles,
+      (_) => const VehiclesPage(),
+    ),
+    'food' => ToolView(
+      Icons.kitchen_outlined,
+      l.toolFood,
+      l.kwFood,
+      (_) => const FoodPage(),
+    ),
+    'shopping' => ToolView(
+      Icons.shopping_cart_outlined,
+      l.toolShopping,
+      l.kwShopping,
+      (_) => const ShoppingPage(),
+    ),
+    'recurring' => ToolView(
+      Icons.autorenew,
+      l.toolRecurring,
+      l.kwRecurring,
+      (_) => const RecurringPage(),
+    ),
+    'discount' => ToolView(
+      Icons.percent,
+      l.toolDiscount,
+      l.kwDiscount,
+      (_) => const DiscountPage(),
+    ),
+    'split_bill' => ToolView(
+      Icons.groups_outlined,
+      l.toolSplitBill,
+      l.kwSplitBill,
+      (_) => const SplitBillPage(),
+    ),
+    'trip_cost' => ToolView(
+      Icons.route_outlined,
+      l.toolTripCost,
+      l.kwTripCost,
+      (_) => const TripCostPage(),
+    ),
+    'recipe' => ToolView(
+      Icons.restaurant_outlined,
+      l.toolRecipe,
+      l.kwRecipe,
+      (_) => const RecipePage(),
+    ),
+    'image' => ToolView(
+      Icons.photo_size_select_large_outlined,
+      l.toolImage,
+      l.kwImage,
+      (_) => const ImagePage(),
+    ),
+    'text' => ToolView(
+      Icons.text_fields,
+      l.toolText,
+      l.kwText,
+      (_) => const TextPage(),
+    ),
+    'password' => ToolView(
+      Icons.password,
+      l.toolPassword,
+      l.kwPassword,
+      (_) => const PasswordPage(),
+    ),
+    'json' => ToolView(
+      Icons.data_object,
+      l.toolJson,
+      l.kwJson,
+      (_) => const JsonPage(),
+    ),
+    'base64' => ToolView(
+      Icons.swap_horiz,
+      l.toolBase64,
+      l.kwBase64,
+      (_) => const Base64Page(),
+    ),
+    'hash' => ToolView(
+      Icons.fingerprint,
+      l.toolHash,
+      l.kwHash,
+      (_) => const HashPage(),
+    ),
+    'uuid' => ToolView(
+      Icons.tag,
+      l.toolUuid,
+      l.kwUuid,
+      (_) => const UuidPage(),
+    ),
+    'timestamp' => ToolView(
+      Icons.schedule,
+      l.toolTimestamp,
+      l.kwTimestamp,
+      (_) => const TimestampPage(),
+    ),
     _ => null,
   };
 }
@@ -166,6 +270,7 @@ String categoryTitle(AppLocalizations l, String id) => switch (id) {
   'calculate' => l.categoryCalculate,
   'convert' => l.categoryConvert,
   'scan' => l.categoryScan,
+  'data' => l.categoryData,
   _ => id,
 };
 

@@ -1,7 +1,6 @@
 {
   "@@locale": "vi",
   "appTitle": "AIO",
-  "converterTitle": "Đổi đơn vị",
   "inputLabel": "Giá trị",
   "fromLabel": "Từ",
   "toLabel": "Sang",
@@ -113,7 +112,6 @@
   "continueAction": "Tiếp tục",
   "deleteTitle": "Xóa mục này?",
   "deleteBody": "Không thể hoàn tác.",
-  "optional": "Không bắt buộc",
   "notSet": "Chưa chọn",
   "none": "Không có",
   "note": "Ghi chú",
@@ -308,7 +306,6 @@
   "readingScanNone": "Không đọc được số nào. Hãy chụp gần và rõ hơn, hoặc nhập tay.",
   "readingFromScan": "Đọc từ ảnh",
   "readingHistory": "Các lần ghi",
-  "periodLatest": "Kỳ gần nhất",
   "periodHistory": "Lượng dùng các kỳ",
   "periodDaily": "Trung bình mỗi ngày",
   "periodUnusual": "Cao hơn hẳn các kỳ trước",
@@ -369,7 +366,6 @@
   "taskEmpty": "Thêm việc lặp lại như vệ sinh máy lạnh hay thay lõi lọc nước. AIO sẽ nhắc khi đến hạn.",
   "taskRepeat": "Lặp lại",
   "taskOnce": "Một lần",
-  "taskEveryCustom": "Số tháng",
   "taskNext": "Lần tới",
   "taskAsset": "Tài sản",
   "taskFinished": "Đã xong",
@@ -384,7 +380,6 @@
   "expenseAdd": "Thêm khoản thu chi",
   "expenseEdit": "Khoản thu chi",
   "expenseEmpty": "Chưa có khoản nào trong tháng này.",
-  "expenseKind": "Loại",
   "expenseOut": "Chi",
   "expenseIn": "Thu",
   "expenseAmount": "Số tiền",
@@ -650,6 +645,264 @@
   "@dayOfMonth": {
     "placeholders": {
       "day": {
+        "type": "int"
+      }
+    }
+  },
+  "errOdometer": "Số km không khớp với các lần đổ trước hoặc sau",
+  "errInvalidFormat": "Nội dung không đúng định dạng",
+  "toolVehicles": "Xe cộ",
+  "toolFood": "Thực phẩm và hạn dùng",
+  "toolShopping": "Danh sách mua sắm",
+  "toolRecurring": "Khoản định kỳ",
+  "toolDiscount": "Tính giá sau giảm",
+  "toolSplitBill": "Chia hóa đơn",
+  "toolTripCost": "Chi phí chuyến đi",
+  "toolRecipe": "Chỉnh định lượng món ăn",
+  "toolImage": "Thu nhỏ và nén ảnh",
+  "toolText": "Xử lý văn bản",
+  "toolPassword": "Tạo mật khẩu",
+  "toolJson": "Định dạng JSON",
+  "toolBase64": "Base64",
+  "toolHash": "Mã băm SHA",
+  "toolUuid": "Tạo UUID",
+  "toolTimestamp": "Đổi Unix timestamp",
+  "categoryData": "Ảnh, văn bản và dữ liệu",
+  "kwVehicles": "ô tô xe máy xăng dầu đổ nhiên liệu tiêu hao lít trên 100km đăng kiểm bảo hiểm biển số",
+  "kwFood": "tủ lạnh tủ đông hết hạn đồ ăn sữa thịt bảo quản lãng phí",
+  "kwShopping": "đi chợ siêu thị cần mua ghi nhớ",
+  "kwRecurring": "thuê bao đăng ký netflix tiền nhà internet mỗi tháng trả góp hóa đơn nhắc",
+  "kwDiscount": "khuyến mãi sale phần trăm mã giảm giá voucher",
+  "kwSplitBill": "chia tiền ăn nhà hàng bạn bè mỗi người tip",
+  "kwTripCost": "đi xa xăng cầu đường phí quãng đường mỗi người",
+  "kwRecipe": "nấu ăn công thức khẩu phần số người nguyên liệu",
+  "kwImage": "resize giảm dung lượng jpg png webp heic đổi định dạng chụp hình",
+  "kwText": "đếm từ ký tự chữ hoa chữ thường bỏ dấu sắp xếp dòng",
+  "kwPassword": "ngẫu nhiên bảo mật mạnh password",
+  "kwJson": "format validate kiểm tra làm đẹp lập trình",
+  "kwBase64": "encode decode mã hóa giải mã lập trình",
+  "kwHash": "sha256 sha512 checksum kiểm tra lập trình",
+  "kwUuid": "guid mã định danh ngẫu nhiên lập trình",
+  "kwTimestamp": "epoch unix thời gian giây mili giây lập trình",
+  "photos": "Ảnh",
+  "photoAdd": "Chụp ảnh",
+  "photoPick": "Chọn ảnh có sẵn",
+  "photoRemove": "Bỏ ảnh này",
+  "photoView": "Xem ảnh",
+  "photoFailed": "Không lấy được ảnh",
+  "photoUnsaved": "Ảnh được lưu khi bấm Lưu",
+  "lockSetting": "Khóa ứng dụng",
+  "lockSettingHelp": "Hỏi vân tay, khuôn mặt hoặc mã mở máy khi mở AIO",
+  "lockUnavailable": "Hãy đặt khóa màn hình cho máy trước",
+  "lockReason": "Mở khóa AIO",
+  "lockTitle": "AIO đang khóa",
+  "lockOpen": "Mở khóa",
+  "budget": "Hạn mức mỗi tháng",
+  "budgetHelp": "Để trống nếu không muốn đặt hạn mức",
+  "recurringAdd": "Thêm khoản định kỳ",
+  "recurringEdit": "Khoản định kỳ",
+  "recurringEmpty": "Thêm tiền nhà, Internet, thuê bao… AIO nhắc khi đến kỳ và ghi vào sổ giúp bạn.",
+  "recurringNext": "Kỳ tới",
+  "recurringMonthly": "Khoản chi cố định mỗi tháng",
+  "recurringRecord": "Ghi vào sổ",
+  "recurringSkip": "Bỏ qua kỳ này",
+  "recurringRecorded": "Đã ghi vào sổ",
+  "remindRecurring": "Đến kỳ: {name}",
+  "@remindRecurring": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remindInspection": "Sắp hết đăng kiểm: {name}",
+  "@remindInspection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remindInsurance": "Sắp hết bảo hiểm xe: {name}",
+  "@remindInsurance": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remindFood": "Sắp hết hạn: {name}",
+  "@remindFood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleAdd": "Thêm xe",
+  "vehicleEdit": "Thông tin xe",
+  "vehicleEmpty": "Thêm xe để ghi các lần đổ xăng, xem mức tiêu hao và được nhắc hạn đăng kiểm, bảo hiểm.",
+  "vehiclePlate": "Biển số",
+  "vehicleEnergy": "Nhiên liệu",
+  "energyPetrol": "Xăng",
+  "energyDiesel": "Dầu",
+  "energyElectric": "Điện",
+  "vehicleInspection": "Hạn đăng kiểm",
+  "vehicleInsurance": "Hạn bảo hiểm",
+  "vehicleService": "Bảo trì, sửa chữa, ảnh",
+  "vehicleDeleteBody": "Lịch sử đổ xăng, bảo trì và sửa chữa của xe cũng bị xóa.",
+  "vehicleAverage": "Tiêu hao trung bình",
+  "vehicleCostPerKm": "Chi phí nhiên liệu mỗi km",
+  "vehicleTotalFuel": "Tổng tiền nhiên liệu",
+  "vehicleNeedTwoFull": "Cần hai lần đổ đầy bình để tính mức tiêu hao.",
+  "fuelAdd": "Ghi lần đổ",
+  "fuelEdit": "Lần đổ",
+  "fuelHistory": "Các lần đổ",
+  "fuelDate": "Ngày đổ",
+  "fuelOdometer": "Số km trên đồng hồ",
+  "fuelQuantity": "Lượng đổ",
+  "fuelCost": "Số tiền",
+  "fuelFull": "Đổ đầy bình",
+  "fuelFullHelp": "Mức tiêu hao tính từ lần đầy bình này đến lần đầy bình sau",
+  "foodAdd": "Thêm thực phẩm",
+  "foodEdit": "Thực phẩm",
+  "foodEmpty": "Thêm đồ trong tủ lạnh cùng hạn dùng. AIO nhắc trước 2 ngày.",
+  "foodPlace": "Nơi để",
+  "placeFridge": "Ngăn mát",
+  "placeFreezer": "Ngăn đông",
+  "placePantry": "Tủ bếp",
+  "foodQuantity": "Số lượng",
+  "foodExpires": "Hạn dùng",
+  "foodEaten": "Đã dùng hết",
+  "foodWasted": "Đã bỏ đi",
+  "foodUndo": "Hoàn tác",
+  "foodSafety": "Hạn dùng chỉ để nhắc. Thực phẩm có mùi hoặc màu lạ thì nên bỏ, kể cả khi còn hạn.",
+  "shoppingHint": "Cần mua gì?",
+  "shoppingEmpty": "Danh sách đang trống.",
+  "shoppingClear": "Xóa các món đã mua",
+  "tripDistance": "Quãng đường",
+  "tripConsumption": "Tiêu hao trên 100 km",
+  "tripFuelPrice": "Giá nhiên liệu",
+  "tripExtra": "Cầu đường, gửi xe",
+  "tripPeople": "Số người",
+  "tripPerPerson": "Mỗi người",
+  "tripFuel": "Nhiên liệu",
+  "tripTotal": "Tổng chi phí",
+  "discountPrice": "Giá gốc",
+  "discountPercent": "Giảm",
+  "discountExtra": "Giảm thêm trên giá đã giảm",
+  "discountResult": "Giá phải trả",
+  "discountSaved": "Tiết kiệm",
+  "splitTotal": "Tổng hóa đơn",
+  "splitTip": "Tiền tip",
+  "splitRound": "Làm tròn lên",
+  "splitNoRound": "Không làm tròn",
+  "splitExtra": "Dư ra",
+  "recipeServings": "Công thức cho",
+  "recipeWanted": "Cần nấu cho",
+  "recipeInput": "Nguyên liệu, mỗi dòng một thứ",
+  "recipeSample": "200 g thịt bò\n1/2 thìa muối\n2 quả trứng",
+  "recipeNote": "Chỉ nhân số ở đầu dòng. Thời gian và nhiệt độ nấu không tăng theo tỷ lệ.",
+  "peopleShort": "người",
+  "imageChoose": "Chọn ảnh",
+  "imageSize": "Cạnh dài nhất",
+  "imageOriginalSize": "Giữ nguyên",
+  "imageFormat": "Định dạng",
+  "imageQuality": "Chất lượng",
+  "imageBefore": "Trước",
+  "imageAfter": "Sau",
+  "imageSave": "Lưu ảnh",
+  "imageFailed": "Không đọc được ảnh này",
+  "imagePrivacy": "Vị trí chụp và thông tin máy ảnh được gỡ khỏi ảnh mới.",
+  "imagePng": "PNG không giảm chất lượng, nên file có thể lớn hơn ảnh gốc.",
+  "textInput": "Nội dung",
+  "textUpper": "CHỮ HOA",
+  "textLower": "chữ thường",
+  "textTitle": "Viết Hoa Đầu Từ",
+  "textNoAccents": "Bỏ dấu",
+  "textTidy": "Dọn khoảng trắng",
+  "textSort": "Xếp dòng A đến Z",
+  "textUnique": "Bỏ dòng trùng",
+  "jsonPretty": "Dễ đọc",
+  "jsonCompact": "Thu gọn",
+  "base64Encode": "Mã hóa",
+  "base64Decode": "Giải mã",
+  "base64Note": "Base64 không phải là bảo mật. Ai cũng giải mã được.",
+  "uuidRandom": "Ngẫu nhiên (v4)",
+  "uuidOrdered": "Theo thời gian (v7)",
+  "generateAgain": "Tạo mã khác",
+  "passwordAgain": "Tạo mật khẩu khác",
+  "passwordSymbols": "Có ký hiệu như ! @ #",
+  "passwordNote": "AIO không lưu mật khẩu này. Hãy cất vào trình quản lý mật khẩu.",
+  "timestampInput": "Timestamp hoặc thời điểm ISO",
+  "timestampLocal": "Giờ trên máy này",
+  "timestampSeconds": "Giây",
+  "timestampMillis": "Mili giây",
+  "budgetLeft": "Còn {left} trong hạn mức {budget}",
+  "@budgetLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Vượt {over} so với hạn mức {budget}",
+  "@budgetOver": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "foodStats": "30 ngày qua: dùng hết {eaten}, bỏ đi {wasted}",
+  "@foodStats": {
+    "placeholders": {
+      "eaten": {
+        "type": "int"
+      },
+      "wasted": {
+        "type": "int"
+      }
+    }
+  },
+  "textCounts": "{words} từ, {characters} ký tự ({noSpaces} không tính khoảng trắng), {lines} dòng",
+  "@textCounts": {
+    "placeholders": {
+      "words": {
+        "type": "int"
+      },
+      "characters": {
+        "type": "int"
+      },
+      "noSpaces": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "jsonError": "JSON sai ở dòng {line}, cột {column}",
+  "@jsonError": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordLength": "Độ dài: {length}",
+  "@passwordLength": {
+    "placeholders": {
+      "length": {
         "type": "int"
       }
     }

@@ -102,6 +102,97 @@ pub struct Transaction {
     pub note: String,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VehicleEnergy {
+    Petrol,
+    Diesel,
+    Electric,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FoodPlace {
+    Fridge,
+    Freezer,
+    Pantry,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FoodOutcome {
+    Eaten,
+    Wasted,
+}
+
+/// Ảnh gắn với một bản ghi khác. Nội dung nằm trong file riêng.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Attachment {
+    pub id: String,
+    pub owner_id: String,
+}
+
+/// Hạn mức chi mỗi tháng.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Budget {
+    pub id: String,
+    pub category_id: String,
+    pub amount: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Recurring {
+    pub id: String,
+    pub is_income: bool,
+    pub amount: i64,
+    pub category_id: String,
+    pub note: String,
+    /// Ngày của kỳ đầu tiên.
+    pub start_on: String,
+    pub every_months: u32,
+    /// Số kỳ đã ghi vào sổ hoặc bỏ qua.
+    pub handled: u32,
+}
+
+/// Phần riêng của xe; tên và phần còn lại nằm ở tài sản `asset_id`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Vehicle {
+    pub id: String,
+    pub asset_id: String,
+    pub plate: String,
+    pub energy: VehicleEnergy,
+    pub inspection_until: Option<String>,
+    pub insurance_until: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FuelLog {
+    pub id: String,
+    pub vehicle_id: String,
+    pub filled_on: String,
+    pub odometer: i64,
+    /// Lít hoặc kWh.
+    pub quantity: String,
+    pub cost: i64,
+    pub is_full: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FoodItem {
+    pub id: String,
+    pub name: String,
+    pub place: FoodPlace,
+    pub quantity: String,
+    pub expires_on: String,
+    pub outcome: Option<FoodOutcome>,
+    pub finished_on: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ShoppingItem {
+    pub id: String,
+    pub name: String,
+    pub quantity: String,
+    pub is_done: bool,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TariffTier {
     pub up_to: Option<String>,

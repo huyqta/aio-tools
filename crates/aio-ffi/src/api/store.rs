@@ -6,7 +6,7 @@ use std::{
     sync::{Mutex, PoisonError},
 };
 
-use aio_app::{expenses, home, meters, model::*, reminders, tariffs};
+use aio_app::{expenses, food, home, meters, model::*, reminders, tariffs, vehicles};
 use aio_store::{Store, records::*};
 use flutter_rust_bridge::frb;
 
@@ -232,4 +232,133 @@ pub fn plan_reminders(today: String) -> Result<Vec<Reminder>, AppError> {
 #[frb(sync)]
 pub fn upcoming_reminders(today: String) -> Result<Vec<Reminder>, AppError> {
     with(|s| reminders::upcoming(s, &today))
+}
+
+/// Thêm ảnh JPEG (đã thu nhỏ) cho một bản ghi.
+#[frb(sync)]
+pub fn add_photo(owner_id: String, jpeg: Vec<u8>) -> Result<String, AppError> {
+    with(|s| Ok(s.add_photo(&owner_id, &jpeg)?))
+}
+
+/// ID và đường dẫn file của các ảnh thuộc một bản ghi.
+#[frb(sync)]
+pub fn list_photos(owner_id: String) -> Result<Vec<PhotoFile>, AppError> {
+    with(|s| {
+        s.photos_of(&owner_id)?
+            .into_iter()
+            .map(|a| {
+                Ok(PhotoFile {
+                    path: s.photo_path(&a.id)?.to_string_lossy().into_owned(),
+                    id: a.id,
+                })
+            })
+            .collect()
+    })
+}
+
+#[frb(sync)]
+pub fn delete_photo(id: String) -> Result<(), AppError> {
+    with(|s| {
+        s.delete::<Attachment>(&id)?;
+        Ok(s.sweep_photos()?)
+    })
+}
+
+#[frb(sync)]
+pub fn set_budget(category_id: String, amount: Option<i64>) -> Result<(), AppError> {
+    with(|s| expenses::set_budget(s, &category_id, amount))
+}
+
+#[frb(sync)]
+pub fn list_recurring(today: String) -> Result<RecurringList, AppError> {
+    with(|s| expenses::list_recurring(s, &today))
+}
+
+#[frb(sync)]
+pub fn save_recurring(recurring: Recurring, next_on: String) -> Result<String, AppError> {
+    with(|s| expenses::save_recurring(s, &recurring, &next_on))
+}
+
+#[frb(sync)]
+pub fn settle_recurring(id: String, record: bool) -> Result<(), AppError> {
+    with(|s| expenses::settle_recurring(s, &id, record))
+}
+
+#[frb(sync)]
+pub fn delete_recurring(id: String) -> Result<(), AppError> {
+    with(|s| expenses::delete_recurring(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_vehicles() -> Result<Vec<VehicleView>, AppError> {
+    with(vehicles::list)
+}
+
+#[frb(sync)]
+pub fn vehicle_detail(id: String) -> Result<VehicleDetail, AppError> {
+    with(|s| vehicles::detail(s, &id))
+}
+
+#[frb(sync)]
+pub fn save_vehicle(vehicle: Vehicle, name: String) -> Result<String, AppError> {
+    with(|s| vehicles::save(s, &vehicle, &name))
+}
+
+#[frb(sync)]
+pub fn delete_vehicle(id: String) -> Result<(), AppError> {
+    with(|s| vehicles::delete(s, &id))
+}
+
+#[frb(sync)]
+pub fn save_fuel(log: FuelLog, add_expense: bool, today: String) -> Result<String, AppError> {
+    with(|s| vehicles::save_fuel(s, &log, add_expense, &today))
+}
+
+#[frb(sync)]
+pub fn delete_fuel(id: String) -> Result<(), AppError> {
+    with(|s| vehicles::delete_fuel(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_food(today: String) -> Result<FoodList, AppError> {
+    with(|s| food::list(s, &today))
+}
+
+#[frb(sync)]
+pub fn save_food(item: FoodItem) -> Result<String, AppError> {
+    with(|s| food::save(s, &item))
+}
+
+#[frb(sync)]
+pub fn finish_food(
+    id: String,
+    outcome: Option<FoodOutcome>,
+    today: String,
+) -> Result<(), AppError> {
+    with(|s| food::finish(s, &id, outcome, &today))
+}
+
+#[frb(sync)]
+pub fn delete_food(id: String) -> Result<(), AppError> {
+    with(|s| food::delete(s, &id))
+}
+
+#[frb(sync)]
+pub fn list_shopping() -> Result<Vec<ShoppingItem>, AppError> {
+    with(food::shopping)
+}
+
+#[frb(sync)]
+pub fn save_shopping(item: ShoppingItem) -> Result<String, AppError> {
+    with(|s| food::save_shopping(s, &item))
+}
+
+#[frb(sync)]
+pub fn delete_shopping(id: String) -> Result<(), AppError> {
+    with(|s| food::delete_shopping(s, &id))
+}
+
+#[frb(sync)]
+pub fn clear_bought() -> Result<(), AppError> {
+    with(food::clear_bought)
 }

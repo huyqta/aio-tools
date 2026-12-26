@@ -1,5 +1,6 @@
 //! Lưu trữ cục bộ của AIO. Đây là nơi duy nhất mở file SQLite.
 
+mod attachments;
 pub mod backup;
 mod entity;
 pub mod records;
@@ -14,7 +15,10 @@ use entity::TariffVersionRow;
 use records::TariffVersion;
 
 /// Migration chỉ thêm vào cuối, không sửa mục đã phát hành.
-const MIGRATIONS: &[&str] = &[include_str!("../migrations/0001_init.sql")];
+const MIGRATIONS: &[&str] = &[
+    include_str!("../migrations/0001_init.sql"),
+    include_str!("../migrations/0002_photos_budgets_vehicles_food.sql"),
+];
 
 #[derive(Debug)]
 pub enum StoreError {
@@ -85,10 +89,12 @@ impl Store {
             tx.pragma_update(None, "user_version", index as i64 + 1)?;
             tx.commit()?;
         }
-        Ok(Self {
+        let store = Self {
             db,
             path: path.to_owned(),
-        })
+        };
+        store.sweep_photos()?;
+        Ok(store)
     }
 
     /// Thêm mới nếu `id` rỗng, ngược lại cập nhật. Trả về ID.
@@ -244,6 +250,7 @@ impl Store {
             }
             Ok::<_, StoreError>(())
         })?;
+        self.sweep_photos()?;
         // Dọn cả phần còn sót trong file, và các bản sao cũ.
         self.db
             .execute_batch("VACUUM; PRAGMA wal_checkpoint(TRUNCATE)")?;

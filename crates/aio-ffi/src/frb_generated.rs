@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 860454752;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -767048639;
 
 // Section: executor
 
@@ -47,6 +47,37 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
+fn wire__crate__api__store__add_photo_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "add_photo",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_owner_id = <String>::sse_decode(&mut deserializer);
+            let api_jpeg = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::add_photo(api_owner_id, api_jpeg)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__tools__appliance_energy_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -115,6 +146,66 @@ fn wire__crate__api__store__asset_detail_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::asset_detail(api_id, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__base64_decode_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "base64_decode",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::base64_decode(api_text)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__base64_encode_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "base64_encode",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::tools::base64_encode(api_text))?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -193,6 +284,35 @@ fn wire__crate__api__tools__calculate_loan_impl(
                     api_months,
                     api_equal_principal,
                 )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__clear_bought_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "clear_bought",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::clear_bought()?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -419,6 +539,66 @@ fn wire__crate__api__store__delete_category_impl(
         },
     )
 }
+fn wire__crate__api__store__delete_food_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_food",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_food(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__delete_fuel_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_fuel",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_fuel(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__delete_meter_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -444,6 +624,36 @@ fn wire__crate__api__store__delete_meter_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::delete_meter(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__delete_photo_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_photo",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_photo(api_id)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -479,6 +689,36 @@ fn wire__crate__api__store__delete_reading_impl(
         },
     )
 }
+fn wire__crate__api__store__delete_recurring_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_recurring",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_recurring(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__delete_service_log_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -504,6 +744,36 @@ fn wire__crate__api__store__delete_service_log_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::delete_service_log(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__delete_shopping_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_shopping",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_shopping(api_id)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -594,6 +864,69 @@ fn wire__crate__api__store__delete_transaction_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::delete_transaction(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__delete_vehicle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_vehicle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::delete_vehicle(api_id)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__discount_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "discount",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_price = <String>::sse_decode(&mut deserializer);
+            let api_percent = <String>::sse_decode(&mut deserializer);
+            let api_extra_percent = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok =
+                    crate::api::tools::discount(api_price, api_percent, api_extra_percent)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -793,6 +1126,101 @@ fn wire__crate__api__store__favorite_tools_impl(
         },
     )
 }
+fn wire__crate__api__store__finish_food_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "finish_food",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            let api_outcome =
+                <Option<aio_store::records::FoodOutcome>>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::finish_food(api_id, api_outcome, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__format_json_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "format_json",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            let api_compact = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::tools::format_json(api_text, api_compact))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__generate_password_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "generate_password",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_length = <u32>::sse_decode(&mut deserializer);
+            let api_symbols = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::generate_password(api_length, api_symbols)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__get_setting_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -818,6 +1246,37 @@ fn wire__crate__api__store__get_setting_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::get_setting(api_key)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__hash_text_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "hash_text",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            let api_sha512 = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::tools::hash_text(api_text, api_sha512))?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -916,6 +1375,36 @@ fn wire__crate__api__store__list_categories_impl(
         },
     )
 }
+fn wire__crate__api__store__list_food_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_food",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::list_food(api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__list_meters_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -941,6 +1430,36 @@ fn wire__crate__api__store__list_meters_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::list_meters(api_utility)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__list_photos_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_photos",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_owner_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::list_photos(api_owner_id)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -975,6 +1494,36 @@ fn wire__crate__api__unit_converter__list_quantities_impl(
         },
     )
 }
+fn wire__crate__api__store__list_recurring_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_recurring",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::list_recurring(api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__tools__list_shapes_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -999,6 +1548,35 @@ fn wire__crate__api__tools__list_shapes_impl(
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::tools::list_shapes())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__list_shopping_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_shopping",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::list_shopping()?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1087,6 +1665,35 @@ fn wire__crate__api__tools__list_tools_impl(
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::tools::list_tools())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__list_vehicles_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_vehicles",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::list_vehicles()?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1250,6 +1857,36 @@ fn wire__crate__api__store__month_summary_impl(
         },
     )
 }
+fn wire__crate__api__tools__new_uuid_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "new_uuid",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_time_ordered = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::tools::new_uuid(api_time_ordered))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__open_store_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1275,6 +1912,36 @@ fn wire__crate__api__store__open_store_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::open_store(api_path)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__parse_timestamp_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "parse_timestamp",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::parse_timestamp(api_text)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1429,6 +2096,68 @@ fn wire__crate__api__store__save_category_impl(
         },
     )
 }
+fn wire__crate__api__store__save_food_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "save_food",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_item = <aio_store::records::FoodItem>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::save_food(api_item)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__save_fuel_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "save_fuel",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_log = <aio_store::records::FuelLog>::sse_decode(&mut deserializer);
+            let api_add_expense = <bool>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::save_fuel(api_log, api_add_expense, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__save_meter_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1485,6 +2214,67 @@ fn wire__crate__api__store__save_reading_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::save_reading(api_reading, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__save_recurring_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "save_recurring",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_recurring = <aio_store::records::Recurring>::sse_decode(&mut deserializer);
+            let api_next_on = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::save_recurring(api_recurring, api_next_on)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__save_shopping_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "save_shopping",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_item = <aio_store::records::ShoppingItem>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::save_shopping(api_item)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1582,6 +2372,75 @@ fn wire__crate__api__store__save_transaction_impl(
         },
     )
 }
+fn wire__crate__api__store__save_vehicle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "save_vehicle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_vehicle = <aio_store::records::Vehicle>::sse_decode(&mut deserializer);
+            let api_name = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::save_vehicle(api_vehicle, api_name)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__scale_recipe_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "scale_recipe",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            let api_servings = <String>::sse_decode(&mut deserializer);
+            let api_wanted = <String>::sse_decode(&mut deserializer);
+            let api_decimal_comma = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::scale_recipe(
+                    api_text,
+                    api_servings,
+                    api_wanted,
+                    api_decimal_comma,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__tools__search_tools_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1609,6 +2468,37 @@ fn wire__crate__api__tools__search_tools_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Ok::<_, ()>(crate::api::tools::search_tools(api_query, api_entries))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__set_budget_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "set_budget",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_category_id = <String>::sse_decode(&mut deserializer);
+            let api_amount = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::set_budget(api_category_id, api_amount)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1676,6 +2566,105 @@ fn wire__crate__api__store__set_setting_impl(
         },
     )
 }
+fn wire__crate__api__store__settle_recurring_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "settle_recurring",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            let api_record = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::settle_recurring(api_id, api_record)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__split_bill_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "split_bill",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_total = <String>::sse_decode(&mut deserializer);
+            let api_tip_percent = <String>::sse_decode(&mut deserializer);
+            let api_people = <String>::sse_decode(&mut deserializer);
+            let api_round_to = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::split_bill(
+                    api_total,
+                    api_tip_percent,
+                    api_people,
+                    api_round_to,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__text_stats_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "text_stats",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::tools::text_stats(api_text))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__touch_tool_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1706,6 +2695,78 @@ fn wire__crate__api__store__touch_tool_impl(
         },
     )
 }
+fn wire__crate__api__tools__transform_text_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "transform_text",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            let api_operation = <aio_app::model::TextOperation>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::tools::transform_text(api_text, api_operation))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__tools__trip_cost_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "trip_cost",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_distance = <String>::sse_decode(&mut deserializer);
+            let api_per100km = <String>::sse_decode(&mut deserializer);
+            let api_fuel_price = <String>::sse_decode(&mut deserializer);
+            let api_extra = <String>::sse_decode(&mut deserializer);
+            let api_people = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::tools::trip_cost(
+                    api_distance,
+                    api_per100km,
+                    api_fuel_price,
+                    api_extra,
+                    api_people,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__store__upcoming_reminders_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1731,6 +2792,36 @@ fn wire__crate__api__store__upcoming_reminders_impl(
             deserializer.end();
             transform_result_sse::<_, aio_app::model::AppError>((move || {
                 let output_ok = crate::api::store::upcoming_reminders(api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__store__vehicle_detail_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "vehicle_detail",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, aio_app::model::AppError>((move || {
+                let output_ok = crate::api::store::vehicle_detail(api_id)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -1805,6 +2896,7 @@ const _: fn() = || {
         let _: String = CategoryTotal.category_id;
         let _: bool = CategoryTotal.is_income;
         let _: i64 = CategoryTotal.amount;
+        let _: Option<i64> = CategoryTotal.budget;
     }
     {
         let CategoryView = None::<aio_app::model::CategoryView>.unwrap();
@@ -1812,6 +2904,7 @@ const _: fn() = || {
         let _: String = CategoryView.name;
         let _: bool = CategoryView.is_income;
         let _: bool = CategoryView.is_builtin;
+        let _: Option<i64> = CategoryView.budget;
     }
     {
         let DateDifference = None::<aio_app::model::DateDifference>.unwrap();
@@ -1822,11 +2915,58 @@ const _: fn() = || {
         let _: i64 = DateDifference.weekdays;
     }
     {
+        let DiscountResult = None::<aio_app::model::DiscountResult>.unwrap();
+        let _: String = DiscountResult.price;
+        let _: String = DiscountResult.saved;
+    }
+    {
+        let FoodItem = None::<aio_store::records::FoodItem>.unwrap();
+        let _: String = FoodItem.id;
+        let _: String = FoodItem.name;
+        let _: aio_store::records::FoodPlace = FoodItem.place;
+        let _: String = FoodItem.quantity;
+        let _: String = FoodItem.expires_on;
+        let _: Option<aio_store::records::FoodOutcome> = FoodItem.outcome;
+        let _: Option<String> = FoodItem.finished_on;
+    }
+    {
+        let FoodList = None::<aio_app::model::FoodList>.unwrap();
+        let _: Vec<aio_app::model::FoodView> = FoodList.items;
+        let _: u32 = FoodList.eaten;
+        let _: u32 = FoodList.wasted;
+    }
+    {
+        let FoodView = None::<aio_app::model::FoodView>.unwrap();
+        let _: aio_store::records::FoodItem = FoodView.item;
+        let _: i64 = FoodView.days_left;
+    }
+    {
+        let FuelEntry = None::<aio_app::model::FuelEntry>.unwrap();
+        let _: aio_store::records::FuelLog = FuelEntry.log;
+        let _: Option<String> = FuelEntry.per_100km;
+    }
+    {
+        let FuelLog = None::<aio_store::records::FuelLog>.unwrap();
+        let _: String = FuelLog.id;
+        let _: String = FuelLog.vehicle_id;
+        let _: String = FuelLog.filled_on;
+        let _: i64 = FuelLog.odometer;
+        let _: String = FuelLog.quantity;
+        let _: i64 = FuelLog.cost;
+        let _: bool = FuelLog.is_full;
+    }
+    {
         let GrowthRow = None::<aio_app::model::GrowthRow>.unwrap();
         let _: u32 = GrowthRow.year;
         let _: String = GrowthRow.contributed;
         let _: String = GrowthRow.interest;
         let _: String = GrowthRow.balance;
+    }
+    {
+        let JsonResult = None::<aio_app::model::JsonResult>.unwrap();
+        let _: Option<String> = JsonResult.output;
+        let _: u32 = JsonResult.line;
+        let _: u32 = JsonResult.column;
     }
     {
         let LoanResult = None::<aio_app::model::LoanResult>.unwrap();
@@ -1893,6 +3033,11 @@ const _: fn() = || {
         let _: Vec<aio_store::records::Transaction> = MonthSummary.transactions;
     }
     {
+        let PhotoFile = None::<aio_app::model::PhotoFile>.unwrap();
+        let _: String = PhotoFile.id;
+        let _: String = PhotoFile.path;
+    }
+    {
         let PriceItem = None::<aio_app::model::PriceItem>.unwrap();
         let _: String = PriceItem.price;
         let _: String = PriceItem.quantity;
@@ -1919,6 +3064,28 @@ const _: fn() = || {
         let _: bool = Reading.is_start;
         let _: aio_store::records::ReadingSource = Reading.source;
         let _: String = Reading.note;
+    }
+    {
+        let Recurring = None::<aio_store::records::Recurring>.unwrap();
+        let _: String = Recurring.id;
+        let _: bool = Recurring.is_income;
+        let _: i64 = Recurring.amount;
+        let _: String = Recurring.category_id;
+        let _: String = Recurring.note;
+        let _: String = Recurring.start_on;
+        let _: u32 = Recurring.every_months;
+        let _: u32 = Recurring.handled;
+    }
+    {
+        let RecurringList = None::<aio_app::model::RecurringList>.unwrap();
+        let _: Vec<aio_app::model::RecurringView> = RecurringList.items;
+        let _: i64 = RecurringList.monthly_expense;
+    }
+    {
+        let RecurringView = None::<aio_app::model::RecurringView>.unwrap();
+        let _: aio_store::records::Recurring = RecurringView.recurring;
+        let _: String = RecurringView.next_on;
+        let _: i64 = RecurringView.days_left;
     }
     {
         let Reminder = None::<aio_app::model::Reminder>.unwrap();
@@ -1953,6 +3120,19 @@ const _: fn() = || {
         let _: Vec<String> = ShapeInfo.dimensions;
     }
     {
+        let ShoppingItem = None::<aio_store::records::ShoppingItem>.unwrap();
+        let _: String = ShoppingItem.id;
+        let _: String = ShoppingItem.name;
+        let _: String = ShoppingItem.quantity;
+        let _: bool = ShoppingItem.is_done;
+    }
+    {
+        let SplitResult = None::<aio_app::model::SplitResult>.unwrap();
+        let _: String = SplitResult.total;
+        let _: String = SplitResult.per_person;
+        let _: String = SplitResult.extra;
+    }
+    {
         let Tariff = None::<aio_store::records::Tariff>.unwrap();
         let _: String = Tariff.id;
         let _: String = Tariff.name;
@@ -1980,6 +3160,13 @@ const _: fn() = || {
         let _: Vec<aio_store::records::TariffVersion> = TariffView.versions;
     }
     {
+        let TextStats = None::<aio_app::model::TextStats>.unwrap();
+        let _: u32 = TextStats.characters;
+        let _: u32 = TextStats.without_spaces;
+        let _: u32 = TextStats.words;
+        let _: u32 = TextStats.lines;
+    }
+    {
         let ToolInfo = None::<aio_app::model::ToolInfo>.unwrap();
         let _: String = ToolInfo.id;
         let _: String = ToolInfo.category;
@@ -1992,6 +3179,35 @@ const _: fn() = || {
         let _: String = Transaction.category_id;
         let _: String = Transaction.happened_on;
         let _: String = Transaction.note;
+    }
+    {
+        let TripCost = None::<aio_app::model::TripCost>.unwrap();
+        let _: String = TripCost.fuel;
+        let _: String = TripCost.total;
+        let _: String = TripCost.per_person;
+    }
+    {
+        let Vehicle = None::<aio_store::records::Vehicle>.unwrap();
+        let _: String = Vehicle.id;
+        let _: String = Vehicle.asset_id;
+        let _: String = Vehicle.plate;
+        let _: aio_store::records::VehicleEnergy = Vehicle.energy;
+        let _: Option<String> = Vehicle.inspection_until;
+        let _: Option<String> = Vehicle.insurance_until;
+    }
+    {
+        let VehicleDetail = None::<aio_app::model::VehicleDetail>.unwrap();
+        let _: aio_app::model::VehicleView = VehicleDetail.view;
+        let _: Vec<aio_app::model::FuelEntry> = VehicleDetail.fuel;
+        let _: Option<String> = VehicleDetail.average_per_100km;
+        let _: Option<String> = VehicleDetail.cost_per_km;
+        let _: i64 = VehicleDetail.total_fuel_cost;
+    }
+    {
+        let VehicleView = None::<aio_app::model::VehicleView>.unwrap();
+        let _: aio_store::records::Vehicle = VehicleView.vehicle;
+        let _: String = VehicleView.name;
+        let _: Option<i64> = VehicleView.odometer;
     }
     {
         let ZoneResult = None::<aio_app::model::ZoneResult>.unwrap();
@@ -2157,10 +3373,12 @@ impl SseDecode for aio_app::model::CategoryTotal {
         let mut var_categoryId = <String>::sse_decode(deserializer);
         let mut var_isIncome = <bool>::sse_decode(deserializer);
         let mut var_amount = <i64>::sse_decode(deserializer);
+        let mut var_budget = <Option<i64>>::sse_decode(deserializer);
         return aio_app::model::CategoryTotal {
             category_id: var_categoryId,
             is_income: var_isIncome,
             amount: var_amount,
+            budget: var_budget,
         };
     }
 }
@@ -2172,11 +3390,13 @@ impl SseDecode for aio_app::model::CategoryView {
         let mut var_name = <String>::sse_decode(deserializer);
         let mut var_isIncome = <bool>::sse_decode(deserializer);
         let mut var_isBuiltin = <bool>::sse_decode(deserializer);
+        let mut var_budget = <Option<i64>>::sse_decode(deserializer);
         return aio_app::model::CategoryView {
             id: var_id,
             name: var_name,
             is_income: var_isIncome,
             is_builtin: var_isBuiltin,
+            budget: var_budget,
         };
     }
 }
@@ -2230,6 +3450,18 @@ impl SseDecode for aio_app::model::DateDifference {
     }
 }
 
+impl SseDecode for aio_app::model::DiscountResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_price = <String>::sse_decode(deserializer);
+        let mut var_saved = <String>::sse_decode(deserializer);
+        return aio_app::model::DiscountResult {
+            price: var_price,
+            saved: var_saved,
+        };
+    }
+}
+
 impl SseDecode for aio_app::model::ErrorCode {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2248,14 +3480,123 @@ impl SseDecode for aio_app::model::ErrorCode {
             10 => aio_app::model::ErrorCode::ReadingTooLow,
             11 => aio_app::model::ErrorCode::ReadingTooHigh,
             12 => aio_app::model::ErrorCode::InvalidTiers,
-            13 => aio_app::model::ErrorCode::InUse,
-            14 => aio_app::model::ErrorCode::NotFound,
-            15 => aio_app::model::ErrorCode::WeakPassword,
-            16 => aio_app::model::ErrorCode::WrongPassword,
-            17 => aio_app::model::ErrorCode::BadBackup,
-            18 => aio_app::model::ErrorCode::NewerData,
-            19 => aio_app::model::ErrorCode::Storage,
+            13 => aio_app::model::ErrorCode::OdometerOrder,
+            14 => aio_app::model::ErrorCode::InvalidFormat,
+            15 => aio_app::model::ErrorCode::InUse,
+            16 => aio_app::model::ErrorCode::NotFound,
+            17 => aio_app::model::ErrorCode::WeakPassword,
+            18 => aio_app::model::ErrorCode::WrongPassword,
+            19 => aio_app::model::ErrorCode::BadBackup,
+            20 => aio_app::model::ErrorCode::NewerData,
+            21 => aio_app::model::ErrorCode::Storage,
             _ => unreachable!("Invalid variant for ErrorCode: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::FoodItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_place = <aio_store::records::FoodPlace>::sse_decode(deserializer);
+        let mut var_quantity = <String>::sse_decode(deserializer);
+        let mut var_expiresOn = <String>::sse_decode(deserializer);
+        let mut var_outcome = <Option<aio_store::records::FoodOutcome>>::sse_decode(deserializer);
+        let mut var_finishedOn = <Option<String>>::sse_decode(deserializer);
+        return aio_store::records::FoodItem {
+            id: var_id,
+            name: var_name,
+            place: var_place,
+            quantity: var_quantity,
+            expires_on: var_expiresOn,
+            outcome: var_outcome,
+            finished_on: var_finishedOn,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::FoodList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_items = <Vec<aio_app::model::FoodView>>::sse_decode(deserializer);
+        let mut var_eaten = <u32>::sse_decode(deserializer);
+        let mut var_wasted = <u32>::sse_decode(deserializer);
+        return aio_app::model::FoodList {
+            items: var_items,
+            eaten: var_eaten,
+            wasted: var_wasted,
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::FoodOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => aio_store::records::FoodOutcome::Eaten,
+            1 => aio_store::records::FoodOutcome::Wasted,
+            _ => unreachable!("Invalid variant for FoodOutcome: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::FoodPlace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => aio_store::records::FoodPlace::Fridge,
+            1 => aio_store::records::FoodPlace::Freezer,
+            2 => aio_store::records::FoodPlace::Pantry,
+            _ => unreachable!("Invalid variant for FoodPlace: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::FoodView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_item = <aio_store::records::FoodItem>::sse_decode(deserializer);
+        let mut var_daysLeft = <i64>::sse_decode(deserializer);
+        return aio_app::model::FoodView {
+            item: var_item,
+            days_left: var_daysLeft,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::FuelEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_log = <aio_store::records::FuelLog>::sse_decode(deserializer);
+        let mut var_per100Km = <Option<String>>::sse_decode(deserializer);
+        return aio_app::model::FuelEntry {
+            log: var_log,
+            per_100km: var_per100Km,
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::FuelLog {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_vehicleId = <String>::sse_decode(deserializer);
+        let mut var_filledOn = <String>::sse_decode(deserializer);
+        let mut var_odometer = <i64>::sse_decode(deserializer);
+        let mut var_quantity = <String>::sse_decode(deserializer);
+        let mut var_cost = <i64>::sse_decode(deserializer);
+        let mut var_isFull = <bool>::sse_decode(deserializer);
+        return aio_store::records::FuelLog {
+            id: var_id,
+            vehicle_id: var_vehicleId,
+            filled_on: var_filledOn,
+            odometer: var_odometer,
+            quantity: var_quantity,
+            cost: var_cost,
+            is_full: var_isFull,
         };
     }
 }
@@ -2287,6 +3628,20 @@ impl SseDecode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_i64::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for aio_app::model::JsonResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_output = <Option<String>>::sse_decode(deserializer);
+        let mut var_line = <u32>::sse_decode(deserializer);
+        let mut var_column = <u32>::sse_decode(deserializer);
+        return aio_app::model::JsonResult {
+            output: var_output,
+            line: var_line,
+            column: var_column,
+        };
     }
 }
 
@@ -2376,6 +3731,30 @@ impl SseDecode for Vec<crate::api::unit_converter::Conversion> {
     }
 }
 
+impl SseDecode for Vec<aio_app::model::FoodView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_app::model::FoodView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<aio_app::model::FuelEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_app::model::FuelEntry>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<aio_app::model::GrowthRow> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2450,6 +3829,18 @@ impl SseDecode for Vec<aio_app::model::MeterPeriod> {
     }
 }
 
+impl SseDecode for Vec<aio_app::model::PhotoFile> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_app::model::PhotoFile>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<aio_app::model::PriceItem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2512,6 +3903,18 @@ impl SseDecode for Vec<aio_store::records::Reading> {
     }
 }
 
+impl SseDecode for Vec<aio_app::model::RecurringView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_app::model::RecurringView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<aio_app::model::Reminder> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2555,6 +3958,18 @@ impl SseDecode for Vec<aio_app::model::ShapeInfo> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<aio_app::model::ShapeInfo>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<aio_store::records::ShoppingItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_store::records::ShoppingItem>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2631,6 +4046,18 @@ impl SseDecode for Vec<crate::api::unit_converter::UnitInfo> {
             ans_.push(<crate::api::unit_converter::UnitInfo>::sse_decode(
                 deserializer,
             ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<aio_app::model::VehicleView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<aio_app::model::VehicleView>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2813,6 +4240,17 @@ impl SseDecode for Option<aio_app::model::BillView> {
     }
 }
 
+impl SseDecode for Option<aio_store::records::FoodOutcome> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<aio_store::records::FoodOutcome>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<u32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2821,6 +4259,18 @@ impl SseDecode for Option<u32> {
         } else {
             return None;
         }
+    }
+}
+
+impl SseDecode for aio_app::model::PhotoFile {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_path = <String>::sse_decode(deserializer);
+        return aio_app::model::PhotoFile {
+            id: var_id,
+            path: var_path,
+        };
     }
 }
 
@@ -2914,6 +4364,56 @@ impl SseDecode for aio_store::records::ReadingSource {
     }
 }
 
+impl SseDecode for aio_store::records::Recurring {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_isIncome = <bool>::sse_decode(deserializer);
+        let mut var_amount = <i64>::sse_decode(deserializer);
+        let mut var_categoryId = <String>::sse_decode(deserializer);
+        let mut var_note = <String>::sse_decode(deserializer);
+        let mut var_startOn = <String>::sse_decode(deserializer);
+        let mut var_everyMonths = <u32>::sse_decode(deserializer);
+        let mut var_handled = <u32>::sse_decode(deserializer);
+        return aio_store::records::Recurring {
+            id: var_id,
+            is_income: var_isIncome,
+            amount: var_amount,
+            category_id: var_categoryId,
+            note: var_note,
+            start_on: var_startOn,
+            every_months: var_everyMonths,
+            handled: var_handled,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::RecurringList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_items = <Vec<aio_app::model::RecurringView>>::sse_decode(deserializer);
+        let mut var_monthlyExpense = <i64>::sse_decode(deserializer);
+        return aio_app::model::RecurringList {
+            items: var_items,
+            monthly_expense: var_monthlyExpense,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::RecurringView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_recurring = <aio_store::records::Recurring>::sse_decode(deserializer);
+        let mut var_nextOn = <String>::sse_decode(deserializer);
+        let mut var_daysLeft = <i64>::sse_decode(deserializer);
+        return aio_app::model::RecurringView {
+            recurring: var_recurring,
+            next_on: var_nextOn,
+            days_left: var_daysLeft,
+        };
+    }
+}
+
 impl SseDecode for aio_app::model::Reminder {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2942,6 +4442,10 @@ impl SseDecode for aio_app::model::ReminderKind {
             0 => aio_app::model::ReminderKind::MeterReading,
             1 => aio_app::model::ReminderKind::Maintenance,
             2 => aio_app::model::ReminderKind::WarrantyEnding,
+            3 => aio_app::model::ReminderKind::RecurringPayment,
+            4 => aio_app::model::ReminderKind::VehicleInspection,
+            5 => aio_app::model::ReminderKind::VehicleInsurance,
+            6 => aio_app::model::ReminderKind::FoodExpiring,
             _ => unreachable!("Invalid variant for ReminderKind: {}", inner),
         };
     }
@@ -2995,6 +4499,36 @@ impl SseDecode for aio_app::model::ShapeInfo {
             id: var_id,
             is_solid: var_isSolid,
             dimensions: var_dimensions,
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::ShoppingItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_quantity = <String>::sse_decode(deserializer);
+        let mut var_isDone = <bool>::sse_decode(deserializer);
+        return aio_store::records::ShoppingItem {
+            id: var_id,
+            name: var_name,
+            quantity: var_quantity,
+            is_done: var_isDone,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::SplitResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_total = <String>::sse_decode(deserializer);
+        let mut var_perPerson = <String>::sse_decode(deserializer);
+        let mut var_extra = <String>::sse_decode(deserializer);
+        return aio_app::model::SplitResult {
+            total: var_total,
+            per_person: var_perPerson,
+            extra: var_extra,
         };
     }
 }
@@ -3061,6 +4595,39 @@ impl SseDecode for aio_app::model::TariffView {
     }
 }
 
+impl SseDecode for aio_app::model::TextOperation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => aio_app::model::TextOperation::Uppercase,
+            1 => aio_app::model::TextOperation::Lowercase,
+            2 => aio_app::model::TextOperation::TitleCase,
+            3 => aio_app::model::TextOperation::RemoveAccents,
+            4 => aio_app::model::TextOperation::TidySpaces,
+            5 => aio_app::model::TextOperation::SortLines,
+            6 => aio_app::model::TextOperation::UniqueLines,
+            _ => unreachable!("Invalid variant for TextOperation: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::TextStats {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_characters = <u32>::sse_decode(deserializer);
+        let mut var_withoutSpaces = <u32>::sse_decode(deserializer);
+        let mut var_words = <u32>::sse_decode(deserializer);
+        let mut var_lines = <u32>::sse_decode(deserializer);
+        return aio_app::model::TextStats {
+            characters: var_characters,
+            without_spaces: var_withoutSpaces,
+            words: var_words,
+            lines: var_lines,
+        };
+    }
+}
+
 impl SseDecode for aio_app::model::ToolInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3089,6 +4656,20 @@ impl SseDecode for aio_store::records::Transaction {
             category_id: var_categoryId,
             happened_on: var_happenedOn,
             note: var_note,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::TripCost {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fuel = <String>::sse_decode(deserializer);
+        let mut var_total = <String>::sse_decode(deserializer);
+        let mut var_perPerson = <String>::sse_decode(deserializer);
+        return aio_app::model::TripCost {
+            fuel: var_fuel,
+            total: var_total,
+            per_person: var_perPerson,
         };
     }
 }
@@ -3136,6 +4717,71 @@ impl SseDecode for aio_store::records::Utility {
     }
 }
 
+impl SseDecode for aio_store::records::Vehicle {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_assetId = <String>::sse_decode(deserializer);
+        let mut var_plate = <String>::sse_decode(deserializer);
+        let mut var_energy = <aio_store::records::VehicleEnergy>::sse_decode(deserializer);
+        let mut var_inspectionUntil = <Option<String>>::sse_decode(deserializer);
+        let mut var_insuranceUntil = <Option<String>>::sse_decode(deserializer);
+        return aio_store::records::Vehicle {
+            id: var_id,
+            asset_id: var_assetId,
+            plate: var_plate,
+            energy: var_energy,
+            inspection_until: var_inspectionUntil,
+            insurance_until: var_insuranceUntil,
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::VehicleDetail {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_view = <aio_app::model::VehicleView>::sse_decode(deserializer);
+        let mut var_fuel = <Vec<aio_app::model::FuelEntry>>::sse_decode(deserializer);
+        let mut var_averagePer100Km = <Option<String>>::sse_decode(deserializer);
+        let mut var_costPerKm = <Option<String>>::sse_decode(deserializer);
+        let mut var_totalFuelCost = <i64>::sse_decode(deserializer);
+        return aio_app::model::VehicleDetail {
+            view: var_view,
+            fuel: var_fuel,
+            average_per_100km: var_averagePer100Km,
+            cost_per_km: var_costPerKm,
+            total_fuel_cost: var_totalFuelCost,
+        };
+    }
+}
+
+impl SseDecode for aio_store::records::VehicleEnergy {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => aio_store::records::VehicleEnergy::Petrol,
+            1 => aio_store::records::VehicleEnergy::Diesel,
+            2 => aio_store::records::VehicleEnergy::Electric,
+            _ => unreachable!("Invalid variant for VehicleEnergy: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for aio_app::model::VehicleView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_vehicle = <aio_store::records::Vehicle>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_odometer = <Option<i64>>::sse_decode(deserializer);
+        return aio_app::model::VehicleView {
+            vehicle: var_vehicle,
+            name: var_name,
+            odometer: var_odometer,
+        };
+    }
+}
+
 impl SseDecode for aio_app::model::ZoneResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3157,9 +4803,9 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        18 => wire__crate__api__store__erase_all_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__store__export_backup_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__store__import_backup_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__store__erase_all_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__store__export_backup_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__store__import_backup_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3172,57 +4818,92 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__tools__appliance_energy_impl(ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__store__asset_detail_impl(ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__tools__calculate_growth_impl(ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__tools__calculate_loan_impl(ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__tools__compare_prices_impl(ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__tools__convert_time_zone_impl(ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__unit_converter__convert_to_all_impl(ptr, rust_vec_len, data_len),
-        8 => wire__crate__api__tools__date_add_impl(ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__tools__date_difference_impl(ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__store__delete_asset_impl(ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__store__delete_category_impl(ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__store__delete_meter_impl(ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__store__delete_reading_impl(ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__store__delete_service_log_impl(ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__store__delete_tariff_impl(ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__store__delete_task_impl(ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__store__delete_transaction_impl(ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__tools__estimate_electricity_impl(ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__store__export_expenses_csv_impl(ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__store__export_meter_csv_impl(ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__store__favorite_tools_impl(ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__store__get_setting_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__store__list_assets_impl(ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__store__list_categories_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__store__list_meters_impl(ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__unit_converter__list_quantities_impl(ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__tools__list_shapes_impl(ptr, rust_vec_len, data_len),
-        31 => wire__crate__api__store__list_tariffs_impl(ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__store__list_tasks_impl(ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__tools__list_tools_impl(ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__store__log_service_impl(ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__tools__measure_shape_impl(ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__tools__meter_candidates_impl(ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__store__meter_detail_impl(ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__store__month_summary_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__store__open_store_impl(ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__store__plan_reminders_impl(ptr, rust_vec_len, data_len),
-        41 => wire__crate__api__tools__qr_matrix_impl(ptr, rust_vec_len, data_len),
-        42 => wire__crate__api__store__recent_tools_impl(ptr, rust_vec_len, data_len),
-        43 => wire__crate__api__store__save_asset_impl(ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__store__save_category_impl(ptr, rust_vec_len, data_len),
-        45 => wire__crate__api__store__save_meter_impl(ptr, rust_vec_len, data_len),
-        46 => wire__crate__api__store__save_reading_impl(ptr, rust_vec_len, data_len),
-        47 => wire__crate__api__store__save_tariff_impl(ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__store__save_task_impl(ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__store__save_transaction_impl(ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__tools__search_tools_impl(ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__store__set_favorite_impl(ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__store__set_setting_impl(ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__store__touch_tool_impl(ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__store__upcoming_reminders_impl(ptr, rust_vec_len, data_len),
+        1 => wire__crate__api__store__add_photo_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__tools__appliance_energy_impl(ptr, rust_vec_len, data_len),
+        3 => wire__crate__api__store__asset_detail_impl(ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__tools__base64_decode_impl(ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__tools__base64_encode_impl(ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__tools__calculate_growth_impl(ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__tools__calculate_loan_impl(ptr, rust_vec_len, data_len),
+        8 => wire__crate__api__store__clear_bought_impl(ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__tools__compare_prices_impl(ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__tools__convert_time_zone_impl(ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__unit_converter__convert_to_all_impl(ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__tools__date_add_impl(ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__tools__date_difference_impl(ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__store__delete_asset_impl(ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__store__delete_category_impl(ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__store__delete_food_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__store__delete_fuel_impl(ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__store__delete_meter_impl(ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__store__delete_photo_impl(ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__store__delete_reading_impl(ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__store__delete_recurring_impl(ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__store__delete_service_log_impl(ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__store__delete_shopping_impl(ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__store__delete_tariff_impl(ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__store__delete_task_impl(ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__store__delete_transaction_impl(ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__store__delete_vehicle_impl(ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__tools__discount_impl(ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__tools__estimate_electricity_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__store__export_expenses_csv_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__store__export_meter_csv_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__store__favorite_tools_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__store__finish_food_impl(ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__tools__format_json_impl(ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__tools__generate_password_impl(ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__store__get_setting_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__tools__hash_text_impl(ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__store__list_assets_impl(ptr, rust_vec_len, data_len),
+        42 => wire__crate__api__store__list_categories_impl(ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__store__list_food_impl(ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__store__list_meters_impl(ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__store__list_photos_impl(ptr, rust_vec_len, data_len),
+        46 => wire__crate__api__unit_converter__list_quantities_impl(ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__store__list_recurring_impl(ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__tools__list_shapes_impl(ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__store__list_shopping_impl(ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__store__list_tariffs_impl(ptr, rust_vec_len, data_len),
+        51 => wire__crate__api__store__list_tasks_impl(ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__tools__list_tools_impl(ptr, rust_vec_len, data_len),
+        53 => wire__crate__api__store__list_vehicles_impl(ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__store__log_service_impl(ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__tools__measure_shape_impl(ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__tools__meter_candidates_impl(ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__store__meter_detail_impl(ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__store__month_summary_impl(ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__tools__new_uuid_impl(ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__store__open_store_impl(ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__tools__parse_timestamp_impl(ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__store__plan_reminders_impl(ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__tools__qr_matrix_impl(ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__store__recent_tools_impl(ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__store__save_asset_impl(ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__store__save_category_impl(ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__store__save_food_impl(ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__store__save_fuel_impl(ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__store__save_meter_impl(ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__store__save_reading_impl(ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__store__save_recurring_impl(ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__store__save_shopping_impl(ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__store__save_tariff_impl(ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__store__save_task_impl(ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__store__save_transaction_impl(ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__store__save_vehicle_impl(ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__tools__scale_recipe_impl(ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__tools__search_tools_impl(ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__store__set_budget_impl(ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__store__set_favorite_impl(ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__store__set_setting_impl(ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__store__settle_recurring_impl(ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__tools__split_bill_impl(ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__tools__text_stats_impl(ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__store__touch_tool_impl(ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__tools__transform_text_impl(ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__tools__trip_cost_impl(ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__store__upcoming_reminders_impl(ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__store__vehicle_detail_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3423,6 +5104,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::CategoryTotal>
             self.0.category_id.into_into_dart().into_dart(),
             self.0.is_income.into_into_dart().into_dart(),
             self.0.amount.into_into_dart().into_dart(),
+            self.0.budget.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -3446,6 +5128,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::CategoryView> 
             self.0.name.into_into_dart().into_dart(),
             self.0.is_income.into_into_dart().into_dart(),
             self.0.is_builtin.into_into_dart().into_dart(),
+            self.0.budget.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -3534,6 +5217,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::DateDifference
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::DiscountResult> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.price.into_into_dart().into_dart(),
+            self.0.saved.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::DiscountResult>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::DiscountResult>>
+    for aio_app::model::DiscountResult
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::DiscountResult> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::ErrorCode> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
@@ -3550,13 +5254,15 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::ErrorCode> {
             aio_app::model::ErrorCode::ReadingTooLow => 10.into_dart(),
             aio_app::model::ErrorCode::ReadingTooHigh => 11.into_dart(),
             aio_app::model::ErrorCode::InvalidTiers => 12.into_dart(),
-            aio_app::model::ErrorCode::InUse => 13.into_dart(),
-            aio_app::model::ErrorCode::NotFound => 14.into_dart(),
-            aio_app::model::ErrorCode::WeakPassword => 15.into_dart(),
-            aio_app::model::ErrorCode::WrongPassword => 16.into_dart(),
-            aio_app::model::ErrorCode::BadBackup => 17.into_dart(),
-            aio_app::model::ErrorCode::NewerData => 18.into_dart(),
-            aio_app::model::ErrorCode::Storage => 19.into_dart(),
+            aio_app::model::ErrorCode::OdometerOrder => 13.into_dart(),
+            aio_app::model::ErrorCode::InvalidFormat => 14.into_dart(),
+            aio_app::model::ErrorCode::InUse => 15.into_dart(),
+            aio_app::model::ErrorCode::NotFound => 16.into_dart(),
+            aio_app::model::ErrorCode::WeakPassword => 17.into_dart(),
+            aio_app::model::ErrorCode::WrongPassword => 18.into_dart(),
+            aio_app::model::ErrorCode::BadBackup => 19.into_dart(),
+            aio_app::model::ErrorCode::NewerData => 20.into_dart(),
+            aio_app::model::ErrorCode::Storage => 21.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -3569,6 +5275,165 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::ErrorCode>>
     for aio_app::model::ErrorCode
 {
     fn into_into_dart(self) -> FrbWrapper<aio_app::model::ErrorCode> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::FoodItem> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.name.into_into_dart().into_dart(),
+            self.0.place.into_into_dart().into_dart(),
+            self.0.quantity.into_into_dart().into_dart(),
+            self.0.expires_on.into_into_dart().into_dart(),
+            self.0.outcome.into_into_dart().into_dart(),
+            self.0.finished_on.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::FoodItem>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::FoodItem>>
+    for aio_store::records::FoodItem
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::FoodItem> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::FoodList> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.items.into_into_dart().into_dart(),
+            self.0.eaten.into_into_dart().into_dart(),
+            self.0.wasted.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::FoodList>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::FoodList>>
+    for aio_app::model::FoodList
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::FoodList> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::FoodOutcome> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            aio_store::records::FoodOutcome::Eaten => 0.into_dart(),
+            aio_store::records::FoodOutcome::Wasted => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::FoodOutcome>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::FoodOutcome>>
+    for aio_store::records::FoodOutcome
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::FoodOutcome> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::FoodPlace> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            aio_store::records::FoodPlace::Fridge => 0.into_dart(),
+            aio_store::records::FoodPlace::Freezer => 1.into_dart(),
+            aio_store::records::FoodPlace::Pantry => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::FoodPlace>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::FoodPlace>>
+    for aio_store::records::FoodPlace
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::FoodPlace> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::FoodView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.item.into_into_dart().into_dart(),
+            self.0.days_left.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::FoodView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::FoodView>>
+    for aio_app::model::FoodView
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::FoodView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::FuelEntry> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.log.into_into_dart().into_dart(),
+            self.0.per_100km.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::FuelEntry>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::FuelEntry>>
+    for aio_app::model::FuelEntry
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::FuelEntry> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::FuelLog> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.vehicle_id.into_into_dart().into_dart(),
+            self.0.filled_on.into_into_dart().into_dart(),
+            self.0.odometer.into_into_dart().into_dart(),
+            self.0.quantity.into_into_dart().into_dart(),
+            self.0.cost.into_into_dart().into_dart(),
+            self.0.is_full.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::FuelLog>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::FuelLog>>
+    for aio_store::records::FuelLog
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::FuelLog> {
         self.into()
     }
 }
@@ -3592,6 +5457,28 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::GrowthRow>>
     for aio_app::model::GrowthRow
 {
     fn into_into_dart(self) -> FrbWrapper<aio_app::model::GrowthRow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::JsonResult> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.output.into_into_dart().into_dart(),
+            self.0.line.into_into_dart().into_dart(),
+            self.0.column.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::JsonResult>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::JsonResult>>
+    for aio_app::model::JsonResult
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::JsonResult> {
         self.into()
     }
 }
@@ -3788,6 +5675,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::MonthSummary>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::PhotoFile> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.path.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::PhotoFile>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::PhotoFile>>
+    for aio_app::model::PhotoFile
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::PhotoFile> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::PriceItem> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -3923,6 +5831,76 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::ReadingSou
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::Recurring> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.is_income.into_into_dart().into_dart(),
+            self.0.amount.into_into_dart().into_dart(),
+            self.0.category_id.into_into_dart().into_dart(),
+            self.0.note.into_into_dart().into_dart(),
+            self.0.start_on.into_into_dart().into_dart(),
+            self.0.every_months.into_into_dart().into_dart(),
+            self.0.handled.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::Recurring>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::Recurring>>
+    for aio_store::records::Recurring
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::Recurring> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::RecurringList> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.items.into_into_dart().into_dart(),
+            self.0.monthly_expense.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::RecurringList>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::RecurringList>>
+    for aio_app::model::RecurringList
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::RecurringList> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::RecurringView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.recurring.into_into_dart().into_dart(),
+            self.0.next_on.into_into_dart().into_dart(),
+            self.0.days_left.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::RecurringView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::RecurringView>>
+    for aio_app::model::RecurringView
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::RecurringView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::Reminder> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -3954,6 +5932,10 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::ReminderKind> 
             aio_app::model::ReminderKind::MeterReading => 0.into_dart(),
             aio_app::model::ReminderKind::Maintenance => 1.into_dart(),
             aio_app::model::ReminderKind::WarrantyEnding => 2.into_dart(),
+            aio_app::model::ReminderKind::RecurringPayment => 3.into_dart(),
+            aio_app::model::ReminderKind::VehicleInspection => 4.into_dart(),
+            aio_app::model::ReminderKind::VehicleInsurance => 5.into_dart(),
+            aio_app::model::ReminderKind::FoodExpiring => 6.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -4037,6 +6019,51 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::ShapeInfo>>
     for aio_app::model::ShapeInfo
 {
     fn into_into_dart(self) -> FrbWrapper<aio_app::model::ShapeInfo> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::ShoppingItem> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.name.into_into_dart().into_dart(),
+            self.0.quantity.into_into_dart().into_dart(),
+            self.0.is_done.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::ShoppingItem>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::ShoppingItem>>
+    for aio_store::records::ShoppingItem
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::ShoppingItem> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::SplitResult> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.total.into_into_dart().into_dart(),
+            self.0.per_person.into_into_dart().into_dart(),
+            self.0.extra.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::SplitResult>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::SplitResult>>
+    for aio_app::model::SplitResult
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::SplitResult> {
         self.into()
     }
 }
@@ -4132,6 +6159,55 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::TariffView>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::TextOperation> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            aio_app::model::TextOperation::Uppercase => 0.into_dart(),
+            aio_app::model::TextOperation::Lowercase => 1.into_dart(),
+            aio_app::model::TextOperation::TitleCase => 2.into_dart(),
+            aio_app::model::TextOperation::RemoveAccents => 3.into_dart(),
+            aio_app::model::TextOperation::TidySpaces => 4.into_dart(),
+            aio_app::model::TextOperation::SortLines => 5.into_dart(),
+            aio_app::model::TextOperation::UniqueLines => 6.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::TextOperation>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::TextOperation>>
+    for aio_app::model::TextOperation
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::TextOperation> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::TextStats> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.characters.into_into_dart().into_dart(),
+            self.0.without_spaces.into_into_dart().into_dart(),
+            self.0.words.into_into_dart().into_dart(),
+            self.0.lines.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::TextStats>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::TextStats>>
+    for aio_app::model::TextStats
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::TextStats> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::ToolInfo> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4178,6 +6254,28 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::Transactio
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::TripCost> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.fuel.into_into_dart().into_dart(),
+            self.0.total.into_into_dart().into_dart(),
+            self.0.per_person.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::TripCost>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::TripCost>>
+    for aio_app::model::TripCost
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::TripCost> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::unit_converter::UnitInfo {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4216,6 +6314,99 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::Utility>>
     for aio_store::records::Utility
 {
     fn into_into_dart(self) -> FrbWrapper<aio_store::records::Utility> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::Vehicle> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.asset_id.into_into_dart().into_dart(),
+            self.0.plate.into_into_dart().into_dart(),
+            self.0.energy.into_into_dart().into_dart(),
+            self.0.inspection_until.into_into_dart().into_dart(),
+            self.0.insurance_until.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::Vehicle>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::Vehicle>>
+    for aio_store::records::Vehicle
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::Vehicle> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::VehicleDetail> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.view.into_into_dart().into_dart(),
+            self.0.fuel.into_into_dart().into_dart(),
+            self.0.average_per_100km.into_into_dart().into_dart(),
+            self.0.cost_per_km.into_into_dart().into_dart(),
+            self.0.total_fuel_cost.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::VehicleDetail>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::VehicleDetail>>
+    for aio_app::model::VehicleDetail
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::VehicleDetail> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_store::records::VehicleEnergy> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            aio_store::records::VehicleEnergy::Petrol => 0.into_dart(),
+            aio_store::records::VehicleEnergy::Diesel => 1.into_dart(),
+            aio_store::records::VehicleEnergy::Electric => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_store::records::VehicleEnergy>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_store::records::VehicleEnergy>>
+    for aio_store::records::VehicleEnergy
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_store::records::VehicleEnergy> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<aio_app::model::VehicleView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.vehicle.into_into_dart().into_dart(),
+            self.0.name.into_into_dart().into_dart(),
+            self.0.odometer.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<aio_app::model::VehicleView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<aio_app::model::VehicleView>>
+    for aio_app::model::VehicleView
+{
+    fn into_into_dart(self) -> FrbWrapper<aio_app::model::VehicleView> {
         self.into()
     }
 }
@@ -4344,6 +6535,7 @@ impl SseEncode for aio_app::model::CategoryTotal {
         <String>::sse_encode(self.category_id, serializer);
         <bool>::sse_encode(self.is_income, serializer);
         <i64>::sse_encode(self.amount, serializer);
+        <Option<i64>>::sse_encode(self.budget, serializer);
     }
 }
 
@@ -4354,6 +6546,7 @@ impl SseEncode for aio_app::model::CategoryView {
         <String>::sse_encode(self.name, serializer);
         <bool>::sse_encode(self.is_income, serializer);
         <bool>::sse_encode(self.is_builtin, serializer);
+        <Option<i64>>::sse_encode(self.budget, serializer);
     }
 }
 
@@ -4398,6 +6591,14 @@ impl SseEncode for aio_app::model::DateDifference {
     }
 }
 
+impl SseEncode for aio_app::model::DiscountResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.price, serializer);
+        <String>::sse_encode(self.saved, serializer);
+    }
+}
+
 impl SseEncode for aio_app::model::ErrorCode {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4416,19 +6617,105 @@ impl SseEncode for aio_app::model::ErrorCode {
                 aio_app::model::ErrorCode::ReadingTooLow => 10,
                 aio_app::model::ErrorCode::ReadingTooHigh => 11,
                 aio_app::model::ErrorCode::InvalidTiers => 12,
-                aio_app::model::ErrorCode::InUse => 13,
-                aio_app::model::ErrorCode::NotFound => 14,
-                aio_app::model::ErrorCode::WeakPassword => 15,
-                aio_app::model::ErrorCode::WrongPassword => 16,
-                aio_app::model::ErrorCode::BadBackup => 17,
-                aio_app::model::ErrorCode::NewerData => 18,
-                aio_app::model::ErrorCode::Storage => 19,
+                aio_app::model::ErrorCode::OdometerOrder => 13,
+                aio_app::model::ErrorCode::InvalidFormat => 14,
+                aio_app::model::ErrorCode::InUse => 15,
+                aio_app::model::ErrorCode::NotFound => 16,
+                aio_app::model::ErrorCode::WeakPassword => 17,
+                aio_app::model::ErrorCode::WrongPassword => 18,
+                aio_app::model::ErrorCode::BadBackup => 19,
+                aio_app::model::ErrorCode::NewerData => 20,
+                aio_app::model::ErrorCode::Storage => 21,
                 _ => {
                     unimplemented!("");
                 }
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for aio_store::records::FoodItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <aio_store::records::FoodPlace>::sse_encode(self.place, serializer);
+        <String>::sse_encode(self.quantity, serializer);
+        <String>::sse_encode(self.expires_on, serializer);
+        <Option<aio_store::records::FoodOutcome>>::sse_encode(self.outcome, serializer);
+        <Option<String>>::sse_encode(self.finished_on, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::FoodList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<aio_app::model::FoodView>>::sse_encode(self.items, serializer);
+        <u32>::sse_encode(self.eaten, serializer);
+        <u32>::sse_encode(self.wasted, serializer);
+    }
+}
+
+impl SseEncode for aio_store::records::FoodOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                aio_store::records::FoodOutcome::Eaten => 0,
+                aio_store::records::FoodOutcome::Wasted => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for aio_store::records::FoodPlace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                aio_store::records::FoodPlace::Fridge => 0,
+                aio_store::records::FoodPlace::Freezer => 1,
+                aio_store::records::FoodPlace::Pantry => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for aio_app::model::FoodView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <aio_store::records::FoodItem>::sse_encode(self.item, serializer);
+        <i64>::sse_encode(self.days_left, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::FuelEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <aio_store::records::FuelLog>::sse_encode(self.log, serializer);
+        <Option<String>>::sse_encode(self.per_100km, serializer);
+    }
+}
+
+impl SseEncode for aio_store::records::FuelLog {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.vehicle_id, serializer);
+        <String>::sse_encode(self.filled_on, serializer);
+        <i64>::sse_encode(self.odometer, serializer);
+        <String>::sse_encode(self.quantity, serializer);
+        <i64>::sse_encode(self.cost, serializer);
+        <bool>::sse_encode(self.is_full, serializer);
     }
 }
 
@@ -4453,6 +6740,15 @@ impl SseEncode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_i64::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for aio_app::model::JsonResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.output, serializer);
+        <u32>::sse_encode(self.line, serializer);
+        <u32>::sse_encode(self.column, serializer);
     }
 }
 
@@ -4526,6 +6822,26 @@ impl SseEncode for Vec<crate::api::unit_converter::Conversion> {
     }
 }
 
+impl SseEncode for Vec<aio_app::model::FoodView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_app::model::FoodView>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<aio_app::model::FuelEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_app::model::FuelEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<aio_app::model::GrowthRow> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4586,6 +6902,16 @@ impl SseEncode for Vec<aio_app::model::MeterPeriod> {
     }
 }
 
+impl SseEncode for Vec<aio_app::model::PhotoFile> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_app::model::PhotoFile>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<aio_app::model::PriceItem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4636,6 +6962,16 @@ impl SseEncode for Vec<aio_store::records::Reading> {
     }
 }
 
+impl SseEncode for Vec<aio_app::model::RecurringView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_app::model::RecurringView>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<aio_app::model::Reminder> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4672,6 +7008,16 @@ impl SseEncode for Vec<aio_app::model::ShapeInfo> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <aio_app::model::ShapeInfo>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<aio_store::records::ShoppingItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_store::records::ShoppingItem>::sse_encode(item, serializer);
         }
     }
 }
@@ -4732,6 +7078,16 @@ impl SseEncode for Vec<crate::api::unit_converter::UnitInfo> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::unit_converter::UnitInfo>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<aio_app::model::VehicleView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <aio_app::model::VehicleView>::sse_encode(item, serializer);
         }
     }
 }
@@ -4854,6 +7210,16 @@ impl SseEncode for Option<aio_app::model::BillView> {
     }
 }
 
+impl SseEncode for Option<aio_store::records::FoodOutcome> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <aio_store::records::FoodOutcome>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<u32> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4861,6 +7227,14 @@ impl SseEncode for Option<u32> {
         if let Some(value) = self {
             <u32>::sse_encode(value, serializer);
         }
+    }
+}
+
+impl SseEncode for aio_app::model::PhotoFile {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.path, serializer);
     }
 }
 
@@ -4929,6 +7303,37 @@ impl SseEncode for aio_store::records::ReadingSource {
     }
 }
 
+impl SseEncode for aio_store::records::Recurring {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <bool>::sse_encode(self.is_income, serializer);
+        <i64>::sse_encode(self.amount, serializer);
+        <String>::sse_encode(self.category_id, serializer);
+        <String>::sse_encode(self.note, serializer);
+        <String>::sse_encode(self.start_on, serializer);
+        <u32>::sse_encode(self.every_months, serializer);
+        <u32>::sse_encode(self.handled, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::RecurringList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<aio_app::model::RecurringView>>::sse_encode(self.items, serializer);
+        <i64>::sse_encode(self.monthly_expense, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::RecurringView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <aio_store::records::Recurring>::sse_encode(self.recurring, serializer);
+        <String>::sse_encode(self.next_on, serializer);
+        <i64>::sse_encode(self.days_left, serializer);
+    }
+}
+
 impl SseEncode for aio_app::model::Reminder {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4949,6 +7354,10 @@ impl SseEncode for aio_app::model::ReminderKind {
                 aio_app::model::ReminderKind::MeterReading => 0,
                 aio_app::model::ReminderKind::Maintenance => 1,
                 aio_app::model::ReminderKind::WarrantyEnding => 2,
+                aio_app::model::ReminderKind::RecurringPayment => 3,
+                aio_app::model::ReminderKind::VehicleInspection => 4,
+                aio_app::model::ReminderKind::VehicleInsurance => 5,
+                aio_app::model::ReminderKind::FoodExpiring => 6,
                 _ => {
                     unimplemented!("");
                 }
@@ -4987,6 +7396,25 @@ impl SseEncode for aio_app::model::ShapeInfo {
         <String>::sse_encode(self.id, serializer);
         <bool>::sse_encode(self.is_solid, serializer);
         <Vec<String>>::sse_encode(self.dimensions, serializer);
+    }
+}
+
+impl SseEncode for aio_store::records::ShoppingItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.quantity, serializer);
+        <bool>::sse_encode(self.is_done, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::SplitResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.total, serializer);
+        <String>::sse_encode(self.per_person, serializer);
+        <String>::sse_encode(self.extra, serializer);
     }
 }
 
@@ -5029,6 +7457,37 @@ impl SseEncode for aio_app::model::TariffView {
     }
 }
 
+impl SseEncode for aio_app::model::TextOperation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                aio_app::model::TextOperation::Uppercase => 0,
+                aio_app::model::TextOperation::Lowercase => 1,
+                aio_app::model::TextOperation::TitleCase => 2,
+                aio_app::model::TextOperation::RemoveAccents => 3,
+                aio_app::model::TextOperation::TidySpaces => 4,
+                aio_app::model::TextOperation::SortLines => 5,
+                aio_app::model::TextOperation::UniqueLines => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for aio_app::model::TextStats {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.characters, serializer);
+        <u32>::sse_encode(self.without_spaces, serializer);
+        <u32>::sse_encode(self.words, serializer);
+        <u32>::sse_encode(self.lines, serializer);
+    }
+}
+
 impl SseEncode for aio_app::model::ToolInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5046,6 +7505,15 @@ impl SseEncode for aio_store::records::Transaction {
         <String>::sse_encode(self.category_id, serializer);
         <String>::sse_encode(self.happened_on, serializer);
         <String>::sse_encode(self.note, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::TripCost {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.fuel, serializer);
+        <String>::sse_encode(self.total, serializer);
+        <String>::sse_encode(self.per_person, serializer);
     }
 }
 
@@ -5089,6 +7557,55 @@ impl SseEncode for aio_store::records::Utility {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for aio_store::records::Vehicle {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.asset_id, serializer);
+        <String>::sse_encode(self.plate, serializer);
+        <aio_store::records::VehicleEnergy>::sse_encode(self.energy, serializer);
+        <Option<String>>::sse_encode(self.inspection_until, serializer);
+        <Option<String>>::sse_encode(self.insurance_until, serializer);
+    }
+}
+
+impl SseEncode for aio_app::model::VehicleDetail {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <aio_app::model::VehicleView>::sse_encode(self.view, serializer);
+        <Vec<aio_app::model::FuelEntry>>::sse_encode(self.fuel, serializer);
+        <Option<String>>::sse_encode(self.average_per_100km, serializer);
+        <Option<String>>::sse_encode(self.cost_per_km, serializer);
+        <i64>::sse_encode(self.total_fuel_cost, serializer);
+    }
+}
+
+impl SseEncode for aio_store::records::VehicleEnergy {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                aio_store::records::VehicleEnergy::Petrol => 0,
+                aio_store::records::VehicleEnergy::Diesel => 1,
+                aio_store::records::VehicleEnergy::Electric => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for aio_app::model::VehicleView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <aio_store::records::Vehicle>::sse_encode(self.vehicle, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <Option<i64>>::sse_encode(self.odometer, serializer);
     }
 }
 

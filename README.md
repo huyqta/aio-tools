@@ -6,11 +6,12 @@ Tiếng Việt và tiếng Anh, theo ngôn ngữ của máy. Ứng dụng không
 
 | Nhóm | Công cụ |
 |---|---|
-| Nhà cửa | Theo dõi điện, theo dõi nước, tài sản và bảo hành, bảo trì định kỳ |
-| Tiền bạc | Thu chi, tính tiền điện, khoản vay, lãi kép, so sánh giá |
-| Tính toán | Điện năng thiết bị, ngày, múi giờ, diện tích, thể tích |
+| Nhà cửa | Theo dõi điện, theo dõi nước, tài sản và bảo hành, bảo trì định kỳ, xe cộ, thực phẩm và hạn dùng, danh sách mua sắm |
+| Tiền bạc | Thu chi và hạn mức, khoản định kỳ, tính tiền điện, khoản vay, lãi kép, so sánh giá, giá sau giảm, chia hóa đơn |
+| Tính toán | Điện năng thiết bị, ngày, múi giờ, diện tích, thể tích, chi phí chuyến đi, định lượng món ăn |
 | Đổi đơn vị | 9 đại lượng |
 | Quét và tạo mã | Quét QR, tạo QR |
+| Ảnh, văn bản và dữ liệu | Thu nhỏ và nén ảnh, xử lý văn bản, mật khẩu, JSON, Base64, SHA, UUID, Unix timestamp |
 
 ## Cấu trúc
 

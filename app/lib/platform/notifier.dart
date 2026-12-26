@@ -100,6 +100,10 @@ String reminderTitle(AppLocalizations l10n, Reminder r) => switch (r.kind) {
   ReminderKind.meterReading => l10n.remindMeter(r.title),
   ReminderKind.maintenance => l10n.remindMaintenance(r.title),
   ReminderKind.warrantyEnding => l10n.remindWarranty(r.title),
+  ReminderKind.recurringPayment => l10n.remindRecurring(r.title),
+  ReminderKind.vehicleInspection => l10n.remindInspection(r.title),
+  ReminderKind.vehicleInsurance => l10n.remindInsurance(r.title),
+  ReminderKind.foodExpiring => l10n.remindFood(r.title),
 };
 
 /// Đặt lại toàn bộ lịch nhắc theo dữ liệu hiện tại.

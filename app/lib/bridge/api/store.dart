@@ -153,3 +153,89 @@ List<Reminder> planReminders({required String today}) =>
 /// Việc cần hiện trên màn hình chính.
 List<Reminder> upcomingReminders({required String today}) =>
     RustLib.instance.api.crateApiStoreUpcomingReminders(today: today);
+
+/// Thêm ảnh JPEG (đã thu nhỏ) cho một bản ghi.
+String addPhoto({required String ownerId, required List<int> jpeg}) =>
+    RustLib.instance.api.crateApiStoreAddPhoto(ownerId: ownerId, jpeg: jpeg);
+
+/// ID và đường dẫn file của các ảnh thuộc một bản ghi.
+List<PhotoFile> listPhotos({required String ownerId}) =>
+    RustLib.instance.api.crateApiStoreListPhotos(ownerId: ownerId);
+
+void deletePhoto({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeletePhoto(id: id);
+
+void setBudget({required String categoryId, int? amount}) => RustLib
+    .instance
+    .api
+    .crateApiStoreSetBudget(categoryId: categoryId, amount: amount);
+
+RecurringList listRecurring({required String today}) =>
+    RustLib.instance.api.crateApiStoreListRecurring(today: today);
+
+String saveRecurring({required Recurring recurring, required String nextOn}) =>
+    RustLib.instance.api.crateApiStoreSaveRecurring(
+      recurring: recurring,
+      nextOn: nextOn,
+    );
+
+void settleRecurring({required String id, required bool record}) =>
+    RustLib.instance.api.crateApiStoreSettleRecurring(id: id, record: record);
+
+void deleteRecurring({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteRecurring(id: id);
+
+List<VehicleView> listVehicles() =>
+    RustLib.instance.api.crateApiStoreListVehicles();
+
+VehicleDetail vehicleDetail({required String id}) =>
+    RustLib.instance.api.crateApiStoreVehicleDetail(id: id);
+
+String saveVehicle({required Vehicle vehicle, required String name}) =>
+    RustLib.instance.api.crateApiStoreSaveVehicle(vehicle: vehicle, name: name);
+
+void deleteVehicle({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteVehicle(id: id);
+
+String saveFuel({
+  required FuelLog log,
+  required bool addExpense,
+  required String today,
+}) => RustLib.instance.api.crateApiStoreSaveFuel(
+  log: log,
+  addExpense: addExpense,
+  today: today,
+);
+
+void deleteFuel({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteFuel(id: id);
+
+FoodList listFood({required String today}) =>
+    RustLib.instance.api.crateApiStoreListFood(today: today);
+
+String saveFood({required FoodItem item}) =>
+    RustLib.instance.api.crateApiStoreSaveFood(item: item);
+
+void finishFood({
+  required String id,
+  FoodOutcome? outcome,
+  required String today,
+}) => RustLib.instance.api.crateApiStoreFinishFood(
+  id: id,
+  outcome: outcome,
+  today: today,
+);
+
+void deleteFood({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteFood(id: id);
+
+List<ShoppingItem> listShopping() =>
+    RustLib.instance.api.crateApiStoreListShopping();
+
+String saveShopping({required ShoppingItem item}) =>
+    RustLib.instance.api.crateApiStoreSaveShopping(item: item);
+
+void deleteShopping({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteShopping(id: id);
+
+void clearBought() => RustLib.instance.api.crateApiStoreClearBought();

@@ -7,8 +7,11 @@ import '../design/formats.dart';
 import '../design/layout.dart';
 import '../features/assets/asset_page.dart';
 import '../features/assets/maintenance_page.dart';
+import '../features/expenses/recurring_page.dart';
+import '../features/food/food_page.dart';
 import '../features/meters/meter_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/vehicles/vehicles_page.dart';
 import '../platform/notifier.dart';
 import 'tool_registry.dart';
 
@@ -169,6 +172,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ReminderKind.meterReading => Icons.electric_meter_outlined,
         ReminderKind.maintenance => Icons.event_repeat,
         ReminderKind.warrantyEnding => Icons.verified_outlined,
+        ReminderKind.recurringPayment => Icons.autorenew,
+        ReminderKind.vehicleInspection ||
+        ReminderKind.vehicleInsurance => Icons.directions_car_outlined,
+        ReminderKind.foodExpiring => Icons.kitchen_outlined,
       }),
       title: Text(reminderTitle(context.l10n, r)),
       subtitle: Text(
@@ -180,6 +187,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ReminderKind.meterReading => MeterPage(id: r.targetId),
         ReminderKind.maintenance => const MaintenancePage(),
         ReminderKind.warrantyEnding => AssetPage(id: r.targetId),
+        ReminderKind.recurringPayment => const RecurringPage(),
+        ReminderKind.vehicleInspection ||
+        ReminderKind.vehicleInsurance => VehiclePage(id: r.targetId),
+        ReminderKind.foodExpiring => const FoodPage(),
       }),
     );
   }
