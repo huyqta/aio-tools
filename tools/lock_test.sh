@@ -56,8 +56,15 @@ adb shell input keyevent KEYCODE_HOME
 sleep 35
 adb shell am start -W -n "$package/.MainActivity"
 wait_prompt "khi quay lại"
-adb shell input keyevent KEYCODE_BACK
-sleep 3
+# Lần bấm đầu có thể chỉ ẩn bàn phím.
+for _ in 1 2 3; do
+  prompt_visible || break
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+done
+prompt_visible && fail "Không đóng được hộp thoại mở khóa"
 shot lock-3-cancelled
-screen | grep -q 'Electricity tracker' && fail "Đóng hộp thoại mà vẫn xem được dữ liệu"
+content=$(screen)
+grep -q 'AIO is locked' <<<"$content" || fail "Đóng hộp thoại mà không thấy màn hình khóa"
+grep -q 'Electricity tracker' <<<"$content" && fail "Đóng hộp thoại mà vẫn xem được dữ liệu"
 echo "Khóa ứng dụng hoạt động đúng"
