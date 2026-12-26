@@ -41,7 +41,7 @@ enter_pin() {
 adb shell svc power stayon true
 adb shell locksettings set-pin "$pin"
 trap 'adb shell locksettings clear --old "$pin" >/dev/null 2>&1 || true' EXIT
-adb install -r "$apk"
+"$(dirname "$0")/adb_install.sh" "$apk"
 adb shell am start -W -n "$package/.MainActivity"
 wait_prompt "khi mở ứng dụng"
 shot lock-1-prompt

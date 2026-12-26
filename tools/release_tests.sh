@@ -7,8 +7,8 @@ out=${2:-smoke}
 package=io.github.huyqta.aio
 mkdir -p "$out"
 adb uninstall "$package" >/dev/null 2>&1 || true
-adb install -r "$apk"
-adb logcat -c
+"$(dirname "$0")/adb_install.sh" "$apk"
+adb logcat -c || true
 adb shell am start -W -n "$package/.MainActivity"
 for _ in $(seq 1 60); do
   sleep 3

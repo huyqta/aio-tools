@@ -17,7 +17,7 @@ alive() {
 }
 
 adb uninstall "$package" >/dev/null 2>&1 || true
-adb install -r "$apk"
+"$(dirname "$0")/adb_install.sh" "$apk"
 adb shell pm grant "$package" android.permission.CAMERA
 adb logcat -c
 adb shell am start -W -n "$package/.MainActivity"
