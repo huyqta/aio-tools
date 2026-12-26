@@ -209,3 +209,29 @@ String generatePassword({required int length, required bool symbols}) => RustLib
     .instance
     .api
     .crateApiToolsGeneratePassword(length: length, symbols: symbols);
+
+CircuitResult ohm({
+  required String volts,
+  required String amps,
+  required String ohms,
+  required String watts,
+}) => RustLib.instance.api.crateApiToolsOhm(
+  volts: volts,
+  amps: amps,
+  ohms: ohms,
+  watts: watts,
+);
+
+RegexResult testRegex({
+  required String pattern,
+  required String text,
+  required String replacement,
+  required bool ignoreCase,
+  required bool multiLine,
+}) => RustLib.instance.api.crateApiToolsTestRegex(
+  pattern: pattern,
+  text: text,
+  replacement: replacement,
+  ignoreCase: ignoreCase,
+  multiLine: multiLine,
+);

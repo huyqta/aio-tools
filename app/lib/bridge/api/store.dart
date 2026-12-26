@@ -239,3 +239,19 @@ void deleteShopping({required String id}) =>
     RustLib.instance.api.crateApiStoreDeleteShopping(id: id);
 
 void clearBought() => RustLib.instance.api.crateApiStoreClearBought();
+
+bool scanHistoryEnabled() =>
+    RustLib.instance.api.crateApiStoreScanHistoryEnabled();
+
+/// Tắt thì xóa luôn lịch sử đã lưu.
+void setScanHistory({required bool enabled}) =>
+    RustLib.instance.api.crateApiStoreSetScanHistory(enabled: enabled);
+
+/// Chỉ ghi khi người dùng đã bật lịch sử.
+void recordScan({required String content}) =>
+    RustLib.instance.api.crateApiStoreRecordScan(content: content);
+
+List<Scan> listScans() => RustLib.instance.api.crateApiStoreListScans();
+
+void deleteScan({required String id}) =>
+    RustLib.instance.api.crateApiStoreDeleteScan(id: id);

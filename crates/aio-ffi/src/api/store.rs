@@ -6,7 +6,7 @@ use std::{
     sync::{Mutex, PoisonError},
 };
 
-use aio_app::{expenses, food, home, meters, model::*, reminders, tariffs, vehicles};
+use aio_app::{expenses, food, home, meters, model::*, reminders, scan_history, tariffs, vehicles};
 use aio_store::{Store, records::*};
 use flutter_rust_bridge::frb;
 
@@ -361,4 +361,31 @@ pub fn delete_shopping(id: String) -> Result<(), AppError> {
 #[frb(sync)]
 pub fn clear_bought() -> Result<(), AppError> {
     with(food::clear_bought)
+}
+
+#[frb(sync)]
+pub fn scan_history_enabled() -> Result<bool, AppError> {
+    with(scan_history::enabled)
+}
+
+/// Tắt thì xóa luôn lịch sử đã lưu.
+#[frb(sync)]
+pub fn set_scan_history(enabled: bool) -> Result<(), AppError> {
+    with(|s| scan_history::set_enabled(s, enabled))
+}
+
+/// Chỉ ghi khi người dùng đã bật lịch sử.
+#[frb(sync)]
+pub fn record_scan(content: String) -> Result<(), AppError> {
+    with(|s| scan_history::record(s, &content))
+}
+
+#[frb(sync)]
+pub fn list_scans() -> Result<Vec<Scan>, AppError> {
+    with(scan_history::list)
+}
+
+#[frb(sync)]
+pub fn delete_scan(id: String) -> Result<(), AppError> {
+    with(|s| scan_history::delete(s, &id))
 }

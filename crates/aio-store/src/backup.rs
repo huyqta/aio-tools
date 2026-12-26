@@ -40,6 +40,7 @@ pub const TABLES: &[&str] = &[
     "fuel_logs",
     "food_items",
     "shopping_items",
+    "scans",
 ];
 
 #[derive(Serialize, Deserialize)]

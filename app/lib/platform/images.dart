@@ -22,6 +22,8 @@ abstract class ImageTools {
   /// `null` nếu người dùng không chọn. Không cần quyền đọc thư viện ảnh.
   Future<Uint8List?> pick({required bool camera});
 
+  Future<List<Uint8List>> pickMany();
+
   Future<(int, int)> size(Uint8List image);
 
   /// Mã hóa lại, thu nhỏ nếu cạnh dài nhất vượt [longestSide]. Ảnh kết quả đã xoay đúng
@@ -42,7 +44,16 @@ class SystemImages implements ImageTools {
     final photo = await ImagePicker().pickImage(
       source: camera ? ImageSource.camera : ImageSource.gallery,
     );
-    if (photo == null) return null;
+    return photo == null ? null : _take(photo);
+  }
+
+  @override
+  Future<List<Uint8List>> pickMany() async => [
+    for (final photo in await ImagePicker().pickMultiImage())
+      await _take(photo),
+  ];
+
+  Future<Uint8List> _take(XFile photo) async {
     try {
       return await photo.readAsBytes();
     } finally {

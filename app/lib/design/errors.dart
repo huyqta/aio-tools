@@ -27,6 +27,9 @@ String errorText(AppLocalizations l10n, ErrorCode code, {String? example}) =>
       ErrorCode.newerData => l10n.errNewerData,
       ErrorCode.odometerOrder => l10n.errOdometer,
       ErrorCode.invalidFormat => l10n.errInvalidFormat,
+      ErrorCode.pdfLocked => l10n.errPdfLocked,
+      ErrorCode.noPages => l10n.errNoPages,
+      ErrorCode.alreadySmall => l10n.errAlreadySmall,
       ErrorCode.storage => l10n.errStorage,
     };
 

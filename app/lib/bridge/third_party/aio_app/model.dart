@@ -8,7 +8,7 @@ import '../aio_store/records.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Lỗi trả về UI. `field` là ID của ô nhập gây lỗi, nếu có.
 class AppError implements FrbException {
@@ -241,6 +241,67 @@ class CategoryView {
           budget == other.budget;
 }
 
+/// Bốn đại lượng của mạch; đại lượng người dùng nhập được giữ nguyên.
+class CircuitResult {
+  final String volts;
+  final String amps;
+  final String ohms;
+  final String watts;
+
+  const CircuitResult({
+    required this.volts,
+    required this.amps,
+    required this.ohms,
+    required this.watts,
+  });
+
+  @override
+  int get hashCode =>
+      volts.hashCode ^ amps.hashCode ^ ohms.hashCode ^ watts.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CircuitResult &&
+          runtimeType == other.runtimeType &&
+          volts == other.volts &&
+          amps == other.amps &&
+          ohms == other.ohms &&
+          watts == other.watts;
+}
+
+class CsvTable {
+  final List<String> columns;
+
+  /// Tối đa 1000 dòng; mỗi dòng đủ số cột.
+  final List<List<String>> rows;
+  final int total;
+
+  /// Số dòng khớp bộ lọc.
+  final int matched;
+
+  const CsvTable({
+    required this.columns,
+    required this.rows,
+    required this.total,
+    required this.matched,
+  });
+
+  @override
+  int get hashCode =>
+      columns.hashCode ^ rows.hashCode ^ total.hashCode ^ matched.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CsvTable &&
+          runtimeType == other.runtimeType &&
+          columns == other.columns &&
+          rows == other.rows &&
+          total == other.total &&
+          matched == other.matched;
+}
+
 class DateDifference {
   final int totalDays;
   final int years;
@@ -320,6 +381,15 @@ enum ErrorCode {
 
   /// Văn bản không đúng định dạng cần giải mã.
   invalidFormat,
+
+  /// PDF có mật khẩu hoặc bị tác giả giới hạn quyền chỉnh sửa.
+  pdfLocked,
+
+  /// Không trang nào còn lại sau khi chỉnh sửa.
+  noPages,
+
+  /// File đã gọn, nén thêm không nhỏ hơn.
+  alreadySmall,
   inUse,
   notFound,
   weakPassword,
@@ -657,6 +727,15 @@ class MonthSummary {
           transactions == other.transactions;
 }
 
+enum PageAction {
+  /// Giữ các trang đã chọn, theo đúng thứ tự đã ghi.
+  keep,
+  remove,
+  rotateRight,
+  rotateLeft,
+  halfTurn,
+}
+
 class PhotoFile {
   final String id;
   final String path;
@@ -798,6 +877,64 @@ class RecurringView {
           recurring == other.recurring &&
           nextOn == other.nextOn &&
           daysLeft == other.daysLeft;
+}
+
+class RegexMatch {
+  /// Vị trí theo đơn vị UTF-16, đúng cách Dart đánh số chuỗi.
+  final int start;
+  final int end;
+
+  /// Các nhóm bắt được, bắt đầu từ nhóm 1. `None` là nhóm không tham gia.
+  final List<String?> groups;
+
+  const RegexMatch({
+    required this.start,
+    required this.end,
+    required this.groups,
+  });
+
+  @override
+  int get hashCode => start.hashCode ^ end.hashCode ^ groups.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RegexMatch &&
+          runtimeType == other.runtimeType &&
+          start == other.start &&
+          end == other.end &&
+          groups == other.groups;
+}
+
+class RegexResult {
+  /// Ký tự thứ mấy trong mẫu bị sai; có giá trị thì các phần khác rỗng.
+  final int? errorAt;
+
+  /// Tối đa 500 kết quả đầu tiên.
+  final List<RegexMatch> matches;
+  final int total;
+  final String replaced;
+
+  const RegexResult({
+    this.errorAt,
+    required this.matches,
+    required this.total,
+    required this.replaced,
+  });
+
+  @override
+  int get hashCode =>
+      errorAt.hashCode ^ matches.hashCode ^ total.hashCode ^ replaced.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RegexResult &&
+          runtimeType == other.runtimeType &&
+          errorAt == other.errorAt &&
+          matches == other.matches &&
+          total == other.total &&
+          replaced == other.replaced;
 }
 
 class Reminder {

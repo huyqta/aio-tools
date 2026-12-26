@@ -3,6 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/documents.dart';
 import 'api/store.dart';
 import 'api/tools.dart';
 import 'api/unit_converter.dart';
@@ -114,10 +115,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CategoryView dco_decode_category_view(dynamic raw);
 
   @protected
+  CircuitResult dco_decode_circuit_result(dynamic raw);
+
+  @protected
   Conversion dco_decode_conversion(dynamic raw);
 
   @protected
   ConvertError dco_decode_convert_error(dynamic raw);
+
+  @protected
+  CsvTable dco_decode_csv_table(dynamic raw);
 
   @protected
   DateDifference dco_decode_date_difference(dynamic raw);
@@ -192,6 +199,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<GrowthRow> dco_decode_list_growth_row(dynamic raw);
 
   @protected
+  List<List<String>> dco_decode_list_list_String(dynamic raw);
+
+  @protected
+  List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
+
+  @protected
   List<LoanRow> dco_decode_list_loan_row(dynamic raw);
 
   @protected
@@ -205,6 +218,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<MeterPeriod> dco_decode_list_meter_period(dynamic raw);
+
+  @protected
+  List<String?> dco_decode_list_opt_String(dynamic raw);
 
   @protected
   List<PhotoFile> dco_decode_list_photo_file(dynamic raw);
@@ -231,7 +247,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<RecurringView> dco_decode_list_recurring_view(dynamic raw);
 
   @protected
+  List<RegexMatch> dco_decode_list_regex_match(dynamic raw);
+
+  @protected
   List<Reminder> dco_decode_list_reminder(dynamic raw);
+
+  @protected
+  List<Scan> dco_decode_list_scan(dynamic raw);
 
   @protected
   List<SearchEntry> dco_decode_list_search_entry(dynamic raw);
@@ -306,6 +328,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
+  PageAction dco_decode_page_action(dynamic raw);
+
+  @protected
   PhotoFile dco_decode_photo_file(dynamic raw);
 
   @protected
@@ -336,10 +361,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RecurringView dco_decode_recurring_view(dynamic raw);
 
   @protected
+  RegexMatch dco_decode_regex_match(dynamic raw);
+
+  @protected
+  RegexResult dco_decode_regex_result(dynamic raw);
+
+  @protected
   Reminder dco_decode_reminder(dynamic raw);
 
   @protected
   ReminderKind dco_decode_reminder_kind(dynamic raw);
+
+  @protected
+  Scan dco_decode_scan(dynamic raw);
 
   @protected
   SearchEntry dco_decode_search_entry(dynamic raw);
@@ -505,10 +539,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CategoryView sse_decode_category_view(SseDeserializer deserializer);
 
   @protected
+  CircuitResult sse_decode_circuit_result(SseDeserializer deserializer);
+
+  @protected
   Conversion sse_decode_conversion(SseDeserializer deserializer);
 
   @protected
   ConvertError sse_decode_convert_error(SseDeserializer deserializer);
+
+  @protected
+  CsvTable sse_decode_csv_table(SseDeserializer deserializer);
 
   @protected
   DateDifference sse_decode_date_difference(SseDeserializer deserializer);
@@ -589,6 +629,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<GrowthRow> sse_decode_list_growth_row(SseDeserializer deserializer);
 
   @protected
+  List<List<String>> sse_decode_list_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<Uint8List> sse_decode_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<LoanRow> sse_decode_list_loan_row(SseDeserializer deserializer);
 
   @protected
@@ -606,6 +654,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<MeterPeriod> sse_decode_list_meter_period(SseDeserializer deserializer);
+
+  @protected
+  List<String?> sse_decode_list_opt_String(SseDeserializer deserializer);
 
   @protected
   List<PhotoFile> sse_decode_list_photo_file(SseDeserializer deserializer);
@@ -636,7 +687,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<RegexMatch> sse_decode_list_regex_match(SseDeserializer deserializer);
+
+  @protected
   List<Reminder> sse_decode_list_reminder(SseDeserializer deserializer);
+
+  @protected
+  List<Scan> sse_decode_list_scan(SseDeserializer deserializer);
 
   @protected
   List<SearchEntry> sse_decode_list_search_entry(SseDeserializer deserializer);
@@ -717,6 +774,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
+  PageAction sse_decode_page_action(SseDeserializer deserializer);
+
+  @protected
   PhotoFile sse_decode_photo_file(SseDeserializer deserializer);
 
   @protected
@@ -747,10 +807,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RecurringView sse_decode_recurring_view(SseDeserializer deserializer);
 
   @protected
+  RegexMatch sse_decode_regex_match(SseDeserializer deserializer);
+
+  @protected
+  RegexResult sse_decode_regex_result(SseDeserializer deserializer);
+
+  @protected
   Reminder sse_decode_reminder(SseDeserializer deserializer);
 
   @protected
   ReminderKind sse_decode_reminder_kind(SseDeserializer deserializer);
+
+  @protected
+  Scan sse_decode_scan(SseDeserializer deserializer);
 
   @protected
   SearchEntry sse_decode_search_entry(SseDeserializer deserializer);
@@ -939,10 +1008,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_category_view(CategoryView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_circuit_result(CircuitResult self, SseSerializer serializer);
+
+  @protected
   void sse_encode_conversion(Conversion self, SseSerializer serializer);
 
   @protected
   void sse_encode_convert_error(ConvertError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_csv_table(CsvTable self, SseSerializer serializer);
 
   @protected
   void sse_encode_date_difference(
@@ -1044,6 +1119,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_list_String(
+    List<List<String>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_prim_u_8_strict(
+    List<Uint8List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_loan_row(List<LoanRow> self, SseSerializer serializer);
 
   @protected
@@ -1069,6 +1156,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<MeterPeriod> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_opt_String(List<String?> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_photo_file(
@@ -1113,7 +1203,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_regex_match(
+    List<RegexMatch> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_reminder(List<Reminder> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_scan(List<Scan> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_search_entry(
@@ -1224,6 +1323,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_page_action(PageAction self, SseSerializer serializer);
+
+  @protected
   void sse_encode_photo_file(PhotoFile self, SseSerializer serializer);
 
   @protected
@@ -1254,10 +1356,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_recurring_view(RecurringView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_regex_match(RegexMatch self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_regex_result(RegexResult self, SseSerializer serializer);
+
+  @protected
   void sse_encode_reminder(Reminder self, SseSerializer serializer);
 
   @protected
   void sse_encode_reminder_kind(ReminderKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scan(Scan self, SseSerializer serializer);
 
   @protected
   void sse_encode_search_entry(SearchEntry self, SseSerializer serializer);

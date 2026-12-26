@@ -70,6 +70,7 @@ entity!(Vehicle in "vehicles": id, asset_id, plate, energy, inspection_until, in
 entity!(FuelLog in "fuel_logs": id, vehicle_id, filled_on, odometer, quantity, cost, is_full);
 entity!(FoodItem in "food_items": id, name, place, quantity, expires_on, outcome, finished_on);
 entity!(ShoppingItem in "shopping_items": id, name, quantity, is_done);
+entity!(Scan in "scans": id, content, scanned_at);
 entity!(TariffVersionRow in "tariff_versions": id, tariff_id, effective_from, vat_percent, tiers);
 
 /// Dạng lưu trong bảng: danh sách bậc nằm trong một cột JSON.

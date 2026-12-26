@@ -3850,6 +3850,432 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Độ dài: {length}'**
   String passwordLength(int length);
+
+  /// No description provided for @errPdfLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'PDF này có mật khẩu hoặc bị giới hạn quyền chỉnh sửa'**
+  String get errPdfLocked;
+
+  /// No description provided for @errNoPages.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phải còn lại ít nhất một trang'**
+  String get errNoPages;
+
+  /// No description provided for @errAlreadySmall.
+  ///
+  /// In vi, this message translates to:
+  /// **'File này đã gọn, nén thêm không nhỏ hơn đáng kể'**
+  String get errAlreadySmall;
+
+  /// No description provided for @toolOhm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định luật Ohm'**
+  String get toolOhm;
+
+  /// No description provided for @toolOcrText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lấy chữ từ ảnh'**
+  String get toolOcrText;
+
+  /// No description provided for @toolPdfMerge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghép PDF'**
+  String get toolPdfMerge;
+
+  /// No description provided for @toolPdfPages.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tách, xóa, xoay trang PDF'**
+  String get toolPdfPages;
+
+  /// No description provided for @toolPdfCompress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nén PDF'**
+  String get toolPdfCompress;
+
+  /// No description provided for @toolImagesToPdf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh thành PDF'**
+  String get toolImagesToPdf;
+
+  /// No description provided for @toolCsv.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem file CSV'**
+  String get toolCsv;
+
+  /// No description provided for @toolRegex.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử biểu thức chính quy'**
+  String get toolRegex;
+
+  /// No description provided for @kwOhm.
+  ///
+  /// In vi, this message translates to:
+  /// **'điện áp dòng điện điện trở công suất vôn ampe watt'**
+  String get kwOhm;
+
+  /// No description provided for @kwOcrText.
+  ///
+  /// In vi, this message translates to:
+  /// **'ocr nhận dạng chữ chép văn bản chụp tài liệu'**
+  String get kwOcrText;
+
+  /// No description provided for @kwPdfMerge.
+  ///
+  /// In vi, this message translates to:
+  /// **'nối gộp kết hợp tài liệu file'**
+  String get kwPdfMerge;
+
+  /// No description provided for @kwPdfPages.
+  ///
+  /// In vi, this message translates to:
+  /// **'cắt trích sắp xếp thứ tự tài liệu file'**
+  String get kwPdfPages;
+
+  /// No description provided for @kwPdfCompress.
+  ///
+  /// In vi, this message translates to:
+  /// **'giảm dung lượng nhỏ tài liệu scan file'**
+  String get kwPdfCompress;
+
+  /// No description provided for @kwImagesToPdf.
+  ///
+  /// In vi, this message translates to:
+  /// **'scan chụp giấy tờ jpg png tài liệu'**
+  String get kwImagesToPdf;
+
+  /// No description provided for @kwCsv.
+  ///
+  /// In vi, this message translates to:
+  /// **'bảng dữ liệu excel mở cột dòng'**
+  String get kwCsv;
+
+  /// No description provided for @kwRegex.
+  ///
+  /// In vi, this message translates to:
+  /// **'regexp tìm thay thế mẫu lập trình'**
+  String get kwRegex;
+
+  /// No description provided for @ohmHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập đúng hai ô, để trống hai ô còn lại.'**
+  String get ohmHelp;
+
+  /// No description provided for @ohmVolts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điện áp'**
+  String get ohmVolts;
+
+  /// No description provided for @ohmAmps.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dòng điện'**
+  String get ohmAmps;
+
+  /// No description provided for @ohmOhms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điện trở'**
+  String get ohmOhms;
+
+  /// No description provided for @ohmWatts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công suất'**
+  String get ohmWatts;
+
+  /// No description provided for @ohmNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng cho mạch một chiều và tải thuần trở. Không dùng để chọn dây hoặc cầu dao cho điện lưới.'**
+  String get ohmNote;
+
+  /// No description provided for @ocrNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được chữ nào. Thử chụp gần hơn và đủ sáng.'**
+  String get ocrNone;
+
+  /// No description provided for @ocrNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh được đọc ngay trên máy và không được lưu. Hãy kiểm tra lại số và dấu.'**
+  String get ocrNote;
+
+  /// No description provided for @pdfChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn file PDF'**
+  String get pdfChoose;
+
+  /// No description provided for @pdfAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm file PDF'**
+  String get pdfAdd;
+
+  /// No description provided for @pdfMergeAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghép và lưu'**
+  String get pdfMergeAction;
+
+  /// No description provided for @pdfMergeHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn từ hai file trở lên, rồi sắp theo thứ tự muốn ghép.'**
+  String get pdfMergeHelp;
+
+  /// No description provided for @pdfAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc cần làm'**
+  String get pdfAction;
+
+  /// No description provided for @pdfKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại các trang'**
+  String get pdfKeep;
+
+  /// No description provided for @pdfRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa các trang'**
+  String get pdfRemove;
+
+  /// No description provided for @pdfRotateRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoay phải 90°'**
+  String get pdfRotateRight;
+
+  /// No description provided for @pdfRotateLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoay trái 90°'**
+  String get pdfRotateLeft;
+
+  /// No description provided for @pdfHalfTurn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoay 180°'**
+  String get pdfHalfTurn;
+
+  /// No description provided for @pdfPages.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các trang'**
+  String get pdfPages;
+
+  /// No description provided for @pdfPagesHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: 1-3, 5, 8-. Khi giữ lại, trang ra theo đúng thứ tự bạn ghi.'**
+  String get pdfPagesHelp;
+
+  /// No description provided for @pdfApply.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo file mới'**
+  String get pdfApply;
+
+  /// No description provided for @pdfNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'File gốc không bị thay đổi. Khi ghép, giữ hoặc xóa trang, mục lục và ô nhập của biểu mẫu không được mang theo.'**
+  String get pdfNote;
+
+  /// No description provided for @pdfCompressNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ ảnh trong file bị giảm chất lượng, chữ vẫn nét. Chữ ký số trong file sẽ mất hiệu lực.'**
+  String get pdfCompressNote;
+
+  /// No description provided for @pdfLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mức nén'**
+  String get pdfLevel;
+
+  /// No description provided for @pdfLevelLight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhẹ, ảnh nét'**
+  String get pdfLevelLight;
+
+  /// No description provided for @pdfLevelStrong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mạnh, file nhỏ'**
+  String get pdfLevelStrong;
+
+  /// No description provided for @imagesToPdfAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh'**
+  String get imagesToPdfAdd;
+
+  /// No description provided for @imagesToPdfHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ảnh thành một trang A4.'**
+  String get imagesToPdfHelp;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển lên'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyển xuống'**
+  String get moveDown;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ khỏi danh sách'**
+  String get removeItem;
+
+  /// No description provided for @csvChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn file CSV'**
+  String get csvChoose;
+
+  /// No description provided for @csvFilter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lọc dòng'**
+  String get csvFilter;
+
+  /// No description provided for @csvTooBig.
+  ///
+  /// In vi, this message translates to:
+  /// **'File lớn quá 10 MB'**
+  String get csvTooBig;
+
+  /// No description provided for @csvHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự nhận dấu phẩy, chấm phẩy, tab và bảng mã. Chạm tiêu đề cột để sắp xếp, chạm một dòng để xem đủ.'**
+  String get csvHelp;
+
+  /// No description provided for @regexPattern.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu'**
+  String get regexPattern;
+
+  /// No description provided for @regexReplace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay bằng'**
+  String get regexReplace;
+
+  /// No description provided for @regexReplaceHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng \$1 cho nhóm thứ nhất'**
+  String get regexReplaceHelp;
+
+  /// No description provided for @regexIgnoreCase.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không phân biệt hoa thường'**
+  String get regexIgnoreCase;
+
+  /// No description provided for @regexMultiLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'^ và \$ khớp từng dòng'**
+  String get regexMultiLine;
+
+  /// No description provided for @regexReplaced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau khi thay'**
+  String get regexReplaced;
+
+  /// No description provided for @regexNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hỗ trợ lookaround và tham chiếu ngược như (?=a) hay \\1.'**
+  String get regexNote;
+
+  /// No description provided for @scanHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử quét'**
+  String get scanHistory;
+
+  /// No description provided for @scanHistoryHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu trên máy tối đa 90 ngày. Mã Wi-Fi không được lưu vì chứa mật khẩu. Tắt sẽ xóa lịch sử.'**
+  String get scanHistoryHelp;
+
+  /// No description provided for @scanHistoryEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có mã nào được lưu.'**
+  String get scanHistoryEmpty;
+
+  /// No description provided for @pageCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} trang'**
+  String pageCount(int count);
+
+  /// No description provided for @csvRows.
+  ///
+  /// In vi, this message translates to:
+  /// **'{matched} trên {total} dòng'**
+  String csvRows(int matched, int total);
+
+  /// No description provided for @csvShown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ hiện {count} dòng đầu. Hãy lọc để tìm dòng khác.'**
+  String csvShown(int count);
+
+  /// No description provided for @regexError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu sai ở ký tự thứ {at}'**
+  String regexError(int at);
+
+  /// No description provided for @regexCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} kết quả'**
+  String regexCount(int count);
+
+  /// No description provided for @regexMatchAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả {number}'**
+  String regexMatchAt(int number);
+
+  /// No description provided for @fileSizes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{before} KB giảm còn {after} KB'**
+  String fileSizes(String before, String after);
 }
 
 class _AppLocalizationsDelegate

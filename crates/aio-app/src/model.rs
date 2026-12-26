@@ -28,6 +28,12 @@ pub enum ErrorCode {
     OdometerOrder,
     /// Văn bản không đúng định dạng cần giải mã.
     InvalidFormat,
+    /// PDF có mật khẩu hoặc bị tác giả giới hạn quyền chỉnh sửa.
+    PdfLocked,
+    /// Không trang nào còn lại sau khi chỉnh sửa.
+    NoPages,
+    /// File đã gọn, nén thêm không nhỏ hơn.
+    AlreadySmall,
     InUse,
     NotFound,
     WeakPassword,
@@ -376,4 +382,52 @@ pub struct JsonResult {
 pub struct PhotoFile {
     pub id: String,
     pub path: String,
+}
+
+/// Bốn đại lượng của mạch; đại lượng người dùng nhập được giữ nguyên.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CircuitResult {
+    pub volts: String,
+    pub amps: String,
+    pub ohms: String,
+    pub watts: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CsvTable {
+    pub columns: Vec<String>,
+    /// Tối đa 1000 dòng; mỗi dòng đủ số cột.
+    pub rows: Vec<Vec<String>>,
+    pub total: u32,
+    /// Số dòng khớp bộ lọc.
+    pub matched: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegexMatch {
+    /// Vị trí theo đơn vị UTF-16, đúng cách Dart đánh số chuỗi.
+    pub start: u32,
+    pub end: u32,
+    /// Các nhóm bắt được, bắt đầu từ nhóm 1. `None` là nhóm không tham gia.
+    pub groups: Vec<Option<String>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegexResult {
+    /// Ký tự thứ mấy trong mẫu bị sai; có giá trị thì các phần khác rỗng.
+    pub error_at: Option<u32>,
+    /// Tối đa 500 kết quả đầu tiên.
+    pub matches: Vec<RegexMatch>,
+    pub total: u32,
+    pub replaced: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PageAction {
+    /// Giữ các trang đã chọn, theo đúng thứ tự đã ghi.
+    Keep,
+    Remove,
+    RotateRight,
+    RotateLeft,
+    HalfTurn,
 }

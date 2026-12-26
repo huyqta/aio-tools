@@ -27,6 +27,7 @@ const TOOLS: &[(&str, &str)] = &[
     ("area", "calculate"),
     ("volume", "calculate"),
     ("trip_cost", "calculate"),
+    ("ohm", "calculate"),
     ("recipe", "calculate"),
     ("unit.length", "convert"),
     ("unit.mass", "convert"),
@@ -39,10 +40,17 @@ const TOOLS: &[(&str, &str)] = &[
     ("unit.data", "convert"),
     ("qr_scan", "scan"),
     ("qr_create", "scan"),
+    ("ocr_text", "scan"),
     ("image", "data"),
+    ("pdf_merge", "data"),
+    ("pdf_pages", "data"),
+    ("pdf_compress", "data"),
+    ("images_to_pdf", "data"),
+    ("csv", "data"),
     ("text", "data"),
     ("password", "data"),
     ("json", "data"),
+    ("regex", "data"),
     ("base64", "data"),
     ("hash", "data"),
     ("uuid", "data"),
@@ -59,19 +67,27 @@ pub fn tools() -> Vec<ToolInfo> {
         .collect()
 }
 
-/// Chữ thường, bỏ dấu, chỉ giữ chữ và số. "Đổi Đơn Vị" thành ["doi", "don", "vi"].
-fn words(text: &str) -> Vec<String> {
-    let plain: String = text
-        .to_lowercase()
-        .nfd()
-        .filter(|c| !is_combining_mark(*c))
-        // "đ" là một chữ cái riêng, không tách được thành d cộng dấu.
-        .map(|c| if c == 'đ' { 'd' } else { c })
-        .collect();
-    plain
-        .split(|c: char| !c.is_alphanumeric())
+/// Một từ ở hai dạng: `plain` bỏ dấu để tìm rộng, `exact` giữ dấu để xếp hạng.
+struct Word {
+    plain: String,
+    exact: String,
+}
+
+/// Chữ thường, chỉ giữ chữ và số. "Đổi Đơn Vị" có dạng bỏ dấu là "doi", "don", "vi".
+fn words(text: &str) -> Vec<Word> {
+    let lower: String = text.to_lowercase().nfc().collect();
+    lower
+        .split(|c: char| !c.is_alphanumeric() && !is_combining_mark(c))
         .filter(|w| !w.is_empty())
-        .map(ToOwned::to_owned)
+        .map(|w| Word {
+            plain: w
+                .nfd()
+                .filter(|c| !is_combining_mark(*c))
+                // "đ" là một chữ cái riêng, không tách được thành d cộng dấu.
+                .map(|c| if c == 'đ' { 'd' } else { c })
+                .collect(),
+            exact: w.to_owned(),
+        })
         .collect()
 }
 
@@ -101,12 +117,22 @@ fn one_typo_apart(a: &str, b: &str) -> bool {
 
 const TYPO_SCORE: u32 = 2;
 
-fn word_score(query: &str, word: &str) -> u32 {
-    if query == word {
-        6
-    } else if query.len() >= 2 && word.starts_with(query) {
-        4
-    } else if query.len() >= 4 && one_typo_apart(query, word) {
+/// Người gõ có dấu thì "điện" phải đứng trước "diện"; gõ không dấu thì cả hai như nhau.
+fn word_score(query: &Word, word: &Word) -> u32 {
+    let accented = query.plain != query.exact;
+    if query.plain == word.plain {
+        if accented && query.exact != word.exact {
+            3
+        } else {
+            6
+        }
+    } else if query.plain.len() >= 2 && word.plain.starts_with(&query.plain) {
+        if accented && !word.exact.starts_with(&query.exact) {
+            TYPO_SCORE
+        } else {
+            4
+        }
+    } else if query.plain.len() >= 4 && one_typo_apart(&query.plain, &word.plain) {
         TYPO_SCORE
     } else {
         0
@@ -116,15 +142,15 @@ fn word_score(query: &str, word: &str) -> u32 {
 /// Trả về ID theo độ phù hợp giảm dần. Câu ngắn (tới hai từ) phải khớp mọi từ; câu dài
 /// kiểu "đổi 5 feet sang cm" chỉ cần khớp phần lớn ý, vì có nhiều từ đệm.
 pub fn search(query: &str, entries: &[SearchEntry]) -> Vec<String> {
-    let query: Vec<String> = words(query)
+    let query: Vec<Word> = words(query)
         .into_iter()
-        .filter(|w| !w.chars().all(|c| c.is_ascii_digit()))
+        .filter(|w| !w.plain.chars().all(|c| c.is_ascii_digit()))
         .collect();
     if query.is_empty() {
         return Vec::new();
     }
     let needed = if query.len() <= 2 { query.len() } else { 2 };
-    let entry_words: Vec<(Vec<String>, Vec<String>)> = entries
+    let entry_words: Vec<(Vec<Word>, Vec<Word>)> = entries
         .iter()
         .map(|e| (words(&e.name), words(&e.keywords)))
         .collect();
@@ -147,7 +173,7 @@ pub fn search(query: &str, entries: &[SearchEntry]) -> Vec<String> {
                 .iter()
                 .zip(&floors)
                 .map(|(q, floor)| {
-                    let best = |list: &[String]| {
+                    let best = |list: &[Word]| {
                         list.iter()
                             .map(|w| word_score(q, w))
                             .filter(|s| s >= floor)
@@ -215,6 +241,8 @@ mod tests {
             ("đổi 5 feet sang cm", "unit.length"),
             ("máy lạnh bao giờ cần vệ sinh", "maintenance"),
             ("tính điện 350 số", "electricity_bill"),
+            ("tính diện", "area"),
+            ("tính điện", "electricity_bill"),
             ("dien tich", "area"),
             ("KHOAN VAY", "loan"),
             ("khaon vay", "loan"),

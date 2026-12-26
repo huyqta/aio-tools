@@ -53,6 +53,15 @@ class FakeFiles implements FileAccess {
 
   @override
   Future<Uint8List?> open() async => bytes;
+
+  /// Trả về cho lần chọn file tiếp theo.
+  List<PickedFile> next = [];
+
+  @override
+  Future<List<PickedFile>> pick(
+    List<String> extensions, {
+    bool multiple = false,
+  }) async => next;
 }
 
 class FakeTextScanner implements TextScanner {
@@ -61,7 +70,7 @@ class FakeTextScanner implements TextScanner {
   final List<String>? lines;
 
   @override
-  Future<List<String>?> scan() async => lines;
+  Future<List<String>?> scan({bool camera = true}) async => lines;
 }
 
 class FakeAuthenticator implements Authenticator {
@@ -82,6 +91,9 @@ class FakeImages implements ImageTools {
 
   @override
   Future<Uint8List?> pick({required bool camera}) async => next;
+
+  @override
+  Future<List<Uint8List>> pickMany() async => [?next, ?next];
 
   @override
   Future<(int, int)> size(Uint8List image) async => (1, 1);
@@ -164,9 +176,49 @@ extension Steps on WidgetTester {
 
   String get result => widget<Text>(keyed('result')).data!;
 
+  /// Chạm nút khởi động việc nền của Rust rồi chờ xong. `pumpAndSettle` không chờ được
+  /// luồng nền, và thanh tiến trình quay mãi sẽ làm nó hết giờ.
+  Future<void> goAndWait(String key) async {
+    final target = keyed(key);
+    if (target.evaluate().isEmpty) {
+      await scrollUntilVisible(target, 150, scrollable: _page);
+    }
+    await ensureVisible(target);
+    await pumpAndSettle();
+    await tap(target);
+    await settleWork();
+  }
+
+  Future<void> settleWork() async {
+    await pump();
+    for (var i = 0; i < 200; i++) {
+      await runAsync(() => Future<void>.delayed(_step));
+      await pump();
+      if (find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
+    }
+    await pumpAndSettle();
+  }
+
+  static const _step = Duration(milliseconds: 20);
+
   Future<void> back() async {
     // pageBack() chỉ tìm nút có nhãn tiếng Anh.
     await tap(find.byType(BackButton).last);
     await pumpAndSettle();
   }
+}
+
+/// Bọc một màn hình không mở được trong test vì nằm sau camera.
+class MaterialAppForTest extends StatelessWidget {
+  const MaterialAppForTest({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    locale: const Locale('vi'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: child,
+  );
 }

@@ -2025,4 +2025,242 @@ class AppLocalizationsVi extends AppLocalizations {
   String passwordLength(int length) {
     return 'Độ dài: $length';
   }
+
+  @override
+  String get errPdfLocked =>
+      'PDF này có mật khẩu hoặc bị giới hạn quyền chỉnh sửa';
+
+  @override
+  String get errNoPages => 'Phải còn lại ít nhất một trang';
+
+  @override
+  String get errAlreadySmall =>
+      'File này đã gọn, nén thêm không nhỏ hơn đáng kể';
+
+  @override
+  String get toolOhm => 'Định luật Ohm';
+
+  @override
+  String get toolOcrText => 'Lấy chữ từ ảnh';
+
+  @override
+  String get toolPdfMerge => 'Ghép PDF';
+
+  @override
+  String get toolPdfPages => 'Tách, xóa, xoay trang PDF';
+
+  @override
+  String get toolPdfCompress => 'Nén PDF';
+
+  @override
+  String get toolImagesToPdf => 'Ảnh thành PDF';
+
+  @override
+  String get toolCsv => 'Xem file CSV';
+
+  @override
+  String get toolRegex => 'Thử biểu thức chính quy';
+
+  @override
+  String get kwOhm => 'điện áp dòng điện điện trở công suất vôn ampe watt';
+
+  @override
+  String get kwOcrText => 'ocr nhận dạng chữ chép văn bản chụp tài liệu';
+
+  @override
+  String get kwPdfMerge => 'nối gộp kết hợp tài liệu file';
+
+  @override
+  String get kwPdfPages => 'cắt trích sắp xếp thứ tự tài liệu file';
+
+  @override
+  String get kwPdfCompress => 'giảm dung lượng nhỏ tài liệu scan file';
+
+  @override
+  String get kwImagesToPdf => 'scan chụp giấy tờ jpg png tài liệu';
+
+  @override
+  String get kwCsv => 'bảng dữ liệu excel mở cột dòng';
+
+  @override
+  String get kwRegex => 'regexp tìm thay thế mẫu lập trình';
+
+  @override
+  String get ohmHelp => 'Nhập đúng hai ô, để trống hai ô còn lại.';
+
+  @override
+  String get ohmVolts => 'Điện áp';
+
+  @override
+  String get ohmAmps => 'Dòng điện';
+
+  @override
+  String get ohmOhms => 'Điện trở';
+
+  @override
+  String get ohmWatts => 'Công suất';
+
+  @override
+  String get ohmNote =>
+      'Đúng cho mạch một chiều và tải thuần trở. Không dùng để chọn dây hoặc cầu dao cho điện lưới.';
+
+  @override
+  String get ocrNone => 'Không đọc được chữ nào. Thử chụp gần hơn và đủ sáng.';
+
+  @override
+  String get ocrNote =>
+      'Ảnh được đọc ngay trên máy và không được lưu. Hãy kiểm tra lại số và dấu.';
+
+  @override
+  String get pdfChoose => 'Chọn file PDF';
+
+  @override
+  String get pdfAdd => 'Thêm file PDF';
+
+  @override
+  String get pdfMergeAction => 'Ghép và lưu';
+
+  @override
+  String get pdfMergeHelp =>
+      'Chọn từ hai file trở lên, rồi sắp theo thứ tự muốn ghép.';
+
+  @override
+  String get pdfAction => 'Việc cần làm';
+
+  @override
+  String get pdfKeep => 'Giữ lại các trang';
+
+  @override
+  String get pdfRemove => 'Xóa các trang';
+
+  @override
+  String get pdfRotateRight => 'Xoay phải 90°';
+
+  @override
+  String get pdfRotateLeft => 'Xoay trái 90°';
+
+  @override
+  String get pdfHalfTurn => 'Xoay 180°';
+
+  @override
+  String get pdfPages => 'Các trang';
+
+  @override
+  String get pdfPagesHelp =>
+      'Ví dụ: 1-3, 5, 8-. Khi giữ lại, trang ra theo đúng thứ tự bạn ghi.';
+
+  @override
+  String get pdfApply => 'Tạo file mới';
+
+  @override
+  String get pdfNote =>
+      'File gốc không bị thay đổi. Khi ghép, giữ hoặc xóa trang, mục lục và ô nhập của biểu mẫu không được mang theo.';
+
+  @override
+  String get pdfCompressNote =>
+      'Chỉ ảnh trong file bị giảm chất lượng, chữ vẫn nét. Chữ ký số trong file sẽ mất hiệu lực.';
+
+  @override
+  String get pdfLevel => 'Mức nén';
+
+  @override
+  String get pdfLevelLight => 'Nhẹ, ảnh nét';
+
+  @override
+  String get pdfLevelStrong => 'Mạnh, file nhỏ';
+
+  @override
+  String get imagesToPdfAdd => 'Chọn ảnh';
+
+  @override
+  String get imagesToPdfHelp => 'Mỗi ảnh thành một trang A4.';
+
+  @override
+  String get moveUp => 'Chuyển lên';
+
+  @override
+  String get moveDown => 'Chuyển xuống';
+
+  @override
+  String get removeItem => 'Bỏ khỏi danh sách';
+
+  @override
+  String get csvChoose => 'Chọn file CSV';
+
+  @override
+  String get csvFilter => 'Lọc dòng';
+
+  @override
+  String get csvTooBig => 'File lớn quá 10 MB';
+
+  @override
+  String get csvHelp =>
+      'Tự nhận dấu phẩy, chấm phẩy, tab và bảng mã. Chạm tiêu đề cột để sắp xếp, chạm một dòng để xem đủ.';
+
+  @override
+  String get regexPattern => 'Mẫu';
+
+  @override
+  String get regexReplace => 'Thay bằng';
+
+  @override
+  String get regexReplaceHelp => 'Dùng \$1 cho nhóm thứ nhất';
+
+  @override
+  String get regexIgnoreCase => 'Không phân biệt hoa thường';
+
+  @override
+  String get regexMultiLine => '^ và \$ khớp từng dòng';
+
+  @override
+  String get regexReplaced => 'Sau khi thay';
+
+  @override
+  String get regexNote =>
+      'Không hỗ trợ lookaround và tham chiếu ngược như (?=a) hay \\1.';
+
+  @override
+  String get scanHistory => 'Lịch sử quét';
+
+  @override
+  String get scanHistoryHelp =>
+      'Lưu trên máy tối đa 90 ngày. Mã Wi-Fi không được lưu vì chứa mật khẩu. Tắt sẽ xóa lịch sử.';
+
+  @override
+  String get scanHistoryEmpty => 'Chưa có mã nào được lưu.';
+
+  @override
+  String pageCount(int count) {
+    return '$count trang';
+  }
+
+  @override
+  String csvRows(int matched, int total) {
+    return '$matched trên $total dòng';
+  }
+
+  @override
+  String csvShown(int count) {
+    return 'Chỉ hiện $count dòng đầu. Hãy lọc để tìm dòng khác.';
+  }
+
+  @override
+  String regexError(int at) {
+    return 'Mẫu sai ở ký tự thứ $at';
+  }
+
+  @override
+  String regexCount(int count) {
+    return '$count kết quả';
+  }
+
+  @override
+  String regexMatchAt(int number) {
+    return 'Kết quả $number';
+  }
+
+  @override
+  String fileSizes(String before, String after) {
+    return '$before KB giảm còn $after KB';
+  }
 }

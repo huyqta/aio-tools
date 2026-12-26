@@ -7,3 +7,5 @@ crates/aio-ffi/src/frb_generated.rs linguist-generated
 *.db binary
 *.aiobak binary
 *.keystore binary
+testdata/pdf/*.pdf binary
+testdata/pdf/*.jpg binary

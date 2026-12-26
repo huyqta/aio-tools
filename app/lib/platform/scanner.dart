@@ -5,19 +5,19 @@ import 'package:image_picker/image_picker.dart';
 
 /// Chụp ảnh và đọc chữ ngay trên máy. Ảnh bị xóa sau khi đọc xong.
 abstract class TextScanner {
-  /// Các dòng chữ đọc được, hoặc `null` nếu người dùng không chụp.
-  Future<List<String>?> scan();
+  /// Các dòng chữ đọc được, hoặc `null` nếu người dùng không chọn ảnh.
+  Future<List<String>?> scan({bool camera = true});
 }
 
 class CameraTextScanner implements TextScanner {
   const CameraTextScanner();
 
   @override
-  Future<List<String>?> scan() async {
+  Future<List<String>?> scan({bool camera = true}) async {
     final photo = await ImagePicker().pickImage(
-      source: ImageSource.camera,
-      maxWidth: 2000,
-      maxHeight: 2000,
+      source: camera ? ImageSource.camera : ImageSource.gallery,
+      maxWidth: 2400,
+      maxHeight: 2400,
     );
     if (photo == null) return null;
     try {

@@ -8,10 +8,10 @@ Tiếng Việt và tiếng Anh, theo ngôn ngữ của máy. Ứng dụng không
 |---|---|
 | Nhà cửa | Theo dõi điện, theo dõi nước, tài sản và bảo hành, bảo trì định kỳ, xe cộ, thực phẩm và hạn dùng, danh sách mua sắm |
 | Tiền bạc | Thu chi và hạn mức, khoản định kỳ, tính tiền điện, khoản vay, lãi kép, so sánh giá, giá sau giảm, chia hóa đơn |
-| Tính toán | Điện năng thiết bị, ngày, múi giờ, diện tích, thể tích, chi phí chuyến đi, định lượng món ăn |
+| Tính toán | Điện năng thiết bị, ngày, múi giờ, diện tích, thể tích, chi phí chuyến đi, định luật Ohm, định lượng món ăn |
 | Đổi đơn vị | 9 đại lượng |
-| Quét và tạo mã | Quét QR, tạo QR |
-| Ảnh, văn bản và dữ liệu | Thu nhỏ và nén ảnh, xử lý văn bản, mật khẩu, JSON, Base64, SHA, UUID, Unix timestamp |
+| Quét và tạo mã | Quét QR kèm lịch sử tùy chọn, tạo QR, lấy chữ từ ảnh |
+| Ảnh, văn bản và dữ liệu | Thu nhỏ và nén ảnh, ghép/tách/xoay/nén PDF, ảnh thành PDF, xem CSV, xử lý văn bản, mật khẩu, JSON, regex, Base64, SHA, UUID, Unix timestamp |
 
 ## Cấu trúc
 
@@ -24,6 +24,8 @@ Tiếng Việt và tiếng Anh, theo ngôn ngữ của máy. Ứng dụng không
 | `app` | Ứng dụng Flutter |
 | `data/tariffs` | Biểu giá điện, kèm ngày hiệu lực và nguồn |
 | `testdata/vectors` | Ví dụ đối chiếu cho công thức |
+| `testdata/db` | File dữ liệu của mỗi schema đã phát hành, để test nâng cấp |
+| `testdata/pdf` | PDF mẫu do công cụ khác tạo |
 | `docs/adr` | Các quyết định kiến trúc |
 
 ## Chuẩn bị máy (Windows)
@@ -74,7 +76,7 @@ Mục 01/01/2027 giả định VAT trở lại 10% vì tới 26/12/2026 chưa c�
 
 ## Kiểm tra trên thiết bị
 
-GitHub Actions build APK cho mỗi thay đổi ở `main`, kiểm tra căn chỉnh 16 KB và quyền, rồi mở app và chạy bộ test thiết bị ở chế độ release trên Android 15. Tải APK ở mục Artifacts, tên `aio-android`.
+GitHub Actions build APK cho mỗi thay đổi ở `main`, kiểm tra căn chỉnh 16 KB và quyền, rồi mở app, chạy bộ test thiết bị ở chế độ release và thử khóa ứng dụng bằng hộp thoại thật trên Android 15. Tải APK ở mục Artifacts, tên `aio-android`.
 
 ## Trước khi phát hành
 

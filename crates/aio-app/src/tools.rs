@@ -231,6 +231,36 @@ pub fn compound(
         .collect())
 }
 
+/// Nhập đúng hai trong bốn đại lượng; ô còn lại để trống.
+pub fn ohm(volts: &str, amps: &str, ohms: &str, watts: &str) -> Result<CircuitResult> {
+    let read = |text: &str, field| -> Result<Option<Decimal>> {
+        (!text.is_empty())
+            .then(|| positive(text, field))
+            .transpose()
+    };
+    let (v, i, r, p) = (
+        read(volts, "volts")?,
+        read(amps, "amps")?,
+        read(ohms, "ohms")?,
+        read(watts, "watts")?,
+    );
+    if [v, i, r, p].iter().flatten().count() != 2 {
+        return fail(ErrorCode::Required, "");
+    }
+    let c = aio_calc::electric::ohm(v, i, r, p).map_err(|e| calc_error(e, ""))?;
+    // Giữ chữ số có nghĩa thay vì số chữ số thập phân, vì dòng điện có thể rất nhỏ.
+    let show = |x: Decimal| {
+        let digits = x.round_sf(6).unwrap_or(x).normalize();
+        digits.to_string()
+    };
+    Ok(CircuitResult {
+        volts: show(c.volts),
+        amps: show(c.amps),
+        ohms: show(c.ohms),
+        watts: show(c.watts),
+    })
+}
+
 /// `per_100km` là lít hoặc kWh trên 100 km. `extra` là cầu đường, gửi xe; có thể để trống.
 pub fn trip_cost(
     distance: &str,
@@ -466,6 +496,18 @@ mod tests {
         assert_eq!(
             compound("", "", "6", "1", 12).unwrap_err().field.as_deref(),
             Some("principal")
+        );
+    }
+
+    #[test]
+    fn ohm_needs_two_values() {
+        let c = ohm("12", "", "7000", "").unwrap();
+        assert_eq!((c.amps.as_str(), c.volts.as_str()), ("0.00171429", "12"));
+        assert!(ohm("12", "", "", "").is_err());
+        assert!(ohm("12", "1", "1", "").is_err());
+        assert_eq!(
+            ohm("0", "1", "", "").unwrap_err().field.as_deref(),
+            Some("volts")
         );
     }
 

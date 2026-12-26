@@ -18,6 +18,7 @@ use records::TariffVersion;
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/0001_init.sql"),
     include_str!("../migrations/0002_photos_budgets_vehicles_food.sql"),
+    include_str!("../migrations/0003_scans.sql"),
 ];
 
 #[derive(Debug)]
@@ -161,6 +162,13 @@ impl Store {
             T::TABLE
         );
         self.db.execute(&sql, params![now(), value])?;
+        Ok(())
+    }
+
+    /// Xóa hẳn, không để lại bản ghi đã xóa. Chỉ dùng cho dữ liệu riêng tư không đồng bộ.
+    pub fn purge<T: Entity>(&self, filter: &'static str, args: &[&dyn ToSql]) -> Result<()> {
+        self.db
+            .execute(&format!("DELETE FROM {} WHERE {filter}", T::TABLE), args)?;
         Ok(())
     }
 

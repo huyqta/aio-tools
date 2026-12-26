@@ -1,6 +1,6 @@
 //! Công cụ không cần dữ liệu đã lưu.
 
-use aio_app::{catalog, food, model::*, scan, tariffs, text_tools, tools};
+use aio_app::{catalog, food, model::*, regex_tool, scan, tariffs, text_tools, tools};
 use flutter_rust_bridge::frb;
 
 #[frb(sync)]
@@ -193,4 +193,25 @@ pub fn parse_timestamp(text: String) -> Result<i64, AppError> {
 #[frb(sync)]
 pub fn generate_password(length: u32, symbols: bool) -> Result<String, AppError> {
     text_tools::generate_password(length, symbols)
+}
+
+#[frb(sync)]
+pub fn ohm(
+    volts: String,
+    amps: String,
+    ohms: String,
+    watts: String,
+) -> Result<CircuitResult, AppError> {
+    tools::ohm(&volts, &amps, &ohms, &watts)
+}
+
+#[frb(sync)]
+pub fn test_regex(
+    pattern: String,
+    text: String,
+    replacement: String,
+    ignore_case: bool,
+    multi_line: bool,
+) -> Result<RegexResult, AppError> {
+    regex_tool::test(&pattern, &text, &replacement, ignore_case, multi_line)
 }

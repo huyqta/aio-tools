@@ -208,3 +208,11 @@ pub struct TariffVersion {
     pub vat_percent: String,
     pub tiers: Vec<TariffTier>,
 }
+
+/// Một mã đã quét, chỉ lưu khi người dùng bật lịch sử.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Scan {
+    pub id: String,
+    pub content: String,
+    pub scanned_at: String,
+}

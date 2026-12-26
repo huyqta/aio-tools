@@ -57,6 +57,21 @@ fn main() {
         })
         .unwrap();
     store.set_favorite("electricity", true).unwrap();
+    store
+        .save(&Budget {
+            id: String::new(),
+            category_id: "food".into(),
+            amount: 3_000_000,
+        })
+        .unwrap();
+    store
+        .save(&ShoppingItem {
+            id: String::new(),
+            name: "Gạo".into(),
+            quantity: String::new(),
+            is_done: false,
+        })
+        .unwrap();
     let backup = store.export_backup("mật khẩu mẫu").unwrap();
     std::fs::write(format!("{path}.aiobak"), backup).unwrap();
 }

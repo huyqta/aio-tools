@@ -1,6 +1,7 @@
 //! Công thức thuần của AIO. Mọi hàm ở đây là hàm thuần: cùng đầu vào thì cùng kết quả.
 
 pub mod dates;
+pub mod electric;
 pub mod finance;
 pub mod geometry;
 pub mod tariff;

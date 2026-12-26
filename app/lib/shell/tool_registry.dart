@@ -10,13 +10,17 @@ import '../features/calculators/date_page.dart';
 import '../features/calculators/energy_page.dart';
 import '../features/calculators/growth_page.dart';
 import '../features/calculators/loan_page.dart';
+import '../features/calculators/ohm_page.dart';
 import '../features/calculators/price_page.dart';
 import '../features/calculators/shape_page.dart';
 import '../features/calculators/shopping_math_pages.dart';
 import '../features/calculators/time_zone_page.dart';
 import '../features/converter/converter_page.dart';
 import '../features/converter/labels.dart';
+import '../features/data/csv_page.dart';
 import '../features/data/image_page.dart';
+import '../features/data/ocr_page.dart';
+import '../features/data/regex_page.dart';
 import '../features/data/text_pages.dart';
 import '../features/expenses/expenses_page.dart';
 import '../features/expenses/recurring_page.dart';
@@ -24,6 +28,7 @@ import '../features/food/food_page.dart';
 import '../features/food/recipe_page.dart';
 import '../features/food/shopping_page.dart';
 import '../features/meters/meters_page.dart';
+import '../features/pdf/pdf_pages.dart';
 import '../features/qr/qr_create_page.dart';
 import '../features/qr/qr_scan_page.dart';
 import '../features/vehicles/vehicles_page.dart';
@@ -234,6 +239,54 @@ ToolView? toolView(AppLocalizations l, String id) {
       l.toolTimestamp,
       l.kwTimestamp,
       (_) => const TimestampPage(),
+    ),
+    'ohm' => ToolView(
+      Icons.electrical_services,
+      l.toolOhm,
+      l.kwOhm,
+      (_) => const OhmPage(),
+    ),
+    'ocr_text' => ToolView(
+      Icons.document_scanner_outlined,
+      l.toolOcrText,
+      l.kwOcrText,
+      (_) => const OcrPage(),
+    ),
+    'pdf_merge' => ToolView(
+      Icons.merge,
+      l.toolPdfMerge,
+      l.kwPdfMerge,
+      (_) => const PdfMergePage(),
+    ),
+    'pdf_pages' => ToolView(
+      Icons.picture_as_pdf_outlined,
+      l.toolPdfPages,
+      l.kwPdfPages,
+      (_) => const PdfEditPage(),
+    ),
+    'pdf_compress' => ToolView(
+      Icons.compress,
+      l.toolPdfCompress,
+      l.kwPdfCompress,
+      (_) => const PdfCompressPage(),
+    ),
+    'images_to_pdf' => ToolView(
+      Icons.collections_outlined,
+      l.toolImagesToPdf,
+      l.kwImagesToPdf,
+      (_) => const ImagesToPdfPage(),
+    ),
+    'csv' => ToolView(
+      Icons.table_chart_outlined,
+      l.toolCsv,
+      l.kwCsv,
+      (_) => const CsvPage(),
+    ),
+    'regex' => ToolView(
+      Icons.find_replace,
+      l.toolRegex,
+      l.kwRegex,
+      (_) => const RegexPage(),
     ),
     _ => null,
   };

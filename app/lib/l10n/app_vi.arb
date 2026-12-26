@@ -906,5 +906,131 @@
         "type": "int"
       }
     }
+  },
+  "errPdfLocked": "PDF này có mật khẩu hoặc bị giới hạn quyền chỉnh sửa",
+  "errNoPages": "Phải còn lại ít nhất một trang",
+  "errAlreadySmall": "File này đã gọn, nén thêm không nhỏ hơn đáng kể",
+  "toolOhm": "Định luật Ohm",
+  "toolOcrText": "Lấy chữ từ ảnh",
+  "toolPdfMerge": "Ghép PDF",
+  "toolPdfPages": "Tách, xóa, xoay trang PDF",
+  "toolPdfCompress": "Nén PDF",
+  "toolImagesToPdf": "Ảnh thành PDF",
+  "toolCsv": "Xem file CSV",
+  "toolRegex": "Thử biểu thức chính quy",
+  "kwOhm": "điện áp dòng điện điện trở công suất vôn ampe watt",
+  "kwOcrText": "ocr nhận dạng chữ chép văn bản chụp tài liệu",
+  "kwPdfMerge": "nối gộp kết hợp tài liệu file",
+  "kwPdfPages": "cắt trích sắp xếp thứ tự tài liệu file",
+  "kwPdfCompress": "giảm dung lượng nhỏ tài liệu scan file",
+  "kwImagesToPdf": "scan chụp giấy tờ jpg png tài liệu",
+  "kwCsv": "bảng dữ liệu excel mở cột dòng",
+  "kwRegex": "regexp tìm thay thế mẫu lập trình",
+  "ohmHelp": "Nhập đúng hai ô, để trống hai ô còn lại.",
+  "ohmVolts": "Điện áp",
+  "ohmAmps": "Dòng điện",
+  "ohmOhms": "Điện trở",
+  "ohmWatts": "Công suất",
+  "ohmNote": "Đúng cho mạch một chiều và tải thuần trở. Không dùng để chọn dây hoặc cầu dao cho điện lưới.",
+  "ocrNone": "Không đọc được chữ nào. Thử chụp gần hơn và đủ sáng.",
+  "ocrNote": "Ảnh được đọc ngay trên máy và không được lưu. Hãy kiểm tra lại số và dấu.",
+  "pdfChoose": "Chọn file PDF",
+  "pdfAdd": "Thêm file PDF",
+  "pdfMergeAction": "Ghép và lưu",
+  "pdfMergeHelp": "Chọn từ hai file trở lên, rồi sắp theo thứ tự muốn ghép.",
+  "pdfAction": "Việc cần làm",
+  "pdfKeep": "Giữ lại các trang",
+  "pdfRemove": "Xóa các trang",
+  "pdfRotateRight": "Xoay phải 90°",
+  "pdfRotateLeft": "Xoay trái 90°",
+  "pdfHalfTurn": "Xoay 180°",
+  "pdfPages": "Các trang",
+  "pdfPagesHelp": "Ví dụ: 1-3, 5, 8-. Khi giữ lại, trang ra theo đúng thứ tự bạn ghi.",
+  "pdfApply": "Tạo file mới",
+  "pdfNote": "File gốc không bị thay đổi. Khi ghép, giữ hoặc xóa trang, mục lục và ô nhập của biểu mẫu không được mang theo.",
+  "pdfCompressNote": "Chỉ ảnh trong file bị giảm chất lượng, chữ vẫn nét. Chữ ký số trong file sẽ mất hiệu lực.",
+  "pdfLevel": "Mức nén",
+  "pdfLevelLight": "Nhẹ, ảnh nét",
+  "pdfLevelStrong": "Mạnh, file nhỏ",
+  "imagesToPdfAdd": "Chọn ảnh",
+  "imagesToPdfHelp": "Mỗi ảnh thành một trang A4.",
+  "moveUp": "Chuyển lên",
+  "moveDown": "Chuyển xuống",
+  "removeItem": "Bỏ khỏi danh sách",
+  "csvChoose": "Chọn file CSV",
+  "csvFilter": "Lọc dòng",
+  "csvTooBig": "File lớn quá 10 MB",
+  "csvHelp": "Tự nhận dấu phẩy, chấm phẩy, tab và bảng mã. Chạm tiêu đề cột để sắp xếp, chạm một dòng để xem đủ.",
+  "regexPattern": "Mẫu",
+  "regexReplace": "Thay bằng",
+  "regexReplaceHelp": "Dùng $1 cho nhóm thứ nhất",
+  "regexIgnoreCase": "Không phân biệt hoa thường",
+  "regexMultiLine": "^ và $ khớp từng dòng",
+  "regexReplaced": "Sau khi thay",
+  "regexNote": "Không hỗ trợ lookaround và tham chiếu ngược như (?=a) hay \\1.",
+  "scanHistory": "Lịch sử quét",
+  "scanHistoryHelp": "Lưu trên máy tối đa 90 ngày. Mã Wi-Fi không được lưu vì chứa mật khẩu. Tắt sẽ xóa lịch sử.",
+  "scanHistoryEmpty": "Chưa có mã nào được lưu.",
+  "pageCount": "{count} trang",
+  "@pageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvRows": "{matched} trên {total} dòng",
+  "@csvRows": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "csvShown": "Chỉ hiện {count} dòng đầu. Hãy lọc để tìm dòng khác.",
+  "@csvShown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regexError": "Mẫu sai ở ký tự thứ {at}",
+  "@regexError": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      }
+    }
+  },
+  "regexCount": "{count} kết quả",
+  "@regexCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regexMatchAt": "Kết quả {number}",
+  "@regexMatchAt": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSizes": "{before} KB giảm còn {after} KB",
+  "@fileSizes": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
   }
 }

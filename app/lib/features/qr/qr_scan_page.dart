@@ -2,9 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../../bridge/api/store.dart' as store;
 import '../../design/errors.dart';
 import '../../design/formats.dart';
 import '../../design/layout.dart';
+import 'scan_history_page.dart';
 
 class QrScanPage extends StatefulWidget {
   const QrScanPage({super.key});
@@ -15,6 +17,7 @@ class QrScanPage extends StatefulWidget {
 
 class _QrScanPageState extends State<QrScanPage> {
   String? _content;
+  bool _paused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +26,21 @@ class _QrScanPageState extends State<QrScanPage> {
     return ToolScaffold(
       toolId: 'qr_scan',
       title: l10n.toolQrScan,
+      actions: [
+        IconButton(
+          key: const ValueKey('history'),
+          icon: const Icon(Icons.history),
+          tooltip: l10n.scanHistory,
+          onPressed: () async {
+            // Tắt camera khi rời trang quét.
+            setState(() => _paused = true);
+            await openPage(context, const ScanHistoryPage());
+            if (mounted) setState(() => _paused = false);
+          },
+        ),
+      ],
       children: [
-        if (content == null) ...[
+        if (content == null && !_paused) ...[
           // Camera chỉ bật khi đang quét; có kết quả là widget bị gỡ và camera tắt.
           SizedBox(
             height: MediaQuery.sizeOf(context).height * 0.55,
@@ -33,6 +49,7 @@ class _QrScanPageState extends State<QrScanPage> {
                 final value = capture.barcodes.firstOrNull?.rawValue;
                 if (value != null && mounted) {
                   setState(() => _content = value);
+                  attempt(context, () => store.recordScan(content: value));
                 }
               },
               errorBuilder: (context, error) => EmptyState(
@@ -44,7 +61,7 @@ class _QrScanPageState extends State<QrScanPage> {
             ),
           ),
           NoteText(l10n.qrScanHelp),
-        ] else
+        ] else if (content != null)
           QrContent(
             content: content,
             onAgain: () => setState(() => _content = null),
@@ -55,10 +72,12 @@ class _QrScanPageState extends State<QrScanPage> {
 }
 
 class QrContent extends StatelessWidget {
-  const QrContent({super.key, required this.content, required this.onAgain});
+  const QrContent({super.key, required this.content, this.onAgain});
 
   final String content;
-  final VoidCallback onAgain;
+
+  /// `null` khi xem lại từ lịch sử.
+  final VoidCallback? onAgain;
 
   @override
   Widget build(BuildContext context) {
@@ -81,11 +100,12 @@ class QrContent extends StatelessWidget {
               if (context.mounted) showMessage(context, l10n.copied);
             },
           ),
-          OutlinedButton.icon(
-            icon: const Icon(Icons.qr_code_scanner),
-            label: Text(l10n.qrAgain),
-            onPressed: onAgain,
-          ),
+          if (onAgain != null)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.qr_code_scanner),
+              label: Text(l10n.qrAgain),
+              onPressed: onAgain,
+            ),
         ],
       ),
     );

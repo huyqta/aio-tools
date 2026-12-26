@@ -57,6 +57,10 @@ void main() {
       'chia tiền ăn': 'split_bill',
       'giảm dung lượng ảnh': 'image',
       'đếm từ': 'text',
+      'ghép pdf': 'pdf_merge',
+      'giảm dung lượng pdf': 'pdf_compress',
+      'chép chữ từ ảnh': 'ocr_text',
+      'điện trở': 'ohm',
     };
     cases.forEach((query, id) {
       expect(search('vi', query).firstOrNull, id, reason: query);

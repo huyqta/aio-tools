@@ -2,8 +2,10 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:aio/bridge/api/documents.dart';
 import 'package:aio/bridge/api/store.dart';
 import 'package:aio/bridge/api/tools.dart';
+import 'package:aio/bridge/third_party/aio_app/model.dart';
 import 'package:aio/bridge/third_party/aio_store/records.dart';
 import 'package:aio/features/qr/qr_create_page.dart';
 import 'package:aio/main.dart' as app;
@@ -11,6 +13,7 @@ import 'package:aio/platform/authenticator.dart';
 import 'package:aio/platform/images.dart';
 import 'package:aio/platform/notifier.dart';
 import 'package:aio/platform/scanner.dart';
+import 'package:aio/shell/app_lock.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -112,9 +115,30 @@ void main() {
     expect(await File(photo.path).exists(), isFalse);
   });
 
+  testWidgets('đọc được chữ tiếng Việt từ ảnh', (tester) async {
+    final path = await _write('text.png', await _drawText('Tiền điện'));
+    expect((await readLines(path)).join(' '), contains('Tiền điện'));
+  }, skip: skipMlKit);
+
+  testWidgets('tạo và chỉnh PDF từ ảnh của máy', (tester) async {
+    final jpeg = await const SystemImages().encode(
+      Uint8List.fromList(await _drawText('01350')),
+    );
+    final pdf = await imagesToPdf(images: [jpeg, jpeg]);
+    final merged = await mergePdfs(files: [pdf, pdf]);
+    final kept = await editPdf(
+      file: merged,
+      action: PageAction.keep,
+      pages: '2-4',
+    );
+    expect(await pdfPageCount(file: kept), 3);
+  });
+
+  // Phải nằm cuối: tools/lock_test.sh dùng tiếp dữ liệu này để thử màn hình khóa.
   testWidgets('hỏi được hệ điều hành về khóa màn hình', (tester) async {
     // Emulator không đặt khóa; điều cần kiểm tra là plugin trả lời mà không lỗi.
     expect(await authenticator.isAvailable(), isA<bool>());
+    setSetting(key: lockSetting, value: 'on');
   });
 }
 

@@ -2054,4 +2054,241 @@ class AppLocalizationsEn extends AppLocalizations {
   String passwordLength(int length) {
     return 'Length: $length';
   }
+
+  @override
+  String get errPdfLocked => 'This PDF has a password or editing restrictions';
+
+  @override
+  String get errNoPages => 'At least one page must remain';
+
+  @override
+  String get errAlreadySmall => 'This file is already compact';
+
+  @override
+  String get toolOhm => 'Ohm\'s law';
+
+  @override
+  String get toolOcrText => 'Text from image';
+
+  @override
+  String get toolPdfMerge => 'Merge PDFs';
+
+  @override
+  String get toolPdfPages => 'Split, delete or rotate PDF pages';
+
+  @override
+  String get toolPdfCompress => 'Compress PDF';
+
+  @override
+  String get toolImagesToPdf => 'Images to PDF';
+
+  @override
+  String get toolCsv => 'CSV viewer';
+
+  @override
+  String get toolRegex => 'Regex tester';
+
+  @override
+  String get kwOhm => 'voltage current resistance power volt ampere watt ohm';
+
+  @override
+  String get kwOcrText => 'ocr recognize copy document photo scan';
+
+  @override
+  String get kwPdfMerge => 'join combine document file ghep';
+
+  @override
+  String get kwPdfPages => 'cut extract reorder document file tach';
+
+  @override
+  String get kwPdfCompress => 'reduce size smaller document scan file nen';
+
+  @override
+  String get kwImagesToPdf => 'scan photo paper jpg png document anh';
+
+  @override
+  String get kwCsv => 'table data spreadsheet open columns rows';
+
+  @override
+  String get kwRegex => 'regexp find replace pattern developer';
+
+  @override
+  String get ohmHelp =>
+      'Fill in exactly two boxes and leave the other two empty.';
+
+  @override
+  String get ohmVolts => 'Voltage';
+
+  @override
+  String get ohmAmps => 'Current';
+
+  @override
+  String get ohmOhms => 'Resistance';
+
+  @override
+  String get ohmWatts => 'Power';
+
+  @override
+  String get ohmNote =>
+      'Valid for DC circuits and purely resistive loads. Do not use it to size mains wiring or breakers.';
+
+  @override
+  String get ocrNone => 'No text was found. Try moving closer with more light.';
+
+  @override
+  String get ocrNote =>
+      'The image is read on this device and not kept. Check numbers and accents.';
+
+  @override
+  String get pdfChoose => 'Choose PDF';
+
+  @override
+  String get pdfAdd => 'Add PDFs';
+
+  @override
+  String get pdfMergeAction => 'Merge and save';
+
+  @override
+  String get pdfMergeHelp =>
+      'Choose two or more files, then put them in order.';
+
+  @override
+  String get pdfAction => 'Action';
+
+  @override
+  String get pdfKeep => 'Keep pages';
+
+  @override
+  String get pdfRemove => 'Delete pages';
+
+  @override
+  String get pdfRotateRight => 'Rotate right 90°';
+
+  @override
+  String get pdfRotateLeft => 'Rotate left 90°';
+
+  @override
+  String get pdfHalfTurn => 'Rotate 180°';
+
+  @override
+  String get pdfPages => 'Pages';
+
+  @override
+  String get pdfPagesHelp =>
+      'For example: 1-3, 5, 8-. When keeping, pages follow the order you type.';
+
+  @override
+  String get pdfApply => 'Create new file';
+
+  @override
+  String get pdfNote =>
+      'The original file is not changed. Merging, keeping or deleting pages drops the outline and fillable form fields.';
+
+  @override
+  String get pdfCompressNote =>
+      'Only images lose quality; text stays sharp. Digital signatures in the file become invalid.';
+
+  @override
+  String get pdfLevel => 'Compression';
+
+  @override
+  String get pdfLevelLight => 'Light, sharper images';
+
+  @override
+  String get pdfLevelStrong => 'Strong, smaller file';
+
+  @override
+  String get imagesToPdfAdd => 'Choose images';
+
+  @override
+  String get imagesToPdfHelp => 'Each image becomes one A4 page.';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get removeItem => 'Remove from list';
+
+  @override
+  String get csvChoose => 'Choose CSV file';
+
+  @override
+  String get csvFilter => 'Filter rows';
+
+  @override
+  String get csvTooBig => 'The file is larger than 10 MB';
+
+  @override
+  String get csvHelp =>
+      'Detects commas, semicolons, tabs and encoding. Tap a column title to sort, tap a row to see it in full.';
+
+  @override
+  String get regexPattern => 'Pattern';
+
+  @override
+  String get regexReplace => 'Replace with';
+
+  @override
+  String get regexReplaceHelp => 'Use \$1 for the first group';
+
+  @override
+  String get regexIgnoreCase => 'Ignore case';
+
+  @override
+  String get regexMultiLine => '^ and \$ match each line';
+
+  @override
+  String get regexReplaced => 'After replacing';
+
+  @override
+  String get regexNote =>
+      'Lookaround and backreferences such as (?=a) or \\1 are not supported.';
+
+  @override
+  String get scanHistory => 'Scan history';
+
+  @override
+  String get scanHistoryHelp =>
+      'Kept on this device for up to 90 days. Wi-Fi codes are never saved because they contain passwords. Turning this off erases the history.';
+
+  @override
+  String get scanHistoryEmpty => 'No codes saved yet.';
+
+  @override
+  String pageCount(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String csvRows(int matched, int total) {
+    return '$matched of $total rows';
+  }
+
+  @override
+  String csvShown(int count) {
+    return 'Showing the first $count rows. Filter to find others.';
+  }
+
+  @override
+  String regexError(int at) {
+    return 'The pattern has a mistake at character $at';
+  }
+
+  @override
+  String regexCount(int count) {
+    return '$count matches';
+  }
+
+  @override
+  String regexMatchAt(int number) {
+    return 'Match $number';
+  }
+
+  @override
+  String fileSizes(String before, String after) {
+    return '$before KB reduced to $after KB';
+  }
 }

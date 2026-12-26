@@ -34,6 +34,25 @@ fn opens_a_v1_database_without_losing_anything() {
 }
 
 #[test]
+fn opens_and_restores_v2_data() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("aio.db");
+    std::fs::write(&path, include_bytes!("../../../testdata/db/v2.db")).unwrap();
+    let store = Store::open(&path).unwrap();
+    let check = || {
+        check_v1_data(&store);
+        assert_eq!(store.list::<Budget>().unwrap()[0].amount, 3_000_000);
+        assert_eq!(store.list::<ShoppingItem>().unwrap()[0].name, "Gạo");
+    };
+    check();
+    assert!(dir.path().join("aio.v2.bak").exists());
+    store.erase_all().unwrap();
+    let file = include_bytes!("../../../testdata/db/v2.db.aiobak");
+    store.import_backup(file, "mật khẩu mẫu").unwrap();
+    check();
+}
+
+#[test]
 fn restores_a_v1_backup() {
     let dir = tempfile::tempdir().unwrap();
     let store = Store::open(&dir.path().join("aio.db")).unwrap();
